@@ -204,6 +204,31 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .ios-arrow{position:fixed;left:50%;bottom:calc(8px + var(--safe-b));transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:var(--coral);display:grid;place-items:center;z-index:50;animation:bob 1.2s ease-in-out infinite;box-shadow:0 6px 20px #0004}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
 .sheet.inst{padding-bottom:calc(84px + var(--safe-b))}
+
+/* SOS, desafios, diário */
+.sos{display:flex;gap:14px;align-items:center;width:100%;background:var(--coral);color:#fff}
+.sos-ic{width:48px;height:48px;border-radius:16px;background:#ffffff2e;display:grid;place-items:center;flex:none}
+.sos-ic svg{width:26px;height:26px}
+.sos-mini{width:28px;height:28px;color:#2b8fd6;flex:none}
+.breath{position:relative;height:240px;display:grid;place-items:center;margin:10px 0}
+.orb{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d4f36b,#1f8a5b);transition:transform 4s ease-in-out;box-shadow:0 0 60px #1f8a5b66}
+.orb.p0{transform:scale(1.8)}.orb.p1{transform:scale(1.8)}.orb.p2{transform:scale(1)}
+.breath b{position:relative;font:700 20px Sora,sans-serif;color:#fff;text-shadow:0 1px 6px #0006}
+.ch{display:grid;gap:12px}
+.ch-ic{width:44px;height:44px;border-radius:14px;background:var(--cc);color:#fff;display:grid;place-items:center;flex:none}
+.ch-ic svg{width:24px;height:24px}
+.ch-grid{display:grid;gap:5px}
+.ch-grid i{aspect-ratio:1;border-radius:7px;background:var(--card2)}
+.ch-grid i.on{background:var(--cc)}
+.dentry{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid var(--line);min-height:64px}
+.dentry:first-child{border-top:0}
+.dentry img,.dph{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}
+.dph{display:grid;place-items:center;background:var(--card2);color:var(--mut)}
+.dph svg,.dplus{width:22px;height:22px;color:var(--mut);flex:none}
+.photo{display:grid;place-items:center;gap:6px;min-height:120px;border:2px dashed var(--line);border-radius:16px;color:var(--mut);cursor:pointer;overflow:hidden;font-size:14px}
+.photo svg{width:26px;height:26px}
+.photo img{width:100%;max-height:240px;object-fit:cover}
+.recipe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -291,12 +316,19 @@ const MEALS={
   {n:'Peixe grelhado com legumes no vapor',k:'≈ 360 kcal'},{n:'Omelete de espinafre com tomate',k:'≈ 300 kcal'},{n:'Caldo de abóbora com carne desfiada',k:'≈ 370 kcal'}]};
 
 const RECIPES=[
- {id:'r1',n:'Crepioca de frango',time:'10 min',kcal:'≈ 300 kcal',c:'#f5b83d',ing:['1 ovo','2 colheres (sopa) de goma de tapioca','3 colheres (sopa) de frango desfiado','1 colher (sopa) de requeijão light','Sal, orégano e tomate a gosto'],st:['Bata o ovo com a tapioca e uma pitada de sal.','Despeje em frigideira antiaderente aquecida e espalhe.','Quando firmar, vire e recheie com frango, requeijão e tomate.','Dobre ao meio e sirva com salada.']},
- {id:'r2',n:'Frango grelhado com limão',time:'25 min',kcal:'≈ 260 kcal',c:'#ff6b4a',ing:['2 filés de peito de frango','1 limão','2 dentes de alho amassados','1 colher (chá) de azeite','Páprica, sal e salsinha'],st:['Tempere o frango com limão, alho, páprica e sal por 15 min.','Aqueça a frigideira com o azeite.','Grelhe 5 a 6 min de cada lado, até dourar e não ficar rosado por dentro.','Finalize com salsinha.']},
- {id:'r3',n:'Sopa de legumes com frango',time:'35 min',kcal:'≈ 320 kcal',c:'#1f8a5b',ing:['150 g de frango em cubos','1 cenoura','1 abobrinha','1 chuchu','1/2 cebola e 2 dentes de alho','1 litro de água','Cheiro-verde'],st:['Refogue cebola e alho com um fio de azeite.','Junte o frango e doure.','Acrescente os legumes picados e a água.','Cozinhe por 20 min, acerte o sal e finalize com cheiro-verde.']},
- {id:'r4',n:'Salada de grão-de-bico',time:'15 min',kcal:'≈ 380 kcal',c:'#d4a017',ing:['1 xícara de grão-de-bico cozido','1 lata de atum em água','1 tomate','1/2 pepino','1/4 de cebola roxa','Limão, azeite, sal e hortelã'],st:['Pique tomate, pepino e cebola.','Misture com o grão-de-bico e o atum escorrido.','Tempere com limão, 1 colher (chá) de azeite, sal e hortelã.','Sirva gelada: rende 2 porções.']},
- {id:'r5',n:'Panqueca de banana e aveia',time:'10 min',kcal:'≈ 280 kcal',c:'#c9a227',ing:['1 banana madura','1 ovo','3 colheres (sopa) de aveia','Canela a gosto'],st:['Amasse a banana e misture com ovo, aveia e canela.','Aqueça frigideira antiaderente em fogo baixo.','Faça pequenas panquecas, 2 min de cada lado.','Sirva com frutas vermelhas ou iogurte.']},
- {id:'r6',n:'Escondidinho de abóbora',time:'40 min',kcal:'≈ 420 kcal',c:'#e8833a',ing:['500 g de abóbora cabotiá','300 g de carne moída magra','1 cebola e 2 dentes de alho','1 tomate','2 colheres (sopa) de queijo ralado','Sal, pimenta e cheiro-verde'],st:['Cozinhe a abóbora e amasse como purê, com sal.','Refogue cebola e alho, junte a carne e o tomate até cozinhar bem.','Em refratário, coloque a carne e cubra com o purê.','Polvilhe queijo e leve ao forno por 15 min. Rende 3 porções.']}];
+ {id:'r1',g:'Café',n:'Crepioca de frango',time:'10 min',kcal:'≈ 300 kcal',c:'#f5b83d',ing:['1 ovo','2 colheres (sopa) de goma de tapioca','3 colheres (sopa) de frango desfiado','1 colher (sopa) de requeijão light','Sal, orégano e tomate a gosto'],st:['Bata o ovo com a tapioca e uma pitada de sal.','Despeje em frigideira antiaderente aquecida e espalhe.','Quando firmar, vire e recheie com frango, requeijão e tomate.','Dobre ao meio e sirva com salada.']},
+ {id:'r2',g:'Principal',n:'Frango grelhado com limão',time:'25 min',kcal:'≈ 260 kcal',c:'#ff6b4a',ing:['2 filés de peito de frango','1 limão','2 dentes de alho amassados','1 colher (chá) de azeite','Páprica, sal e salsinha'],st:['Tempere o frango com limão, alho, páprica e sal por 15 min.','Aqueça a frigideira com o azeite.','Grelhe 5 a 6 min de cada lado, até dourar e não ficar rosado por dentro.','Finalize com salsinha.']},
+ {id:'r3',g:'Principal',n:'Sopa de legumes com frango',time:'35 min',kcal:'≈ 320 kcal',c:'#1f8a5b',ing:['150 g de frango em cubos','1 cenoura','1 abobrinha','1 chuchu','1/2 cebola e 2 dentes de alho','1 litro de água','Cheiro-verde'],st:['Refogue cebola e alho com um fio de azeite.','Junte o frango e doure.','Acrescente os legumes picados e a água.','Cozinhe por 20 min, acerte o sal e finalize com cheiro-verde.']},
+ {id:'r4',g:'Principal',n:'Salada de grão-de-bico',time:'15 min',kcal:'≈ 380 kcal',c:'#d4a017',ing:['1 xícara de grão-de-bico cozido','1 lata de atum em água','1 tomate','1/2 pepino','1/4 de cebola roxa','Limão, azeite, sal e hortelã'],st:['Pique tomate, pepino e cebola.','Misture com o grão-de-bico e o atum escorrido.','Tempere com limão, 1 colher (chá) de azeite, sal e hortelã.','Sirva gelada: rende 2 porções.']},
+ {id:'r5',g:'Café',n:'Panqueca de banana e aveia',time:'10 min',kcal:'≈ 280 kcal',c:'#c9a227',ing:['1 banana madura','1 ovo','3 colheres (sopa) de aveia','Canela a gosto'],st:['Amasse a banana e misture com ovo, aveia e canela.','Aqueça frigideira antiaderente em fogo baixo.','Faça pequenas panquecas, 2 min de cada lado.','Sirva com frutas vermelhas ou iogurte.']},
+ {id:'r6',g:'Principal',n:'Escondidinho de abóbora',time:'40 min',kcal:'≈ 420 kcal',c:'#e8833a',ing:['500 g de abóbora cabotiá','300 g de carne moída magra','1 cebola e 2 dentes de alho','1 tomate','2 colheres (sopa) de queijo ralado','Sal, pimenta e cheiro-verde'],st:['Cozinhe a abóbora e amasse como purê, com sal.','Refogue cebola e alho, junte a carne e o tomate até cozinhar bem.','Em refratário, coloque a carne e cubra com o purê.','Polvilhe queijo e leve ao forno por 15 min. Rende 3 porções.']},
+ {id:'r7',g:'Café',n:'Overnight oats de morango',time:'5 min',kcal:'≈ 290 kcal',c:'#e0457b',ing:['4 colheres (sopa) de aveia','1 pote de iogurte natural (170 g)','1/2 xícara de morangos picados','1 colher (chá) de chia (opcional)','Canela a gosto'],st:['Em um pote com tampa, misture aveia, iogurte, chia e canela.','Cubra com os morangos.','Feche e deixe na geladeira durante a noite.','De manhã é só comer: café pronto em segundos.']},
+ {id:'r8',g:'Café',n:'Omelete de forno com legumes',time:'25 min',kcal:'≈ 250 kcal',c:'#3fa66f',ing:['4 ovos','1/2 abobrinha ralada','1 cenoura ralada','1/2 tomate picado','2 colheres (sopa) de queijo branco','Sal, orégano e cheiro-verde'],st:['Bata os ovos com sal e orégano.','Misture os legumes e o queijo.','Despeje em forminhas de muffin untadas.','Asse a 180 °C por 20 min. Rende 2 porções e dura 3 dias na geladeira.']},
+ {id:'r9',g:'Principal',n:'Strogonoff leve de frango',time:'25 min',kcal:'≈ 330 kcal',c:'#d98a3d',ing:['300 g de peito de frango em cubos','1 cebola e 2 dentes de alho','150 g de champignon','2 colheres (sopa) de extrato de tomate','1 pote de iogurte natural (170 g)','Sal, páprica e salsinha'],st:['Doure o frango com um fio de azeite e reserve.','Refogue cebola, alho e champignon.','Volte o frango, junte o extrato e 1/2 xícara de água.','Desligue o fogo e misture o iogurte. Sirva com arroz e salada. Rende 3 porções.']},
+ {id:'r10',g:'Principal',n:'Peixe assado com batata-doce',time:'35 min',kcal:'≈ 400 kcal',c:'#2b8fd6',ing:['2 filés de tilápia','1 batata-doce média em rodelas','1 limão','1 colher (sopa) de azeite','Alho, sal, pimenta e alecrim'],st:['Tempere o peixe com limão, alho e sal.','Arrume a batata-doce em uma assadeira com azeite e alecrim.','Asse por 15 min a 200 °C, junte o peixe e asse mais 15 min.','Sirva com salada verde.']},
+ {id:'r11',g:'Lanche',n:'Homus caseiro',time:'10 min',kcal:'≈ 120 kcal',c:'#c9a227',ing:['1 xícara de grão-de-bico cozido','1 colher (sopa) de tahine ou pasta de amendoim','Suco de 1/2 limão','1 dente de alho','Sal, cominho e água gelada'],st:['Bata tudo no liquidificador ou processador.','Adicione água gelada aos poucos até ficar cremoso.','Acerte sal e limão.','Sirva com palitos de cenoura e pepino. Rende 4 porções.']},
+ {id:'r12',g:'Lanche',n:'Chips de batata-doce',time:'25 min',kcal:'≈ 150 kcal',c:'#e8833a',ing:['1 batata-doce','1 colher (chá) de azeite','Sal, páprica e alecrim'],st:['Corte a batata-doce em fatias bem finas.','Misture com azeite e temperos.','Asse na airfryer a 180 °C por 15 a 20 min, mexendo na metade (ou no forno, 25 min).','Deixe esfriar para ficarem crocantes.']},
+ {id:'r13',g:'Lanche',n:'Mousse de maracujá leve',time:'10 min + geladeira',kcal:'≈ 130 kcal',c:'#f5b83d',ing:['2 potes de iogurte natural (340 g)','Polpa de 1 maracujá','1 colher (sopa) de mel','1 envelope de gelatina sem sabor (opcional, para firmar)'],st:['Se usar gelatina, hidrate e dissolva conforme a embalagem.','Bata o iogurte com a polpa (sem sementes), o mel e a gelatina.','Distribua em 3 potinhos e decore com algumas sementes.','Leve à geladeira por 2 horas.']}];
 
 const TIPS=[
  {id:'t1',cat:'Base',ic:'i-plate',c:'#1f8a5b',n:'Como montar o prato',s:'O método mais simples que existe',b:['Divida o prato em três partes. <b>Metade</b> de vegetais (salada, legumes), <b>um quarto</b> de proteína (frango, peixe, ovo, carne magra, feijão) e <b>um quarto</b> de carboidrato (arroz, batata, mandioca, macarrão).','Assim você come volume, fibra e proteína, que saciam, sem contar caloria em toda refeição.','Use prato de sobremesa ou raso: porções parecem maiores e você se serve menos sem perceber.']},
@@ -326,6 +358,18 @@ const DAILY=['Coma devagar: largue o garfo entre as garfadas.','Deixe uma garraf
 
 const MOODS=['Ótimo','Bem','Normal','Cansado','Difícil'];
 
+const CHALLENGES=[
+ {id:'c1',n:'21 dias sem refrigerante',d:21,c:'#ff6b4a',ic:'i-drop',tip:'Troque por água com gás, limão e gelo.'},
+ {id:'c2',n:'14 dias de caminhada',d:14,c:'#1f8a5b',ic:'i-run',tip:'30 minutos contam, mesmo divididos em 3 de 10.'},
+ {id:'c3',n:'7 dias batendo a meta de água',d:7,c:'#2b8fd6',ic:'i-drop',tip:'Deixe uma garrafa sempre à vista.'},
+ {id:'c4',n:'10 dias de café com proteína',d:10,c:'#f5b83d',ic:'i-heart',tip:'Ovo, iogurte natural ou queijo branco.'},
+ {id:'c5',n:'30 dias sem doce à noite',d:30,c:'#8f5bd6',ic:'i-moon',tip:'Uma fruta ou um chá quente resolvem a vontade.'},
+ {id:'c6',n:'7 dias dormindo antes das 23h',d:7,c:'#5b5fc7',ic:'i-moon',tip:'Desligue as telas 1 hora antes.'}];
+
+const RATES=[{n:'Equilibrado',c:'#1f8a5b'},{n:'Mais ou menos',c:'#f5b83d'},{n:'Exagerei',c:'#ff6b4a'}];
+const DMEALS=['Café da manhã','Almoço','Lanche','Jantar'];
+const URGE=['Caminhar 10 minutos','Escovar os dentes','Tomar um chá quente','Ligar ou mandar mensagem para alguém','Tomar um banho','Arrumar uma gaveta ou a mesa','Ouvir 3 músicas que você gosta','Sair do ambiente da cozinha'];
+
 const BADGES=[
  {id:'b1',n:'Primeiro passo',d:'Marcou o primeiro hábito',c:'#1f8a5b',ic:'i-leaf'},
  {id:'b2',n:'Dia completo',d:'Fez 100% da rotina em um dia',c:'#ff6b4a',ic:'i-star'},
@@ -335,14 +379,17 @@ const BADGES=[
  {id:'b6',n:'Na balança',d:'Registrou o peso',c:'#5b5fc7',ic:'i-scale'},
  {id:'b7',n:'−1 kg',d:'Perdeu o primeiro quilo',c:'#1f8a5b',ic:'i-heart'},
  {id:'b8',n:'Estudioso',d:'Leu 5 dicas',c:'#8f5bd6',ic:'i-book'},
- {id:'b9',n:'Caça-mitos',d:'Respondeu o quiz todo',c:'#e0457b',ic:'i-star'}];
+ {id:'b9',n:'Caça-mitos',d:'Respondeu o quiz todo',c:'#e0457b',ic:'i-star'},
+ {id:'b10',n:'Desafiante',d:'Concluiu um desafio',c:'#ff6b4a',ic:'i-star'},
+ {id:'b11',n:'Mais forte',d:'Venceu 3 vontades no SOS',c:'#2b8fd6',ic:'i-heart'},
+ {id:'b12',n:'Diário em dia',d:'Usou o diário 3 dias',c:'#3fa66f',ic:'i-plate'}];
 
 /* ---------- Estado ---------- */
 const KEY='leve.v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||typeof S!=='object')S={};
-S=Object.assign({profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false}},S);
+S=Object.assign({profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false},diary:{},meas:[],ch:{},sos:0},S);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -376,7 +423,7 @@ let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function buzz(ms=15){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('on');$('#sheetBg').classList.add('on');$('#sheet').scrollTop=0;setTimeout(()=>{const f=$('#sheet [autofocus]');f&&f.focus()},300)}
-function closeSheet(){$('#sheet').classList.remove('on','inst');$('#sheetBg').classList.remove('on')}
+function closeSheet(){clearInterval(sosT);$('#sheet').classList.remove('on','inst');$('#sheetBg').classList.remove('on')}
 function award(id){if(S.badges.includes(id))return;S.badges.push(id);save();const b=BADGES.find(x=>x.id===id);setTimeout(()=>{toast('Conquista: '+b.n+'!');confetti()},300)}
 function checkBadges(){
  const d=day();if(S.days&&Object.values(S.days).some(x=>x.done.length))award('b1');
@@ -386,6 +433,9 @@ function checkBadges(){
  if(S.weights.length)award('b6');
  if(S.profile&&curW()!==null&&S.profile.w-curW()>=1)award('b7');
  if(S.read.length>=5)award('b8');if(S.quiz.done)award('b9');
+ if(CHALLENGES.some(x=>S.ch[x.id]&&S.ch[x.id].days.length>=x.d))award('b10');
+ if(S.sos>=3)award('b11');
+ if(Object.values(S.diary).filter(x=>Object.keys(x).length).length>=3)award('b12');
 }
 function confetti(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -455,6 +505,8 @@ function vHoje(){
    <div class="row wrapx" style="margin-top:12px;gap:8px">${MOODS.map((m,i)=>`<button class="chip" data-act="mood" data-v="${i}" aria-pressed="${d.mood===i}">${m}</button>`).join('')}</div>
    ${d.mood>=3?`<p class="small muted" style="margin-top:12px">Dias assim acontecem. Foque no básico: água, uma refeição com proteína e dormir cedo. Já está ótimo.</p>`:''}
   </section>
+  <button class="card sos" data-act="sos"><span class="sos-ic">${ic('i-heart')}</span><span style="text-align:left"><h3>Bateu vontade de beliscar?</h3><span class="small" style="opacity:.9">Toque aqui para 1 minuto de calma</span></span></button>
+  ${chCards(1)}
   <section class="card" style="background:var(--lime);color:#0f2a1e">
    <p class="tiny" style="font-weight:600">Dica do dia</p>
    <h3 style="margin-top:6px">${DAILY[doy()%DAILY.length]}</h3>
@@ -479,6 +531,11 @@ function vRotina(){
     ${week.map(w=>`<div><div style="height:56px;border-radius:10px;background:var(--card2);display:flex;align-items:flex-end;overflow:hidden"><i style="display:block;width:100%;height:${Math.max(4,w.p*100)}%;background:${w.p>=.6?'var(--g)':'var(--amber)'};border-radius:10px"></i></div><span class="tiny ${w.t?'':'muted'}" style="${w.t?'font-weight:700':''}">${w.l}</span></div>`).join('')}
    </div>
   </section>
+  <section>
+   <div class="row between" style="margin-bottom:10px"><h2>Desafios</h2><button class="chip" data-act="challenges">${ic('i-plus')}Ver todos</button></div>
+   ${chCards(9)||`<button class="card" data-act="challenges" style="width:100%;text-align:left"><h3>Comece um desafio</h3><p class="small muted" style="margin-top:4px">21 dias sem refrigerante, 14 dias de caminhada e outros. Pequenas metas, grandes mudanças.</p></button>`}
+  </section>
+  <h2>Hábitos de hoje</h2>
   <section class="card" style="padding-top:6px;padding-bottom:6px">
    ${hs.map(h=>`<div class="habit ${d.done.includes(h.id)?'done':''}">
      <time>${esc(h.t)}</time>
@@ -525,9 +582,13 @@ function vComida(){
    <div style="margin-top:6px">${Object.keys(MEALS).map(k=>{const i=(doy()+(d.swap[k]||0))%MEALS[k].length,m=MEALS[k][i];return `<div class="meal"><span class="k">${k}</span><span class="tiny muted" style="text-align:right">${m.k}</span><span class="n">${m.n}</span><button class="chip" data-act="swap" data-k="${k}" aria-label="Trocar ${k}">${ic('i-swap')}Trocar</button></div>`}).join('')}</div>
    <p class="note" style="margin-top:10px">Calorias aproximadas. Ajuste porções à sua fome e, se puder, com um nutricionista.</p>
   </section>
+  ${vDiary()}
   <section>
-   <h2 style="margin-bottom:10px">Receitas rápidas</h2>
-   <div class="scroll">${RECIPES.map(r=>`<button class="recipe" data-act="recipe" data-id="${r.id}"><div class="art">${recipeArt(r)}</div><div class="b"><h3>${r.n}</h3><p class="tiny muted" style="margin-top:4px">${r.time} · ${r.kcal}</p></div></button>`).join('')}</div>
+   <div class="row between" style="margin-bottom:10px"><h2>Receitas</h2><span class="pill" id="rcount">${RECIPES.length} receitas</span></div>
+   <input class="input" id="rq" type="search" placeholder="Buscar: frango, aveia, batata-doce…" aria-label="Buscar receitas" style="margin-bottom:10px">
+   <div class="row wrapx" style="gap:8px;margin-bottom:12px">${['Todas','Café','Principal','Lanche'].map(g=>`<button class="chip" data-act="rgroup" data-v="${g}" aria-pressed="${g===recG}">${g==='Principal'?'Almoço e jantar':g}</button>`).join('')}</div>
+   <div class="scroll" id="rlist">${RECIPES.map(r=>`<button class="recipe" data-act="recipe" data-id="${r.id}" data-g="${r.g}" data-s="${esc((r.n+' '+r.ing.join(' ')).toLowerCase())}"><div class="art">${recipeArt(r)}</div><div class="b"><h3>${r.n}</h3><p class="tiny muted" style="margin-top:4px">${r.time} · ${r.kcal}</p></div></button>`).join('')}</div>
+   <p class="muted small" id="rnone" hidden>Nenhuma receita encontrada.</p>
   </section>
   <section class="card">
    <div class="row between"><h2>Lista de compras</h2><span class="pill">${shopLeft} ${shopLeft===1?'item':'itens'}</span></div>
@@ -560,6 +621,8 @@ function vProgresso(){
    ${ws.length>=2?`<div class="fig" id="wchart" style="margin-top:12px"><svg></svg></div>`:`<p class="muted small" style="margin-top:12px">Registre o peso em semanas diferentes para ver o gráfico aqui.</p>`}
    <div style="margin-top:10px">${ws.slice(-5).reverse().map(x=>`<div class="wlog"><span>${new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}</span><b>${fmt(x.w)} kg</b></div>`).join('')}</div>
   </section>
+  ${vMeas()}
+  <button class="btn full coral" data-act="share">${ic('i-star')}Compartilhar meu progresso</button>
   <section class="card">
    <h2>Seus números</h2>
    <div class="grid2" style="margin-top:12px">
@@ -577,7 +640,7 @@ function vProgresso(){
  </div>`;
 }
 
-let tipCat='Todas';
+let tipCat='Todas',recG='Todas';
 function vDicas(){
  const cats=['Todas',...new Set(TIPS.map(t=>t.cat))];
  const list=TIPS.filter(t=>tipCat==='Todas'||t.cat===tipCat);
@@ -592,6 +655,105 @@ function vDicas(){
   <div class="row wrapx" style="gap:8px">${cats.map(c=>`<button class="chip" data-act="cat" data-v="${c}" aria-pressed="${c===tipCat}">${c}</button>`).join('')}</div>
   <div style="display:grid;gap:12px">${list.map(t=>`<button class="tip ${S.read.includes(t.id)?'read':''}" data-act="tip" data-id="${t.id}"><span class="ic" style="background:${t.c}">${ic(t.ic)}</span><span><h3>${t.n}</h3><span class="small muted">${t.s}${S.read.includes(t.id)?' · lida':''}</span></span></button>`).join('')}</div>
  </div>`;
+}
+
+/* ---------- Desafios ---------- */
+function chCards(max){
+ const act=CHALLENGES.filter(x=>S.ch[x.id]).slice(0,max);
+ return act.map(x=>{const st=S.ch[x.id],n=st.days.length,done=n>=x.d,td=st.days.includes(today());
+  return `<section class="card ch" style="--cc:${x.c}">
+   <div class="row" style="align-items:flex-start"><span class="ch-ic">${ic(x.ic)}</span><div style="flex:1"><h3>${x.n}</h3><p class="tiny muted" style="margin-top:2px">${done?'Desafio concluído! Parabéns.':'Dia '+n+' de '+x.d+' · '+x.tip}</p></div></div>
+   <div class="ch-grid" style="grid-template-columns:repeat(${Math.min(x.d,x.d>14?10:7)},minmax(0,1fr))">${Array.from({length:x.d},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>
+   ${done?`<button class="btn ghost full" data-act="chquit" data-id="${x.id}">Arquivar desafio</button>`:`<button class="btn full ${td?'ghost':''}" data-act="chday" data-id="${x.id}" style="${td?'':'background:var(--cc)'}">${td?ic('i-check')+'Feito hoje (desfazer)':'Cumpri hoje'}</button>`}
+  </section>`}).join('');
+}
+function challengesSheet(){
+ openSheet(`<h2 id="sheetTitle">Desafios</h2><p class="muted small" style="margin-bottom:14px">Escolha um ou dois por vez. Marque cada dia que cumprir: dias perdidos não zeram nada.</p>
+ <div style="display:grid;gap:10px">${CHALLENGES.map(x=>{const on=S.ch[x.id];return `<div class="card row" style="--cc:${x.c}"><span class="ch-ic">${ic(x.ic)}</span><div style="flex:1"><b>${x.n}</b><p class="tiny muted">${x.tip}</p></div>${on?`<button class="chip" data-act="chquit" data-id="${x.id}">Sair</button>`:`<button class="chip" aria-pressed="true" data-act="chstart" data-id="${x.id}">Começar</button>`}</div>`}).join('')}</div>`);
+}
+
+/* ---------- SOS vontade ---------- */
+let sosT=0;
+function sosSheet(){
+ openSheet(`<div style="text-align:center"><h2 id="sheetTitle">Respire comigo por 1 minuto</h2><p class="muted small">A vontade costuma passar em poucos minutos. Acompanhe o círculo.</p>
+ <div class="breath"><div class="orb" id="orb"></div><b id="bTxt">Inspire</b></div>
+ <p class="big" id="bTime" style="font-size:28px">1:00</p>
+ <button class="btn ghost" style="margin-top:14px" data-act="sos2">Pular</button></div>`);
+ let t=0;const ph=['Inspire','Segure','Solte o ar'];clearInterval(sosT);
+ const tick=()=>{const o=$('#orb');if(!o){clearInterval(sosT);return}const k=Math.floor((t%12)/4);$('#bTxt').textContent=ph[k];o.className='orb p'+k;const r=60-t;$('#bTime').textContent='0:'+pad(Math.max(0,r));if(r<=0){clearInterval(sosT);sos2()}t++};
+ tick();sosT=setInterval(tick,1000);
+}
+function sos2(){
+ clearInterval(sosT);
+ openSheet(`<h2 id="sheetTitle">Muito bem. Agora:</h2>
+ <button class="card row" style="width:100%;text-align:left;margin:10px 0" data-act="sosw">${ic('i-drop','sos-mini')}<span><b>Beba um copo de água</b><br><span class="small muted">Toque para registrar 250 ml</span></span></button>
+ <h3 style="margin:16px 0 10px">É fome de verdade?</h3>
+ <div class="grid2"><button class="btn ghost" data-act="sosyes">Sim, estou com fome</button><button class="btn ghost" data-act="sosno">Não, é só vontade</button></div>
+ <div id="sosOut"></div>`);
+}
+const sosDone=`<button class="btn full" style="margin-top:16px" data-act="soswin">${ic('i-check')}Venci a vontade!</button>`;
+
+/* ---------- Diário ---------- */
+function vDiary(){
+ const dd=S.diary[today()]||{};
+ const wk=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return S.diary[keyOf(x)]||{}});
+ const all=wk.flatMap(o=>Object.values(o)),bal=all.filter(e=>e.r===0).length;
+ return `<section class="card">
+  <div class="row between wrapx" style="gap:6px 12px"><h2>Diário de hoje</h2>${all.length?`<span class="pill">${bal}/${all.length} equilibradas na semana</span>`:''}</div>
+  <p class="small muted" style="margin-top:4px">Anote o que comeu. Sem contar calorias, só para perceber seus padrões.</p>
+  <div style="margin-top:8px">${DMEALS.map(m=>{const e=dd[m];return `<button class="dentry" data-act="diary" data-k="${m}">
+   ${e&&e.ph?`<img src="${e.ph}" alt="">`:`<span class="dph">${ic('i-plate')}</span>`}
+   <span style="flex:1;text-align:left"><span class="tiny" style="font-weight:600;color:var(--g2)">${m}</span><br>${e?`<span>${esc(e.t||'Registrado')}</span>`:'<span class="muted">Toque para registrar</span>'}</span>
+   ${e?`<span class="pill" style="background:${RATES[e.r].c};color:#fff">${RATES[e.r].n}</span>`:ic('i-plus','dplus')}</button>`}).join('')}</div>
+ </section>`;
+}
+let dRate=0,dPh='';
+function diarySheet(m){
+ const e=(S.diary[today()]||{})[m]||{};dRate=e.r??0;dPh=e.ph||'';
+ openSheet(`<h2 id="sheetTitle">${m}</h2><form id="dForm" data-k="${m}" style="display:grid;gap:14px;margin-top:8px">
+  <div class="field"><label for="d-t">O que você comeu?</label><textarea class="input" id="d-t" style="min-height:90px;padding:12px" maxlength="200" placeholder="Ex.: arroz, feijão, frango e salada">${esc(e.t||'')}</textarea></div>
+  <div class="field"><label>Como foi?</label><div class="seg" id="dseg">${RATES.map((r,i)=>`<button type="button" data-act="drate" data-v="${i}" aria-pressed="${dRate===i}">${r.n}</button>`).join('')}</div></div>
+  <p class="small muted" id="dmsg">${dRate===2?'Tudo bem! Não compense pulando refeições: só volte ao normal na próxima.':''}</p>
+  <div class="field"><label>Foto do prato (opcional)</label>
+   <label class="photo" id="dphoto">${dPh?`<img src="${dPh}" alt="Foto do prato">`:`${ic('i-plus')}<span>Tirar ou escolher foto</span>`}<input type="file" accept="image/*" capture="environment" id="d-ph" hidden></label></div>
+  <button class="btn">Salvar</button>
+  ${e.t||e.ph?`<button type="button" class="small" data-act="ddel" data-k="${m}" style="color:var(--coral);text-decoration:underline;min-height:40px">Apagar registro</button>`:''}
+ </form>`);
+}
+function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.6))};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
+function pruneDiary(){const lim=new Date();lim.setDate(lim.getDate()-14);const lk=keyOf(lim);for(const k in S.diary)if(k<lk)for(const m in S.diary[k])delete S.diary[k][m].ph}
+
+/* ---------- Medidas ---------- */
+function vMeas(){
+ const ms=[...S.meas].sort((a,b)=>a.d<b.d?-1:1),f=ms[0],l=ms[ms.length-1];
+ const row=(k,n)=>{if(!l||!l[k])return '';const dif=f&&f[k]&&f!==l?l[k]-f[k]:null;return `<div class="stat" style="background:var(--card2)"><span class="tiny muted">${n}</span><b>${fmt(l[k],1)} cm</b>${dif!==null?`<span class="tiny" style="color:${dif<=0?'var(--g2)':'var(--coral)'}">${dif<=0?'−':'+'}${fmt(Math.abs(dif),1)} cm desde o início</span>`:''}</div>`};
+ const rce=l&&l.c?l.c/S.profile.h:null;
+ return `<section class="card">
+  <div class="row between"><h2>Medidas</h2><button class="chip" data-act="addmeas">${ic('i-plus')}Registrar</button></div>
+  ${l?`<div class="grid2" style="margin-top:12px">${row('c','Cintura')}${row('q','Quadril')}${row('b','Braço')}
+   ${rce?`<div class="stat" style="background:var(--card2)"><span class="tiny muted">Cintura ÷ altura</span><b>${fmt(rce,2)}</b><span class="tiny" style="color:${rce<.5?'var(--g2)':'var(--coral)'}">${rce<.5?'Faixa saudável (abaixo de 0,5)':'Ideal: abaixo de 0,5'}</span></div>`:''}</div>`
+  :`<p class="small muted" style="margin-top:8px">A fita métrica mostra progresso que a balança às vezes esconde. Meça a cintura na altura do umbigo, a cada 2 semanas.</p>`}
+ </section>`;
+}
+
+/* ---------- Compartilhar ---------- */
+async function shareCard(){
+ const p=S.profile,lost=p.w-(curW()||p.w),cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+ x.fillStyle='#1f8a5b';x.fillRect(0,0,1080,1350);
+ x.fillStyle='#ffffff14';x.beginPath();x.arc(940,140,320,0,7);x.fill();x.beginPath();x.arc(80,1300,260,0,7);x.fill();
+ const F=(w,z)=>`${w} ${z}px Sora, Inter, sans-serif`;
+ x.fillStyle='#d4f36b';x.font=F(700,56);x.fillText('Leve',90,150);
+ x.fillStyle='#fff';x.font=F(600,64);
+ const head=lost>=0.1?`${p.name} já perdeu`:`${p.name} está cuidando`;const sub=lost>=0.1?`${fmt(lost)} kg`:'da saúde';
+ x.fillText(head,90,430);x.font=F(700,lost>=0.1?220:120);x.fillStyle='#d4f36b';x.fillText(sub,84,lost>=0.1?650:580);
+ const st=streak(),items=[[st+(st===1?' dia':' dias'),'de sequência'],[S.badges.length+' de '+BADGES.length,'conquistas'],(n=>[n+'',n===1?'dia de rotina':'dias de rotina'])(Object.values(S.days).filter(d=>d.done.length).length)];
+ items.forEach((it,i)=>{const y=820+i*140;x.fillStyle='#ffffff22';x.beginPath();x.roundRect(90,y,900,112,28);x.fill();x.fillStyle='#fff';x.font=F(700,54);x.fillText(it[0],130,y+75);const w0=x.measureText(it[0]).width;x.font=F(500,36);x.fillStyle='#ffffffcc';x.fillText(it[1],130+w0+24,y+72)});
+ x.fillStyle='#ffffffcc';x.font=F(500,34);x.fillText('Emagreça no seu ritmo · '+location.host,90,1270);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'meu-progresso-leve.png',{type:'image/png'});
+ const txt='Estou usando o Leve para emagrecer com saúde! '+location.origin;
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}}catch(e){if(e.name==='AbortError')return}
+ const url=URL.createObjectURL(blob);
+ openSheet(`<h2 id="sheetTitle">Seu card de progresso</h2><img src="${url}" alt="Card de progresso" style="width:100%;border-radius:18px;margin:10px 0"><a class="btn full" href="${url}" download="meu-progresso-leve.png">${ic('i-down')}Baixar imagem</a><p class="note" style="margin-top:8px">No celular, você também pode tocar e segurar a imagem para salvar.</p>`);
 }
 
 /* ---------- Gráfico de peso ---------- */
@@ -757,6 +919,22 @@ document.addEventListener('click',e=>{
  if(a==='wipe')return openSheet(`<h2 id="sheetTitle">Apagar tudo?</h2><p class="muted" style="margin:8px 0 16px">Seu perfil, histórico, pesos e listas serão apagados deste aparelho. Não dá para desfazer.</p><div class="grid2"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn coral" data-act="wipe2">Apagar</button></div>`);
  if(a==='wipe2'){try{localStorage.removeItem(KEY)}catch(e){}location.hash='';location.reload();return}
  if(a==='install')return doInstall();
+ if(a==='sos')return sosSheet();
+ if(a==='sos2')return sos2();
+ if(a==='sosw'){day().water+=250;save();buzz();el.innerHTML=ic('i-check','sos-mini')+'<span><b>Água registrada</b></span>';el.disabled=true;return}
+ if(a==='sosyes'){const opts=MEALS['Lanche'].slice(0,4);$('#sosOut').innerHTML=`<p class="small" style="margin:16px 0 8px">Fome é sinal do corpo, e comer está certo! Escolha um lanche que sacia:</p><ul>${opts.map(o=>`<li>${o.n} <span class="muted tiny">${o.k}</span></li>`).join('')}</ul>`+sosDone;return}
+ if(a==='sosno'){const ids=[...URGE].sort(()=>Math.random()-.5).slice(0,4);$('#sosOut').innerHTML=`<p class="small" style="margin:16px 0 8px">Então vamos mudar o foco por 10 minutos. Escolha uma:</p><ul>${ids.map(o=>`<li>${o}</li>`).join('')}</ul><p class="small muted">Se a vontade voltar depois, tudo bem comer algo planejado, sem culpa.</p>`+sosDone;return}
+ if(a==='soswin'){S.sos++;save();closeSheet();confetti();checkBadges();render();return toast('Você venceu '+S.sos+(S.sos===1?' vontade':' vontades')+'!')}
+ if(a==='challenges')return challengesSheet();
+ if(a==='chstart'){S.ch[id]={start:today(),days:[]};save();closeSheet();if(cur!=='rotina')location.hash='#rotina';else render();return toast('Desafio começou. Você consegue!')}
+ if(a==='chquit'){delete S.ch[id];save();if($('#sheet').classList.contains('on'))challengesSheet();return render()}
+ if(a==='chday'){const st=S.ch[id],x=CHALLENGES.find(c=>c.id===id),i=st.days.indexOf(today());if(i>=0)st.days.splice(i,1);else{st.days.push(today());buzz();if(st.days.length>=x.d){confetti();toast('Desafio concluído!')}}save();checkBadges();return render()}
+ if(a==='diary')return diarySheet(el.dataset.k);
+ if(a==='drate'){dRate=+v;document.querySelectorAll('#dseg button').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#dmsg').textContent=dRate===2?'Tudo bem! Não compense pulando refeições: só volte ao normal na próxima.':'';return}
+ if(a==='ddel'){const dd=S.diary[today()];if(dd)delete dd[el.dataset.k];save();closeSheet();return render()}
+ if(a==='rgroup'){recG=v;document.querySelectorAll('[data-act=rgroup]').forEach(b=>b.setAttribute('aria-pressed',b===el));return filterRecipes()}
+ if(a==='addmeas'){const l=[...S.meas].sort((a,b)=>a.d<b.d?-1:1).pop()||{};return openSheet(`<h2 id="sheetTitle">Registrar medidas</h2><form id="mForm" style="display:grid;gap:12px;margin-top:8px"><div class="grid2"><div class="field"><label for="m-c">Cintura (cm)</label><input class="input" id="m-c" type="number" step="0.5" inputmode="decimal" value="${l.c||''}"></div><div class="field"><label for="m-q">Quadril (cm)</label><input class="input" id="m-q" type="number" step="0.5" inputmode="decimal" value="${l.q||''}"></div></div><div class="grid2"><div class="field"><label for="m-b">Braço (cm)</label><input class="input" id="m-b" type="number" step="0.5" inputmode="decimal" value="${l.b||''}"></div><div class="field"><label for="m-d">Data</label><input class="input" id="m-d" type="date" value="${today()}" max="${today()}"></div></div><p class="note">Preencha só o que quiser. Meça sempre no mesmo lugar, ao acordar.</p><button class="btn">Salvar</button></form>`)}
+ if(a==='share'){shareCard().catch(()=>toast('Não foi possível gerar a imagem'));return}
  if(a==='doinstall')return doInstall();
  if(a==='later'){snooze(3);closeSheet();return toast('Tudo bem! O botão de instalar fica no topo da tela.')}
  if(a==='copylink'){const u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiado'),()=>toast(u));return}
@@ -774,8 +952,15 @@ document.addEventListener('change',e=>{
   if(el.checked&&!('Notification' in window)){el.checked=false;return toast('Instale o app para usar lembretes')}
   S.remind[k]=el.checked;save();toast(el.checked?'Lembrete ativado':'Lembrete desativado')}
 });
+function filterRecipes(){const q=(($('#rq')||{}).value||'').toLowerCase().trim();let n=0;document.querySelectorAll('#rlist .recipe').forEach(r=>{const ok=(recG==='Todas'||r.dataset.g===recG)&&(!q||r.dataset.s.includes(q));r.hidden=!ok;if(ok)n++});$('#rcount').textContent=n+(n===1?' receita':' receitas');$('#rnone').hidden=n>0;$('#rlist').scrollLeft=0}
+document.addEventListener('input',e=>{if(e.target.id==='rq')filterRecipes()});
+document.addEventListener('change',async e=>{if(e.target.id!=='d-ph'||!e.target.files[0])return;try{dPh=await shrink(e.target.files[0]);$('#dphoto').innerHTML=`<img src="${dPh}" alt="Foto do prato">`}catch(err){toast('Não foi possível ler a foto')}});
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target;
+ if(f.id==='dForm'){const t=$('#d-t').value.trim();if(!t&&!dPh)return toast('Escreva o que comeu ou adicione uma foto');const k=today();(S.diary[k]||(S.diary[k]={}))[f.dataset.k]={t,r:dRate,ph:dPh};pruneDiary();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(err){S.diary[k][f.dataset.k].ph='';save();toast('Memória cheia: salvamos sem a foto')}
+  closeSheet();checkBadges();render();return toast('Refeição registrada')}
+ if(f.id==='mForm'){const g=id=>{const v=+String($(id).value).replace(',','.');return v>=20&&v<=250?v:null};const m={d:$('#m-d').value||today(),c:g('#m-c'),q:g('#m-q'),b:g('#m-b')};if(!m.c&&!m.q&&!m.b)return toast('Preencha pelo menos uma medida');S.meas=S.meas.filter(x=>x.d!==m.d);S.meas.push(m);save();closeSheet();render();return toast('Medidas salvas')}
  if(f.id==='addHabit'){const n=f.n.value.trim();if(!n)return;S.habits.push({id:'u'+Date.now(),t:f.t.value,n,d:''});save();render();toast('Hábito adicionado')}
  if(f.id==='addShop'){const n=f.n.value.trim();if(!n)return;S.shop.unshift({n,done:false});save();render();setTimeout(()=>{const i=$('#addShop input');i&&i.focus()},0)}
  if(f.id==='wForm'){const w=+String($('#w-v').value).replace(',','.'),d=$('#w-d').value;if(!(w>=30&&w<=300)||!d)return toast('Confira o peso');S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,w});save();closeSheet();checkBadges();render();toast('Peso registrado')}
