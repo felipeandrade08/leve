@@ -1,6 +1,6 @@
 # Leve — emagreça no seu ritmo
 
-App web instalável (PWA) para emagrecimento saudável: rotina diária de hábitos, controle de água, cardápios e receitas brasileiras, lista de compras, acompanhamento de peso com gráfico, conquistas, dicas e quiz "Mito ou verdade".
+App web instalável (PWA) para emagrecimento saudável: página de apresentação, rotina diária de hábitos, desafios, movimento (atividades, passos e meta de 150 min/semana), controle de água, cardápios e 13 receitas brasileiras, planejador da semana com lista de compras automática, diário alimentar, SOS da vontade, peso e medidas com gráfico, conquistas, dicas, quiz e modo família (vários perfis no mesmo aparelho).
 
 Site estático, sem build e sem dependências: HTML, CSS e JavaScript puro. Os dados de cada pessoa ficam salvos só no próprio aparelho (localStorage, chave `leve.v1`). Nada é enviado a servidores.
 
@@ -14,7 +14,7 @@ Em **Perfil → Seus dados** a pessoa salva um arquivo `leve-backup-AAAA-MM-DD.j
 | `index.html` | O app completo |
 | `manifest.webmanifest` | Nome, cores e ícones do app instalado |
 | `sw.js` | Service worker: funcionamento offline e notificações |
-| `*.png` | Ícones (Android, iPhone, favicon) |
+| `*.png` | Ícones (Android, iPhone, favicon) e `og.png` (prévia ao compartilhar o link) |
 | `vercel.json` | Cabeçalhos certos para o service worker e o manifest |
 
 ## Publicar na Vercel
