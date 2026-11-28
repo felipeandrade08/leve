@@ -151,9 +151,9 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--g) 18%,transparent);border-radius:10px;padding:2px;width:44px;box-sizing:border-box;height:28px}
 
 /* Folha (modal) */
-.sheet-bg{position:fixed;inset:0;background:#0007;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-bg{position:fixed;inset:0;background:#0007;z-index:61;opacity:0;pointer-events:none;transition:opacity .25s}
 .sheet-bg.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);max-height:88dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;z-index:41;padding:10px 20px calc(24px + var(--safe-b));transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);max-height:88dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;z-index:62;padding:10px 20px calc(24px + var(--safe-b));transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 .sheet.on{transform:translate(-50%,0)}
 .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 14px}
 .sheet h2{margin-bottom:10px}
@@ -464,7 +464,7 @@ function vHoje(){
   <h1>${greet()}, ${esc(S.profile.name)}</h1>
   <div class="hero-grid">
    <div class="ring" role="img" aria-label="Rotina de hoje ${Math.round(p*100)}% concluída">
-    <svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="${R}"/><circle class="fg" cx="80" cy="80" r="${R}" stroke-dasharray="${C*p} ${C}"/></svg>
+    <svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="${R}"/><circle class="fg" cx="80" cy="80" r="${R}" stroke-dasharray="${C*p} ${C}" ${p?"":"stroke-opacity=\"0\""}/></svg>
     <div class="c"><b>${Math.round(p*100)}%</b><span>${doneN} de ${S.habits.length} hábitos</span></div>
    </div>
    <div class="stats">
@@ -475,6 +475,7 @@ function vHoje(){
   </div>
  </section>
  <div class="wrap" style="margin-top:16px">
+  ${bkNag()}
   ${nx?`<button class="card row" data-act="toggle" data-id="${nx.id}" style="text-align:left;width:100%">
     <div style="flex:1"><p class="tiny muted">Próximo hábito · ${esc(nx.t)}</p><h3 style="margin-top:4px">${esc(nx.n)}</h3></div>
     <span class="btn" style="min-height:44px;padding:0 14px">${ic('i-check')}Feito</span></button>`
@@ -756,6 +757,46 @@ async function shareCard(){
  openSheet(`<h2 id="sheetTitle">Seu card de progresso</h2><img src="${url}" alt="Card de progresso" style="width:100%;border-radius:18px;margin:10px 0"><a class="btn full" href="${url}" download="meu-progresso-leve.png">${ic('i-down')}Baixar imagem</a><p class="note" style="margin-top:8px">No celular, você também pode tocar e segurar a imagem para salvar.</p>`);
 }
 
+/* ---------- Backup em arquivo ---------- */
+let pendingBk=null;
+function ago(k){const d=Math.round((new Date(today()+'T12:00')-new Date(k+'T12:00'))/864e5);return d<=0?'hoje':d===1?'ontem':'há '+d+' dias'}
+function validBk(o){return !!(o&&typeof o==='object'&&o.profile&&typeof o.profile.name==='string'&&o.profile.h>0&&o.days&&typeof o.days==='object')}
+async function saveBackup(){
+ S.lastBackup=today();save();
+ const data=JSON.stringify(Object.assign({app:'leve',formato:1,criadoEm:new Date().toISOString()},S));
+ const name='leve-backup-'+today()+'.json',blob=new Blob([data],{type:'application/json'});
+ try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&(isIOS||isAndroid)){await navigator.share({files:[f],title:'Backup do Leve'});toast('Backup pronto. Guarde em Arquivos, Drive ou no WhatsApp.');render();return}}catch(e){if(e&&e.name==='AbortError'){return}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Backup salvo em Downloads: '+name)}catch(e){toast('Não foi possível salvar o arquivo. Use “Copiar como texto”.')}
+ if($('#sheet').classList.contains('on'))profileSheet();render();
+}
+function confirmBk(o){
+ pendingBk=o;const nd=Object.keys(o.days||{}).length,nw=(o.weights||[]).length,dt=o.criadoEm?new Date(o.criadoEm).toLocaleDateString('pt-BR'):'data desconhecida';
+ openSheet(`<h2 id="sheetTitle">Restaurar este backup?</h2>
+ <div class="card" style="margin:12px 0;display:grid;gap:4px"><b>${esc(o.profile.name)}</b><span class="small muted">Backup de ${esc(dt)} · ${nd} ${nd===1?'dia':'dias'} de rotina · ${nw} ${nw===1?'registro':'registros'} de peso</span></div>
+ <p class="small muted" style="margin-bottom:14px">Os dados atuais deste aparelho serão substituídos pelos do backup.</p>
+ <div class="grid2"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn" data-act="bkapply">Restaurar</button></div>`);
+}
+function applyBackup(o){
+ if(!validBk(o))return toast('Backup inválido');
+ const base={profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false},diary:{},meas:[],ch:{},sos:0};
+ const clean=Object.assign(base,o);delete clean.app;delete clean.formato;delete clean.criadoEm;
+ const old=S;S=clean;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){S=old;return toast('Sem espaço para restaurar o backup')}
+ closeSheet();$('#onb').classList.remove('on');location.hash='#hoje';render();confetti();toast('Backup restaurado. Bem-vindo(a) de volta, '+S.profile.name+'!');
+}
+document.addEventListener('change',e=>{
+ if(e.target.id!=='bk-in'&&e.target.id!=='bk-in2')return;const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(err){}e.target.value='';if(!validBk(o))return toast('Esse arquivo não é um backup do Leve');confirmBk(o)};r.readAsText(f);
+});
+function bkNag(){
+ if(!S.profile)return'';let sn=0;try{sn=+localStorage.getItem('leve.bknag')||0}catch(e){}if(Date.now()<sn)return'';
+ const first=[...Object.keys(S.days),...S.weights.map(w=>w.d)].sort()[0];if(!first)return'';
+ const age=(new Date(today())-new Date(first))/864e5,since=S.lastBackup?(new Date(today())-new Date(S.lastBackup))/864e5:1e9;
+ if(age<5||since<14)return'';
+ return `<section class="card row" style="align-items:flex-start;border:2px solid var(--amber)"><div style="flex:1"><h3>Proteja seu progresso</h3><p class="small muted" style="margin-top:4px">${S.lastBackup?'Seu último backup foi '+ago(S.lastBackup)+'.':'Você ainda não fez backup.'} Leva 5 segundos.</p><div class="row" style="margin-top:10px;gap:8px"><button class="btn" style="min-height:44px" data-act="bkfile">${ic('i-down')}Fazer backup</button><button class="chip" data-act="bknag">Depois</button></div></div></section>`;
+}
+try{navigator.storage&&navigator.storage.persisted&&navigator.storage.persisted().then(p=>{if(!p&&navigator.storage.persist)navigator.storage.persist()})}catch(e){}
+
 /* ---------- Gráfico de peso ---------- */
 let ro;
 function drawChart(){
@@ -815,7 +856,8 @@ function onboarding(){
  let h='';
  if(st===0)h=`${onbArt()}<div><h1 style="font-size:34px">Emagreça no seu ritmo, sem sofrimento.</h1><p class="muted" style="margin-top:10px">Rotina diária, água, cardápios brasileiros, receitas e acompanhamento do seu peso. Tudo fica salvo só no seu celular.</p></div>
   <div class="field"><label for="o-name">Como podemos te chamar?</label><input class="input" id="o-name" maxlength="24" value="${esc(ob.name)}" placeholder="Seu nome" autocomplete="given-name"></div>
-  <button class="btn full" data-act="ob-next">Começar</button>`;
+  <button class="btn full" data-act="ob-next">Começar</button>
+  <label class="small" style="text-align:center;color:var(--g2);font-weight:600;cursor:pointer;min-height:44px;display:grid;place-items:center">Já usava o Leve? Restaurar backup<input type="file" id="bk-in2" accept=".json,application/json" hidden></label>`;
  if(st===1)h=`${dots}<h1>Sobre você</h1><p class="muted">Usamos isso só para estimar seu gasto de energia.</p>
   <div class="field"><label>Sexo biológico</label><div class="seg"><button data-act="ob-sex" data-v="f" aria-pressed="${ob.sex==='f'}">Feminino</button><button data-act="ob-sex" data-v="m" aria-pressed="${ob.sex==='m'}">Masculino</button></div></div>
   <div class="field"><label for="o-age">Idade</label><input class="input" id="o-age" type="number" inputmode="numeric" min="12" max="100" value="${esc(ob.age)}" placeholder="Ex.: 32"></div>
@@ -875,8 +917,11 @@ function profileSheet(){
  </div>
  <h3 style="margin:22px 0 10px">Seus dados</h3>
  <div class="card" style="display:grid;gap:10px">
-  <p class="small muted">Tudo fica salvo só neste aparelho. Copie o backup para guardar ou passar para outro celular.</p>
-  <div class="grid2"><button class="btn ghost" data-act="backup">Copiar backup</button><button class="btn ghost" data-act="restore">Restaurar</button></div>
+  <p class="small muted">Tudo fica salvo só neste aparelho. Salve um arquivo de backup para não perder nada se trocar de celular ou limpar o navegador.</p>
+  <p class="small"><b>Último backup:</b> ${S.lastBackup?ago(S.lastBackup):'<span style="color:var(--coral)">nunca feito</span>'}</p>
+  <button class="btn full" data-act="bkfile">${ic('i-down')}Salvar backup (arquivo)</button>
+  <label class="btn ghost full" style="cursor:pointer">${ic('i-swap')}Restaurar de um arquivo<input type="file" id="bk-in" accept=".json,application/json" hidden></label>
+  <div class="row" style="justify-content:center;gap:18px"><button class="tiny muted" data-act="backup" style="text-decoration:underline;min-height:40px">Copiar como texto</button><button class="tiny muted" data-act="restore" style="text-decoration:underline;min-height:40px">Colar texto de backup</button></div>
   <button class="small" data-act="wipe" style="color:var(--coral);text-decoration:underline;min-height:40px">Apagar tudo e recomeçar</button>
  </div>`);
 }
@@ -914,7 +959,10 @@ document.addEventListener('click',e=>{
  if(a==='addweight'){const w=curW()||S.profile.w;return openSheet(`<h2 id="sheetTitle">Registrar peso</h2><form id="wForm" style="display:grid;gap:12px;margin-top:8px"><div class="field"><label for="w-v">Peso (kg)</label><input class="input" id="w-v" type="number" step="0.1" inputmode="decimal" min="30" max="300" value="${w}" autofocus required></div><div class="field"><label for="w-d">Data</label><input class="input" id="w-d" type="date" value="${today()}" max="${today()}" required></div><button class="btn">Salvar</button></form>`)}
  if(a==='profile')return profileSheet();
  if(a==='rem')return;
- if(a==='backup'){const t=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Backup copiado. Cole em uma nota ou mensagem.'),()=>openSheet(`<h2 id="sheetTitle">Seu backup</h2><p class="small muted">Copie todo o texto abaixo.</p><textarea class="input" style="min-height:200px;padding:12px;margin-top:10px" readonly>${esc(t)}</textarea>`));return}
+ if(a==='bkfile'){saveBackup();return}
+ if(a==='bkapply'){applyBackup(pendingBk);pendingBk=null;return}
+ if(a==='bknag'){try{localStorage.setItem('leve.bknag',Date.now()+7*864e5)}catch(e){}return render()}
+ if(a==='backup'){S.lastBackup=today();save();const t=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Backup copiado. Cole em uma nota ou mensagem.'),()=>openSheet(`<h2 id="sheetTitle">Seu backup</h2><p class="small muted">Copie todo o texto abaixo.</p><textarea class="input" style="min-height:200px;padding:12px;margin-top:10px" readonly>${esc(t)}</textarea>`));return}
  if(a==='restore')return openSheet(`<h2 id="sheetTitle">Restaurar backup</h2><form id="rForm" style="display:grid;gap:12px;margin-top:8px"><textarea class="input" id="r-t" style="min-height:180px;padding:12px" placeholder="Cole aqui o texto do backup" required></textarea><button class="btn">Restaurar</button></form>`);
  if(a==='wipe')return openSheet(`<h2 id="sheetTitle">Apagar tudo?</h2><p class="muted" style="margin:8px 0 16px">Seu perfil, histórico, pesos e listas serão apagados deste aparelho. Não dá para desfazer.</p><div class="grid2"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn coral" data-act="wipe2">Apagar</button></div>`);
  if(a==='wipe2'){try{localStorage.removeItem(KEY)}catch(e){}location.hash='';location.reload();return}
@@ -967,7 +1015,7 @@ document.addEventListener('submit',e=>{
  if(f.id==='profForm'){const p=S.profile;const n=f.name.value.trim(),age=+f.age.value,h=+f.h.value,goal=+String(f.goal.value).replace(',','.');
   if(!n||!(age>=12&&age<=100)||!(h>=120&&h<=230)||!(goal>=30&&goal<=300))return toast('Confira os campos');
   Object.assign(p,{name:n,age,h,goal,act:+f.act.value});save();closeSheet();render();toast('Perfil atualizado')}
- if(f.id==='rForm'){try{const o=JSON.parse($('#r-t').value);if(!o||!o.profile)throw 0;S=Object.assign(S,o);save();closeSheet();render();toast('Backup restaurado')}catch(err){toast('Texto de backup inválido')}}
+ if(f.id==='rForm'){let o=null;try{o=JSON.parse($('#r-t').value)}catch(err){}if(!validBk(o))return toast('Texto de backup inválido');confirmBk(o)}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&$('#onb').classList.contains('on')&&e.target.tagName==='INPUT'){e.preventDefault();const b=$('#onbBody [data-act=ob-next]');b&&b.click()}});
 

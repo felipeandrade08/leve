@@ -1,5 +1,5 @@
 // Leve — service worker: funciona offline e mostra lembretes
-const CACHE = 'leve-v3';
+const CACHE = 'leve-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 
 self.addEventListener('install', e => {

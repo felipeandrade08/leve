@@ -2,7 +2,10 @@
 
 App web instalável (PWA) para emagrecimento saudável: rotina diária de hábitos, controle de água, cardápios e receitas brasileiras, lista de compras, acompanhamento de peso com gráfico, conquistas, dicas e quiz "Mito ou verdade".
 
-Site estático, sem build e sem dependências: HTML, CSS e JavaScript puro. Os dados de cada pessoa ficam salvos só no próprio aparelho (localStorage).
+Site estático, sem build e sem dependências: HTML, CSS e JavaScript puro. Os dados de cada pessoa ficam salvos só no próprio aparelho (localStorage, chave `leve.v1`). Nada é enviado a servidores.
+
+### Backup
+Em **Perfil → Seus dados** a pessoa salva um arquivo `leve-backup-AAAA-MM-DD.json` (no celular abre o menu de compartilhar: Arquivos, Drive, WhatsApp) e restaura em outro aparelho, inclusive direto na tela de boas-vindas. O app lembra de fazer backup a cada 14 dias e pede armazenamento persistente ao navegador.
 
 ## Arquivos
 
