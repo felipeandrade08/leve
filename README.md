@@ -1,0 +1,35 @@
+# Leve — emagreça no seu ritmo
+
+App web instalável (PWA) para emagrecimento saudável: rotina diária de hábitos, controle de água, cardápios e receitas brasileiras, lista de compras, acompanhamento de peso com gráfico, conquistas, dicas e quiz "Mito ou verdade".
+
+Site estático, sem build e sem dependências: HTML, CSS e JavaScript puro. Os dados de cada pessoa ficam salvos só no próprio aparelho (localStorage).
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | O app completo |
+| `manifest.webmanifest` | Nome, cores e ícones do app instalado |
+| `sw.js` | Service worker: funcionamento offline e notificações |
+| `*.png` | Ícones (Android, iPhone, favicon) |
+| `vercel.json` | Cabeçalhos certos para o service worker e o manifest |
+
+## Publicar na Vercel
+
+1. Suba esta pasta para um repositório no GitHub.
+2. Na Vercel: **Add New → Project → Import** o repositório.
+3. Framework preset: **Other**. Build command e output directory: deixe em branco.
+4. **Deploy**. Cada `git push` publica uma nova versão automaticamente.
+
+## Atualizar o app
+
+Ao mudar arquivos, troque a versão em `sw.js` (`const CACHE = 'leve-v2'` → `'leve-v3'`) para que os celulares com o app instalado baixem a nova versão.
+
+## Rodar localmente
+
+```bash
+python3 -m http.server 8080
+# abra http://localhost:8080
+```
+
+> Os números do app (calorias, IMC, água) são estimativas educativas e não substituem orientação de médico ou nutricionista.

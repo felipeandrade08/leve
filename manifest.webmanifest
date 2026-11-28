@@ -1,0 +1,22 @@
+{
+  "name": "Leve — emagreça no seu ritmo",
+  "short_name": "Leve",
+  "description": "Rotina diária, água, cardápios, receitas, dicas e acompanhamento de peso para emagrecer com saúde.",
+  "lang": "pt-BR",
+  "start_url": "./#hoje",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8f5",
+  "theme_color": "#1f8a5b",
+  "categories": ["health", "fitness", "lifestyle", "food"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Beber água", "url": "./#hoje", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Registrar peso", "url": "./#progresso", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
