@@ -1,6 +1,6 @@
-# Leve — emagreça no seu ritmo
+# Leve — seu objetivo no seu ritmo
 
-App web instalável (PWA) para emagrecimento saudável: página de apresentação, rotina diária de hábitos, desafios, movimento (atividades, passos e meta de 150 min/semana), controle de água, cardápios e 13 receitas brasileiras, planejador da semana com lista de compras automática, diário alimentar, SOS da vontade, peso e medidas com gráfico, conquistas, dicas, quiz e modo família (vários perfis no mesmo aparelho).
+App web instalável (PWA) de alimentação e hábitos para **todos os objetivos** (emagrecer, manter, ganhar peso, ganhar massa muscular), com filtros vegetariano, vegano, sem lactose e sem glúten, cerca de 80 opções de refeição e substituições para o que a pessoa tem em casa. Inclui: página de apresentação, rotina diária de hábitos, desafios, movimento (atividades, passos e meta de 150 min/semana), controle de água, cardápios e 13 receitas brasileiras, planejador da semana com lista de compras automática, diário alimentar, SOS da vontade, peso e medidas com gráfico, conquistas, dicas, quiz e modo família (vários perfis no mesmo aparelho).
 
 Site estático, sem build e sem dependências: HTML, CSS e JavaScript puro. Os dados de cada pessoa ficam salvos só no próprio aparelho (localStorage, chave `leve.v1`). Nada é enviado a servidores.
 
@@ -36,3 +36,7 @@ python3 -m http.server 8080
 ```
 
 > Os números do app (calorias, IMC, água) são estimativas educativas e não substituem orientação de médico ou nutricionista.
+
+## Estatísticas de acesso
+
+O site carrega o Vercel Web Analytics (`/_vercel/insights/script.js`), que conta visitas de forma anônima, sem cookies e sem nomes. Para ver os números, ative em **Vercel → projeto → Analytics → Enable**.

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leve — emagreça no seu ritmo</title>
-<meta name="description" content="Rotina diária, água, cardápios, receitas, dicas e acompanhamento de peso para emagrecer com saúde.">
+<title>Leve — seu objetivo no seu ritmo</title>
+<meta name="description" content="Emagrecer, manter, ganhar peso ou massa muscular: rotina diária, cardápios brasileiros com várias opções, receitas, treinos e progresso. Grátis e sem cadastro.">
 <meta name="theme-color" content="#1f8a5b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Leve — emagreça no seu ritmo">
-<meta property="og:description" content="Rotina diária, água, cardápios brasileiros, receitas, desafios e progresso. Grátis, sem cadastro e funciona sem internet.">
+<meta property="og:title" content="Leve — seu objetivo no seu ritmo">
+<meta property="og:description" content="Emagrecer, manter, ganhar peso ou massa muscular. Cardápios brasileiros com várias opções, rotina, receitas e progresso. Grátis e sem cadastro.">
 <meta property="og:url" content="https://leve-umber.vercel.app/">
 <meta property="og:image" content="https://leve-umber.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Leve: emagreça no seu ritmo, sem dieta maluca">
+<meta property="og:image:alt" content="Leve: emagrecer, ganhar massa ou só viver melhor">
 <meta property="og:site_name" content="Leve">
 <meta name="twitter:image" content="https://leve-umber.vercel.app/og.png">
 <link rel="canonical" href="https://leve-umber.vercel.app/">
@@ -24,6 +24,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leve">
 <link rel="manifest" href="manifest.webmanifest">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -297,6 +299,15 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .l-faq details p{padding-bottom:14px}
 .l-cta{background:var(--g);color:#fff;text-align:center;margin-top:clamp(36px,6vw,72px);padding:clamp(40px,7vw,80px) max(5vw,18px) calc(40px + var(--safe-b))}
 @media(max-width:700px){.l-hero{grid-template-columns:1fr}.l-phone{width:min(220px,70%)}}
+
+.meal2{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.meal2:first-child{border-top:0}
+.meal2 .k{font-size:13px;font-weight:600;color:var(--g2)}.meal2 .n{font-weight:500}
+.meal2 .chip{min-height:36px;font-size:13px}
+.gtips{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.subrow{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}.subrow:first-child{border-top:0}
+.objopt{display:flex!important;gap:12px;align-items:center}.objopt>span:last-child{display:grid}
+.pill svg{color:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -366,57 +377,153 @@ const HABITS0=[
  {id:'h8',t:'22:00',n:'Telas desligadas',d:'Prepara o corpo para dormir'},
  {id:'h9',t:'23:00',n:'Dormir 7 a 9 horas',d:'Sono curto aumenta a fome no dia seguinte'}];
 
+/* t = o que a refeição contém: c carne/frango, f peixe, o ovo, l leite/laticínio, g glúten */
 const MEALS={
  'Café da manhã':[
-  {n:'Ovos mexidos, pão integral e mamão',k:'≈ 380 kcal',i:['Ovos','Pão integral','Mamão']},
-  {n:'Iogurte natural com aveia, banana e canela',k:'≈ 320 kcal',i:['Iogurte natural','Aveia','Banana','Canela']},
-  {n:'Tapioca com queijo branco e tomate',k:'≈ 340 kcal',i:['Goma de tapioca','Queijo branco','Tomate']},
-  {n:'Cuscuz com ovo cozido e café sem açúcar',k:'≈ 360 kcal',i:['Flocão de milho','Ovos','Café']},
-  {n:'Crepioca de frango com fruta',k:'≈ 350 kcal',i:['Ovos','Goma de tapioca','Peito de frango','Frutas da estação']},
-  {n:'Pão integral com ricota e melão',k:'≈ 310 kcal',i:['Pão integral','Ricota','Melão']},
-  {n:'Vitamina de banana com aveia e leite',k:'≈ 330 kcal',i:['Banana','Aveia','Leite']}],
+  {n:'Ovos mexidos, pão integral e mamão',kc:380,p:20,t:['o','g'],i:['Ovos','Pão integral','Mamão']},
+  {n:'Iogurte natural com aveia, banana e canela',kc:320,p:14,t:['l','g'],i:['Iogurte natural','Aveia','Banana','Canela']},
+  {n:'Tapioca com queijo branco e tomate',kc:340,p:16,t:['l'],i:['Goma de tapioca','Queijo branco','Tomate']},
+  {n:'Cuscuz com ovo cozido e café',kc:360,p:15,t:['o'],i:['Flocão de milho','Ovos','Café']},
+  {n:'Crepioca de frango com fruta',kc:350,p:25,t:['o','c'],i:['Ovos','Goma de tapioca','Peito de frango','Frutas da estação']},
+  {n:'Pão integral com ricota e melão',kc:310,p:14,t:['l','g'],i:['Pão integral','Ricota','Melão']},
+  {n:'Vitamina de banana com aveia e leite',kc:330,p:13,t:['l','g'],i:['Banana','Aveia','Leite']},
+  {n:'Omelete de 2 ovos com queijo e uma fruta',kc:330,p:21,t:['o','l'],i:['Ovos','Queijo branco','Frutas da estação']},
+  {n:'Batata-doce cozida com ovos e café',kc:360,p:16,t:['o'],i:['Batata-doce','Ovos','Café']},
+  {n:'Smoothie de frutas vermelhas com iogurte e chia',kc:280,p:13,t:['l'],i:['Frutas vermelhas','Iogurte natural','Chia']},
+  {n:'Mingau de aveia com bebida vegetal e frutas',kc:300,p:9,t:['g'],i:['Aveia','Bebida vegetal','Frutas da estação']},
+  {n:'Tapioca com pasta de amendoim e banana',kc:380,p:11,t:[],i:['Goma de tapioca','Pasta de amendoim','Banana']},
+  {n:'Cuscuz com tofu mexido e tomate',kc:350,p:18,t:[],i:['Flocão de milho','Tofu','Tomate']},
+  {n:'Pão integral com homus, tomate e rúcula',kc:320,p:12,t:['g'],i:['Pão integral','Grão-de-bico','Tomate','Rúcula']},
+  {n:'Pão integral com pasta de amendoim e banana',kc:360,p:12,t:['g'],i:['Pão integral','Pasta de amendoim','Banana']},
+  {n:'Vitamina de frutas com bebida vegetal e aveia',kc:310,p:8,t:['g'],i:['Frutas da estação','Bebida vegetal','Aveia']},
+  {n:'Batata-doce com pasta de amendoim e café',kc:340,p:9,t:[],i:['Batata-doce','Pasta de amendoim','Café']},
+  {n:'Pão de queijo caseiro (3 un.) com fruta',kc:330,p:9,t:['l','o'],i:['Polvilho','Queijo ralado','Ovos','Frutas da estação']}],
  'Almoço':[
-  {n:'Arroz, feijão, frango grelhado e salada à vontade',k:'≈ 550 kcal',i:['Arroz','Feijão','Peito de frango','Alface','Tomate']},
-  {n:'Peixe assado, purê de abóbora e legumes',k:'≈ 480 kcal',i:['Filé de peixe','Abóbora','Brócolis','Cenoura']},
-  {n:'Carne moída magra com abobrinha, arroz integral e salada',k:'≈ 560 kcal',i:['Carne moída magra','Abobrinha','Arroz integral','Alface','Tomate']},
-  {n:'Omelete de legumes, batata-doce e salada verde',k:'≈ 470 kcal',i:['Ovos','Batata-doce','Abobrinha','Alface']},
-  {n:'Salada de grão-de-bico com atum e folhas',k:'≈ 450 kcal',i:['Grão-de-bico','Atum em água','Alface','Tomate','Pepino']},
-  {n:'Frango desfiado, mandioca cozida e couve refogada',k:'≈ 540 kcal',i:['Peito de frango','Mandioca','Couve']},
-  {n:'Escondidinho de abóbora com carne e salada',k:'≈ 520 kcal',i:['Abóbora','Carne moída magra','Alface','Tomate']}],
+  {n:'Arroz, feijão, frango grelhado e salada à vontade',kc:550,p:40,t:['c'],i:['Arroz','Feijão','Peito de frango','Alface','Tomate']},
+  {n:'Peixe assado, purê de abóbora e legumes',kc:480,p:35,t:['f'],i:['Filé de peixe','Abóbora','Brócolis','Cenoura']},
+  {n:'Carne moída magra com abobrinha, arroz integral e salada',kc:560,p:35,t:['c'],i:['Carne moída magra','Abobrinha','Arroz integral','Alface','Tomate']},
+  {n:'Omelete de legumes, batata-doce e salada verde',kc:470,p:24,t:['o'],i:['Ovos','Batata-doce','Abobrinha','Alface']},
+  {n:'Salada de grão-de-bico com atum e folhas',kc:450,p:30,t:['f'],i:['Grão-de-bico','Atum em lata','Alface','Tomate','Pepino']},
+  {n:'Frango desfiado, mandioca cozida e couve refogada',kc:540,p:38,t:['c'],i:['Peito de frango','Mandioca','Couve']},
+  {n:'Escondidinho de abóbora com carne e salada',kc:520,p:32,t:['c','l'],i:['Abóbora','Carne moída magra','Queijo ralado','Alface']},
+  {n:'Arroz, feijão, ovo e legumes refogados',kc:500,p:22,t:['o'],i:['Arroz','Feijão','Ovos','Cenoura','Abobrinha']},
+  {n:'Bife acebolado, arroz, feijão e salada',kc:600,p:38,t:['c'],i:['Carne (patinho ou alcatra)','Cebola','Arroz','Feijão','Alface']},
+  {n:'Macarrão integral à bolonhesa com salada',kc:580,p:34,t:['c','g'],i:['Macarrão integral','Carne moída magra','Molho de tomate','Alface']},
+  {n:'Sardinha assada, batata cozida e salada',kc:480,p:30,t:['f'],i:['Sardinha','Batata','Alface','Tomate']},
+  {n:'Feijoada leve com arroz, couve e laranja',kc:560,p:30,t:['c'],i:['Feijão preto','Carne (patinho ou alcatra)','Arroz','Couve','Laranja']},
+  {n:'Arroz, lentilha, tofu grelhado e salada',kc:520,p:28,t:[],i:['Arroz','Lentilha','Tofu','Alface','Tomate']},
+  {n:'Strogonoff de grão-de-bico com arroz e salada',kc:520,p:18,t:[],i:['Grão-de-bico','Champignon','Leite de coco','Arroz','Alface']},
+  {n:'Arroz, feijão, proteína de soja refogada e salada',kc:540,p:32,t:[],i:['Arroz','Feijão','Proteína de soja','Alface','Tomate']},
+  {n:'Bowl de arroz, feijão-preto, abacate e legumes',kc:580,p:20,t:[],i:['Arroz','Feijão preto','Abacate','Cenoura','Tomate']},
+  {n:'Quinoa com grão-de-bico e legumes assados',kc:500,p:20,t:[],i:['Quinoa','Grão-de-bico','Abobrinha','Cenoura']},
+  {n:'Escondidinho de mandioca com proteína de soja',kc:540,p:28,t:[],i:['Mandioca','Proteína de soja','Tomate','Cebola']},
+  {n:'Macarrão integral com lentilha ao sugo',kc:560,p:24,t:['g'],i:['Macarrão integral','Lentilha','Molho de tomate']},
+  {n:'Lasanha de berinjela com ricota e salada',kc:480,p:26,t:['l'],i:['Berinjela','Ricota','Molho de tomate','Alface']}],
  'Lanche':[
-  {n:'Maçã + 1 punhado de castanhas',k:'≈ 180 kcal',i:['Maçã','Castanhas']},
-  {n:'Iogurte natural com morangos',k:'≈ 150 kcal',i:['Iogurte natural','Morangos']},
-  {n:'Pipoca de panela com pouco óleo (2 xícaras)',k:'≈ 130 kcal',i:['Milho de pipoca']},
-  {n:'Pão integral com pasta de amendoim fina',k:'≈ 200 kcal',i:['Pão integral','Pasta de amendoim']},
-  {n:'Banana com aveia e canela',k:'≈ 170 kcal',i:['Banana','Aveia','Canela']},
-  {n:'Cenoura e pepino em palitos com homus',k:'≈ 160 kcal',i:['Cenoura','Pepino','Grão-de-bico']},
-  {n:'Ovo cozido e uma fruta',k:'≈ 150 kcal',i:['Ovos','Frutas da estação']}],
+  {n:'Maçã + 1 punhado de castanhas',kc:180,p:4,t:[],i:['Maçã','Castanhas']},
+  {n:'Iogurte natural com morangos',kc:150,p:9,t:['l'],i:['Iogurte natural','Morangos']},
+  {n:'Pipoca de panela com pouco óleo (2 xícaras)',kc:130,p:4,t:[],i:['Milho de pipoca']},
+  {n:'Pão integral com pasta de amendoim',kc:200,p:8,t:['g'],i:['Pão integral','Pasta de amendoim']},
+  {n:'Banana com aveia e canela',kc:170,p:4,t:['g'],i:['Banana','Aveia','Canela']},
+  {n:'Palitos de cenoura e pepino com homus',kc:160,p:6,t:[],i:['Cenoura','Pepino','Grão-de-bico']},
+  {n:'Ovo cozido e uma fruta',kc:150,p:7,t:['o'],i:['Ovos','Frutas da estação']},
+  {n:'Queijo branco com uma fruta',kc:170,p:10,t:['l'],i:['Queijo branco','Frutas da estação']},
+  {n:'Mix de castanhas e frutas secas (1 punhado)',kc:190,p:5,t:[],i:['Castanhas','Uva-passa']},
+  {n:'Vitamina de mamão com leite',kc:180,p:8,t:['l'],i:['Mamão','Leite']},
+  {n:'Iogurte de soja com granola sem açúcar',kc:190,p:7,t:['g'],i:['Iogurte de soja','Granola']},
+  {n:'Sanduíche natural de frango',kc:280,p:20,t:['c','g'],i:['Pão integral','Peito de frango','Cenoura','Alface']},
+  {n:'Shake de banana, leite e pasta de amendoim',kc:350,p:15,t:['l'],i:['Banana','Leite','Pasta de amendoim']},
+  {n:'Batata-doce assada com canela',kc:160,p:2,t:[],i:['Batata-doce','Canela']}],
  'Jantar':[
-  {n:'Sopa de legumes com frango',k:'≈ 350 kcal',i:['Peito de frango','Cenoura','Abobrinha','Chuchu']},
-  {n:'Salada completa com atum, ovo e grão-de-bico',k:'≈ 400 kcal',i:['Atum em água','Ovos','Grão-de-bico','Alface','Tomate']},
-  {n:'Wrap integral de frango com folhas',k:'≈ 380 kcal',i:['Pão folha integral (wrap)','Peito de frango','Alface','Tomate']},
-  {n:'Crepioca de queijo com salada',k:'≈ 340 kcal',i:['Ovos','Goma de tapioca','Queijo branco','Alface']},
-  {n:'Peixe grelhado com legumes no vapor',k:'≈ 360 kcal',i:['Filé de peixe','Brócolis','Cenoura']},
-  {n:'Omelete de espinafre com tomate',k:'≈ 300 kcal',i:['Ovos','Espinafre','Tomate']},
-  {n:'Caldo de abóbora com carne desfiada',k:'≈ 370 kcal',i:['Abóbora','Carne (acém ou patinho)']}]};
+  {n:'Sopa de legumes com frango',kc:350,p:25,t:['c'],i:['Peito de frango','Cenoura','Abobrinha','Chuchu']},
+  {n:'Salada completa com atum, ovo e grão-de-bico',kc:400,p:30,t:['f','o'],i:['Atum em lata','Ovos','Grão-de-bico','Alface','Tomate']},
+  {n:'Wrap integral de frango com folhas',kc:380,p:28,t:['c','g'],i:['Pão folha integral (wrap)','Peito de frango','Alface','Tomate']},
+  {n:'Crepioca de queijo com salada',kc:340,p:18,t:['o','l'],i:['Ovos','Goma de tapioca','Queijo branco','Alface']},
+  {n:'Peixe grelhado com legumes no vapor',kc:360,p:32,t:['f'],i:['Filé de peixe','Brócolis','Cenoura']},
+  {n:'Omelete de espinafre com tomate',kc:300,p:20,t:['o'],i:['Ovos','Espinafre','Tomate']},
+  {n:'Caldo de abóbora com carne desfiada',kc:370,p:24,t:['c'],i:['Abóbora','Carne (patinho ou alcatra)']},
+  {n:'Arroz, feijão, ovo e salada',kc:450,p:20,t:['o'],i:['Arroz','Feijão','Ovos','Alface']},
+  {n:'Frango grelhado com purê de batata-doce e brócolis',kc:450,p:38,t:['c'],i:['Peito de frango','Batata-doce','Brócolis']},
+  {n:'Panqueca integral de carne com salada',kc:430,p:28,t:['c','o','g'],i:['Farinha integral','Ovos','Carne moída magra','Alface']},
+  {n:'Tofu grelhado com legumes e arroz integral',kc:420,p:22,t:[],i:['Tofu','Arroz integral','Brócolis','Cenoura']},
+  {n:'Sopa de lentilha com legumes',kc:380,p:18,t:[],i:['Lentilha','Cenoura','Abóbora','Cebola']},
+  {n:'Hambúrguer de grão-de-bico com salada',kc:400,p:16,t:[],i:['Grão-de-bico','Cebola','Alface','Tomate']},
+  {n:'Caldo de feijão com legumes e couve',kc:360,p:16,t:[],i:['Feijão','Cenoura','Couve']},
+  {n:'Cuscuz com legumes refogados e feijão',kc:420,p:15,t:[],i:['Flocão de milho','Feijão','Abobrinha','Cenoura']},
+  {n:'Omelete de grão-de-bico (sem ovo) com salada',kc:340,p:16,t:[],i:['Farinha de grão-de-bico','Tomate','Cebola','Alface']},
+  {n:'Pizza de frigideira integral com queijo e tomate',kc:420,p:22,t:['l','g'],i:['Farinha integral','Queijo branco','Tomate']}],
+ 'Ceia':[
+  {n:'Iogurte natural com aveia e mel',kc:250,p:12,t:['l','g'],i:['Iogurte natural','Aveia','Mel']},
+  {n:'Leite com cacau e banana',kc:260,p:10,t:['l'],i:['Leite','Cacau em pó','Banana']},
+  {n:'Pão integral com queijo branco',kc:240,p:13,t:['l','g'],i:['Pão integral','Queijo branco']},
+  {n:'Vitamina de abacate com leite',kc:320,p:9,t:['l'],i:['Abacate','Leite']},
+  {n:'Banana com pasta de amendoim',kc:260,p:7,t:[],i:['Banana','Pasta de amendoim']},
+  {n:'Iogurte de soja com castanhas',kc:230,p:9,t:[],i:['Iogurte de soja','Castanhas']},
+  {n:'Ovos mexidos com tapioca',kc:280,p:15,t:['o'],i:['Ovos','Goma de tapioca']},
+  {n:'Vitamina de banana com bebida vegetal e aveia',kc:300,p:8,t:['g'],i:['Banana','Bebida vegetal','Aveia']},
+  {n:'Pão integral com homus',kc:240,p:9,t:['g'],i:['Pão integral','Grão-de-bico']},
+  {n:'Tapioca com pasta de amendoim',kc:280,p:7,t:[],i:['Goma de tapioca','Pasta de amendoim']},
+  {n:'Mingau de aveia com leite e canela',kc:270,p:11,t:['l','g'],i:['Aveia','Leite','Canela']}]};
+
+const OBJ={
+ perder:{n:'Emagrecer',d:'Perder gordura com um déficit leve, sem passar fome',delta:-500,pf:1.6,fr:[.5,.25,.25],ic:'i-scale'},
+ manter:{n:'Manter o peso',d:'Comer bem, ter energia e manter a forma',delta:0,pf:1.2,fr:[.5,.25,.25],ic:'i-heart'},
+ ganhar:{n:'Ganhar peso',d:'Engordar com saúde, sem depender de besteiras',delta:400,pf:1.5,fr:[.25,.25,.5],ic:'i-plus'},
+ massa:{n:'Ganhar massa muscular',d:'Mais proteína, mais força e treino de musculação',delta:250,pf:1.8,fr:[.34,.33,.33],ic:'i-run'}};
+const DIETS=[{id:'veg',n:'Vegetariano',x:['c','f']},{id:'vegan',n:'Vegano',x:['c','f','o','l']},{id:'lac',n:'Sem lactose',x:['l']},{id:'glu',n:'Sem glúten',x:['g']}];
+const GOALTIPS={
+ perder:['Metade do prato com vegetais: volume que sacia com poucas calorias.','Proteína em todas as refeições segura a fome.','Evite calorias líquidas: refrigerante, suco de caixinha e álcool.'],
+ manter:['Mantenha a regularidade das refeições e do sono.','Pese-se a cada 1 ou 2 semanas para pegar variações cedo.','Equilíbrio: 80% comida de verdade, 20% flexibilidade.'],
+ ganhar:['Coma a cada 3 horas e não pule refeições.','Inclua alimentos nutritivos e calóricos: abacate, castanhas, pasta de amendoim, azeite.','Vitaminas e shakes ajudam quando falta apetite. Faça a ceia.'],
+ massa:['Proteína em todas as refeições, distribuída ao longo do dia.','Treino de força 3 a 5 vezes por semana, aumentando a carga aos poucos.','Durma 7 a 9 horas: o músculo cresce no descanso.']};
+const SUBS={
+ 'Peito de frango':['Ovos','Carne moída magra','Atum em lata','Tofu'],'Carne moída magra':['Frango desfiado','Ovos','Lentilha','Proteína de soja'],
+ 'Carne (patinho ou alcatra)':['Frango','Carne moída magra','Ovos','Proteína de soja'],'Filé de peixe':['Sardinha em lata','Atum em lata','Frango','Ovos'],
+ 'Sardinha':['Atum em lata','Filé de peixe','Frango','Ovos'],'Atum em lata':['Sardinha em lata','Frango desfiado','Ovos','Grão-de-bico'],
+ 'Ovos':['Queijo branco','Frango desfiado','Tofu','Grão-de-bico'],'Tofu':['Ovos','Grão-de-bico','Proteína de soja','Lentilha'],
+ 'Arroz':['Batata','Mandioca','Macarrão','Cuscuz','Batata-doce'],'Arroz integral':['Arroz branco','Batata','Mandioca','Quinoa'],
+ 'Feijão':['Lentilha','Grão-de-bico','Ervilha'],'Feijão preto':['Feijão carioca','Lentilha'],'Lentilha':['Feijão','Grão-de-bico','Ervilha'],'Grão-de-bico':['Feijão branco','Lentilha','Ervilha'],
+ 'Pão integral':['Tapioca','Cuscuz','Batata-doce','Pão francês'],'Pão folha integral (wrap)':['Tapioca','Pão integral','Folha de alface grande'],
+ 'Macarrão integral':['Arroz','Batata','Abobrinha em fitas'],'Farinha integral':['Aveia','Farinha de arroz','Tapioca'],
+ 'Goma de tapioca':['Pão integral','Cuscuz','Aveia (vira crepioca)'],'Flocão de milho':['Tapioca','Pão integral','Batata-doce'],
+ 'Iogurte natural':['Coalhada','Leite','Iogurte de soja','Kefir'],'Iogurte de soja':['Iogurte natural','Bebida vegetal com fruta'],
+ 'Queijo branco':['Ricota','Cottage','Ovo','Tofu'],'Ricota':['Queijo branco','Cottage','Homus'],'Queijo ralado':['Queijo branco','Levedura nutricional'],
+ 'Leite':['Bebida de aveia','Bebida de soja','Iogurte batido com água'],'Bebida vegetal':['Leite','Bebida de soja','Água com aveia batida'],
+ 'Leite de coco':['Creme de castanha','Iogurte natural','Bebida vegetal'],
+ 'Aveia':['Farelo de aveia','Chia','Linhaça','Tapioca granulada'],'Granola':['Aveia','Castanhas picadas'],'Chia':['Linhaça','Aveia'],
+ 'Batata-doce':['Batata','Mandioca','Inhame','Arroz'],'Batata':['Batata-doce','Mandioca','Inhame'],'Mandioca':['Batata','Batata-doce','Inhame'],
+ 'Abóbora':['Batata','Mandioquinha','Cenoura'],'Castanhas':['Amendoim','Sementes de girassol'],'Pasta de amendoim':['Amendoim torrado','Castanhas'],
+ 'Abacate':['Banana com pasta de amendoim','Castanhas'],'Mel':['Fruta amassada','Canela'],'Cacau em pó':['Canela','Café'],'Champignon':['Abobrinha','Berinjela'],
+ 'Molho de tomate':['Tomate picado refogado'],'Proteína de soja':['Lentilha','Grão-de-bico','Carne moída magra','Tofu'],'Quinoa':['Arroz','Cuscuz','Batata'],'Berinjela':['Abobrinha','Chuchu'],'Polvilho':['Tapioca','Pão integral'],'Farinha de grão-de-bico':['Ovos','Tofu amassado','Farinha de arroz com linhaça'],'Uva-passa':['Banana-passa','Qualquer fruta seca']};
+const FRUITS=['Banana','Maçã','Mamão','Melão','Morangos','Frutas da estação','Frutas vermelhas','Laranja'];
+const VEGS=['Alface','Tomate','Pepino','Rúcula','Couve','Espinafre','Brócolis','Cenoura','Abobrinha','Chuchu','Cebola'];
+const DKW={c:['frango','carne'],f:['atum','sardinha','peixe'],o:['ovo'],l:['leite','iogurte','queijo','ricota','cottage','coalhada','kefir'],g:['pão','macarrão','aveia','farelo','granola','farinha integral']};
+function subsFor(ing){
+ let l=SUBS[ing]||(FRUITS.includes(ing)?['Qualquer fruta da estação']:VEGS.includes(ing)?['Qualquer legume ou verdura que tiver']:null);
+ if(!l)return null;const ex=dietX();
+ return l.filter(x=>{const lx=x.toLowerCase();return !ex.some(t=>(DKW[t]||[]).some(w=>lx.includes(w))&&!(t==='l'&&/soja|vegetal|coco|castanha|aveia batida/.test(lx))&&!(t==='g'&&/farinha de arroz/.test(lx)))});
+}
 
 const MOVES=[{n:'Caminhada',m:3.5},{n:'Corrida',m:8},{n:'Bicicleta',m:6},{n:'Musculação',m:5},{n:'Dança',m:5},{n:'Natação',m:7},{n:'Funcional',m:7},{n:'Yoga e alongamento',m:2.5},{n:'Futebol',m:7},{n:'Outro',m:4}];
 const INTS=[{n:'Leve',f:.8,w:.5},{n:'Moderada',f:1,w:1},{n:'Intensa',f:1.3,w:2}];
 
 const RECIPES=[
- {id:'r1',g:'Café',n:'Crepioca de frango',time:'10 min',kcal:'≈ 300 kcal',c:'#f5b83d',ing:['1 ovo','2 colheres (sopa) de goma de tapioca','3 colheres (sopa) de frango desfiado','1 colher (sopa) de requeijão light','Sal, orégano e tomate a gosto'],st:['Bata o ovo com a tapioca e uma pitada de sal.','Despeje em frigideira antiaderente aquecida e espalhe.','Quando firmar, vire e recheie com frango, requeijão e tomate.','Dobre ao meio e sirva com salada.']},
- {id:'r2',g:'Principal',n:'Frango grelhado com limão',time:'25 min',kcal:'≈ 260 kcal',c:'#ff6b4a',ing:['2 filés de peito de frango','1 limão','2 dentes de alho amassados','1 colher (chá) de azeite','Páprica, sal e salsinha'],st:['Tempere o frango com limão, alho, páprica e sal por 15 min.','Aqueça a frigideira com o azeite.','Grelhe 5 a 6 min de cada lado, até dourar e não ficar rosado por dentro.','Finalize com salsinha.']},
- {id:'r3',g:'Principal',n:'Sopa de legumes com frango',time:'35 min',kcal:'≈ 320 kcal',c:'#1f8a5b',ing:['150 g de frango em cubos','1 cenoura','1 abobrinha','1 chuchu','1/2 cebola e 2 dentes de alho','1 litro de água','Cheiro-verde'],st:['Refogue cebola e alho com um fio de azeite.','Junte o frango e doure.','Acrescente os legumes picados e a água.','Cozinhe por 20 min, acerte o sal e finalize com cheiro-verde.']},
- {id:'r4',g:'Principal',n:'Salada de grão-de-bico',time:'15 min',kcal:'≈ 380 kcal',c:'#d4a017',ing:['1 xícara de grão-de-bico cozido','1 lata de atum em água','1 tomate','1/2 pepino','1/4 de cebola roxa','Limão, azeite, sal e hortelã'],st:['Pique tomate, pepino e cebola.','Misture com o grão-de-bico e o atum escorrido.','Tempere com limão, 1 colher (chá) de azeite, sal e hortelã.','Sirva gelada: rende 2 porções.']},
- {id:'r5',g:'Café',n:'Panqueca de banana e aveia',time:'10 min',kcal:'≈ 280 kcal',c:'#c9a227',ing:['1 banana madura','1 ovo','3 colheres (sopa) de aveia','Canela a gosto'],st:['Amasse a banana e misture com ovo, aveia e canela.','Aqueça frigideira antiaderente em fogo baixo.','Faça pequenas panquecas, 2 min de cada lado.','Sirva com frutas vermelhas ou iogurte.']},
- {id:'r6',g:'Principal',n:'Escondidinho de abóbora',time:'40 min',kcal:'≈ 420 kcal',c:'#e8833a',ing:['500 g de abóbora cabotiá','300 g de carne moída magra','1 cebola e 2 dentes de alho','1 tomate','2 colheres (sopa) de queijo ralado','Sal, pimenta e cheiro-verde'],st:['Cozinhe a abóbora e amasse como purê, com sal.','Refogue cebola e alho, junte a carne e o tomate até cozinhar bem.','Em refratário, coloque a carne e cubra com o purê.','Polvilhe queijo e leve ao forno por 15 min. Rende 3 porções.']},
- {id:'r7',g:'Café',n:'Overnight oats de morango',time:'5 min',kcal:'≈ 290 kcal',c:'#e0457b',ing:['4 colheres (sopa) de aveia','1 pote de iogurte natural (170 g)','1/2 xícara de morangos picados','1 colher (chá) de chia (opcional)','Canela a gosto'],st:['Em um pote com tampa, misture aveia, iogurte, chia e canela.','Cubra com os morangos.','Feche e deixe na geladeira durante a noite.','De manhã é só comer: café pronto em segundos.']},
- {id:'r8',g:'Café',n:'Omelete de forno com legumes',time:'25 min',kcal:'≈ 250 kcal',c:'#3fa66f',ing:['4 ovos','1/2 abobrinha ralada','1 cenoura ralada','1/2 tomate picado','2 colheres (sopa) de queijo branco','Sal, orégano e cheiro-verde'],st:['Bata os ovos com sal e orégano.','Misture os legumes e o queijo.','Despeje em forminhas de muffin untadas.','Asse a 180 °C por 20 min. Rende 2 porções e dura 3 dias na geladeira.']},
- {id:'r9',g:'Principal',n:'Strogonoff leve de frango',time:'25 min',kcal:'≈ 330 kcal',c:'#d98a3d',ing:['300 g de peito de frango em cubos','1 cebola e 2 dentes de alho','150 g de champignon','2 colheres (sopa) de extrato de tomate','1 pote de iogurte natural (170 g)','Sal, páprica e salsinha'],st:['Doure o frango com um fio de azeite e reserve.','Refogue cebola, alho e champignon.','Volte o frango, junte o extrato e 1/2 xícara de água.','Desligue o fogo e misture o iogurte. Sirva com arroz e salada. Rende 3 porções.']},
- {id:'r10',g:'Principal',n:'Peixe assado com batata-doce',time:'35 min',kcal:'≈ 400 kcal',c:'#2b8fd6',ing:['2 filés de tilápia','1 batata-doce média em rodelas','1 limão','1 colher (sopa) de azeite','Alho, sal, pimenta e alecrim'],st:['Tempere o peixe com limão, alho e sal.','Arrume a batata-doce em uma assadeira com azeite e alecrim.','Asse por 15 min a 200 °C, junte o peixe e asse mais 15 min.','Sirva com salada verde.']},
- {id:'r11',g:'Lanche',n:'Homus caseiro',time:'10 min',kcal:'≈ 120 kcal',c:'#c9a227',ing:['1 xícara de grão-de-bico cozido','1 colher (sopa) de tahine ou pasta de amendoim','Suco de 1/2 limão','1 dente de alho','Sal, cominho e água gelada'],st:['Bata tudo no liquidificador ou processador.','Adicione água gelada aos poucos até ficar cremoso.','Acerte sal e limão.','Sirva com palitos de cenoura e pepino. Rende 4 porções.']},
- {id:'r12',g:'Lanche',n:'Chips de batata-doce',time:'25 min',kcal:'≈ 150 kcal',c:'#e8833a',ing:['1 batata-doce','1 colher (chá) de azeite','Sal, páprica e alecrim'],st:['Corte a batata-doce em fatias bem finas.','Misture com azeite e temperos.','Asse na airfryer a 180 °C por 15 a 20 min, mexendo na metade (ou no forno, 25 min).','Deixe esfriar para ficarem crocantes.']},
- {id:'r13',g:'Lanche',n:'Mousse de maracujá leve',time:'10 min + geladeira',kcal:'≈ 130 kcal',c:'#f5b83d',ing:['2 potes de iogurte natural (340 g)','Polpa de 1 maracujá','1 colher (sopa) de mel','1 envelope de gelatina sem sabor (opcional, para firmar)'],st:['Se usar gelatina, hidrate e dissolva conforme a embalagem.','Bata o iogurte com a polpa (sem sementes), o mel e a gelatina.','Distribua em 3 potinhos e decore com algumas sementes.','Leve à geladeira por 2 horas.']}];
+ {id:'r1',t:['o','c','l'],g:'Café',n:'Crepioca de frango',time:'10 min',kcal:'≈ 300 kcal',c:'#f5b83d',ing:['1 ovo','2 colheres (sopa) de goma de tapioca','3 colheres (sopa) de frango desfiado','1 colher (sopa) de requeijão light','Sal, orégano e tomate a gosto'],st:['Bata o ovo com a tapioca e uma pitada de sal.','Despeje em frigideira antiaderente aquecida e espalhe.','Quando firmar, vire e recheie com frango, requeijão e tomate.','Dobre ao meio e sirva com salada.']},
+ {id:'r2',t:['c'],g:'Principal',n:'Frango grelhado com limão',time:'25 min',kcal:'≈ 260 kcal',c:'#ff6b4a',ing:['2 filés de peito de frango','1 limão','2 dentes de alho amassados','1 colher (chá) de azeite','Páprica, sal e salsinha'],st:['Tempere o frango com limão, alho, páprica e sal por 15 min.','Aqueça a frigideira com o azeite.','Grelhe 5 a 6 min de cada lado, até dourar e não ficar rosado por dentro.','Finalize com salsinha.']},
+ {id:'r3',t:['c'],g:'Principal',n:'Sopa de legumes com frango',time:'35 min',kcal:'≈ 320 kcal',c:'#1f8a5b',ing:['150 g de frango em cubos','1 cenoura','1 abobrinha','1 chuchu','1/2 cebola e 2 dentes de alho','1 litro de água','Cheiro-verde'],st:['Refogue cebola e alho com um fio de azeite.','Junte o frango e doure.','Acrescente os legumes picados e a água.','Cozinhe por 20 min, acerte o sal e finalize com cheiro-verde.']},
+ {id:'r4',t:['f'],g:'Principal',n:'Salada de grão-de-bico',time:'15 min',kcal:'≈ 380 kcal',c:'#d4a017',ing:['1 xícara de grão-de-bico cozido','1 lata de atum em água','1 tomate','1/2 pepino','1/4 de cebola roxa','Limão, azeite, sal e hortelã'],st:['Pique tomate, pepino e cebola.','Misture com o grão-de-bico e o atum escorrido.','Tempere com limão, 1 colher (chá) de azeite, sal e hortelã.','Sirva gelada: rende 2 porções.']},
+ {id:'r5',t:['o','g'],g:'Café',n:'Panqueca de banana e aveia',time:'10 min',kcal:'≈ 280 kcal',c:'#c9a227',ing:['1 banana madura','1 ovo','3 colheres (sopa) de aveia','Canela a gosto'],st:['Amasse a banana e misture com ovo, aveia e canela.','Aqueça frigideira antiaderente em fogo baixo.','Faça pequenas panquecas, 2 min de cada lado.','Sirva com frutas vermelhas ou iogurte.']},
+ {id:'r6',t:['c','l'],g:'Principal',n:'Escondidinho de abóbora',time:'40 min',kcal:'≈ 420 kcal',c:'#e8833a',ing:['500 g de abóbora cabotiá','300 g de carne moída magra','1 cebola e 2 dentes de alho','1 tomate','2 colheres (sopa) de queijo ralado','Sal, pimenta e cheiro-verde'],st:['Cozinhe a abóbora e amasse como purê, com sal.','Refogue cebola e alho, junte a carne e o tomate até cozinhar bem.','Em refratário, coloque a carne e cubra com o purê.','Polvilhe queijo e leve ao forno por 15 min. Rende 3 porções.']},
+ {id:'r7',t:['l','g'],g:'Café',n:'Overnight oats de morango',time:'5 min',kcal:'≈ 290 kcal',c:'#e0457b',ing:['4 colheres (sopa) de aveia','1 pote de iogurte natural (170 g)','1/2 xícara de morangos picados','1 colher (chá) de chia (opcional)','Canela a gosto'],st:['Em um pote com tampa, misture aveia, iogurte, chia e canela.','Cubra com os morangos.','Feche e deixe na geladeira durante a noite.','De manhã é só comer: café pronto em segundos.']},
+ {id:'r8',t:['o','l'],g:'Café',n:'Omelete de forno com legumes',time:'25 min',kcal:'≈ 250 kcal',c:'#3fa66f',ing:['4 ovos','1/2 abobrinha ralada','1 cenoura ralada','1/2 tomate picado','2 colheres (sopa) de queijo branco','Sal, orégano e cheiro-verde'],st:['Bata os ovos com sal e orégano.','Misture os legumes e o queijo.','Despeje em forminhas de muffin untadas.','Asse a 180 °C por 20 min. Rende 2 porções e dura 3 dias na geladeira.']},
+ {id:'r9',t:['c','l'],g:'Principal',n:'Strogonoff leve de frango',time:'25 min',kcal:'≈ 330 kcal',c:'#d98a3d',ing:['300 g de peito de frango em cubos','1 cebola e 2 dentes de alho','150 g de champignon','2 colheres (sopa) de extrato de tomate','1 pote de iogurte natural (170 g)','Sal, páprica e salsinha'],st:['Doure o frango com um fio de azeite e reserve.','Refogue cebola, alho e champignon.','Volte o frango, junte o extrato e 1/2 xícara de água.','Desligue o fogo e misture o iogurte. Sirva com arroz e salada. Rende 3 porções.']},
+ {id:'r10',t:['f'],g:'Principal',n:'Peixe assado com batata-doce',time:'35 min',kcal:'≈ 400 kcal',c:'#2b8fd6',ing:['2 filés de tilápia','1 batata-doce média em rodelas','1 limão','1 colher (sopa) de azeite','Alho, sal, pimenta e alecrim'],st:['Tempere o peixe com limão, alho e sal.','Arrume a batata-doce em uma assadeira com azeite e alecrim.','Asse por 15 min a 200 °C, junte o peixe e asse mais 15 min.','Sirva com salada verde.']},
+ {id:'r11',t:[],g:'Lanche',n:'Homus caseiro',time:'10 min',kcal:'≈ 120 kcal',c:'#c9a227',ing:['1 xícara de grão-de-bico cozido','1 colher (sopa) de tahine ou pasta de amendoim','Suco de 1/2 limão','1 dente de alho','Sal, cominho e água gelada'],st:['Bata tudo no liquidificador ou processador.','Adicione água gelada aos poucos até ficar cremoso.','Acerte sal e limão.','Sirva com palitos de cenoura e pepino. Rende 4 porções.']},
+ {id:'r12',t:[],g:'Lanche',n:'Chips de batata-doce',time:'25 min',kcal:'≈ 150 kcal',c:'#e8833a',ing:['1 batata-doce','1 colher (chá) de azeite','Sal, páprica e alecrim'],st:['Corte a batata-doce em fatias bem finas.','Misture com azeite e temperos.','Asse na airfryer a 180 °C por 15 a 20 min, mexendo na metade (ou no forno, 25 min).','Deixe esfriar para ficarem crocantes.']},
+ {id:'r13',t:['l'],g:'Lanche',n:'Mousse de maracujá leve',time:'10 min + geladeira',kcal:'≈ 130 kcal',c:'#f5b83d',ing:['2 potes de iogurte natural (340 g)','Polpa de 1 maracujá','1 colher (sopa) de mel','1 envelope de gelatina sem sabor (opcional, para firmar)'],st:['Se usar gelatina, hidrate e dissolva conforme a embalagem.','Bata o iogurte com a polpa (sem sementes), o mel e a gelatina.','Distribua em 3 potinhos e decore com algumas sementes.','Leve à geladeira por 2 horas.']},
+ {id:'r14',t:[],g:'Café',n:'Tofu mexido (vegano)',time:'10 min',kcal:'≈ 220 kcal',c:'#d4a017',ing:['200 g de tofu firme','1/2 tomate picado','1/4 de cebola','1 pitada de cúrcuma','Sal, pimenta e cheiro-verde'],st:['Esfarele o tofu com um garfo.','Refogue a cebola com um fio de azeite.','Junte o tofu, a cúrcuma e o tomate e mexa por 5 min.','Tempere e sirva com pão, cuscuz ou tapioca.']},
+ {id:'r15',t:[],g:'Principal',n:'Strogonoff de grão-de-bico',time:'25 min',kcal:'≈ 380 kcal',c:'#c66b3d',ing:['2 xícaras de grão-de-bico cozido','150 g de champignon','1 cebola e 2 dentes de alho','2 colheres (sopa) de extrato de tomate','200 ml de leite de coco','Sal, páprica e salsinha'],st:['Refogue cebola, alho e champignon.','Junte o grão-de-bico e o extrato de tomate.','Acrescente o leite de coco e cozinhe por 5 min.','Sirva com arroz e salada. Rende 3 porções.']},
+ {id:'r16',t:['l','g'],g:'Lanche',n:'Vitamina para ganhar peso',time:'5 min',kcal:'≈ 520 kcal',c:'#8f5bd6',ing:['300 ml de leite','1 banana','2 colheres (sopa) de aveia','1 colher (sopa) de pasta de amendoim','1 colher (chá) de cacau ou mel (opcional)'],st:['Bata tudo no liquidificador.','Beba entre as refeições ou como ceia.','Para versão vegana, use bebida vegetal.','Boa opção para quem quer ganhar peso ou massa e tem pouco apetite.']}];
 
 const TIPS=[
  {id:'t1',cat:'Base',ic:'i-plate',c:'#1f8a5b',n:'Como montar o prato',s:'O método mais simples que existe',b:['Divida o prato em três partes. <b>Metade</b> de vegetais (salada, legumes), <b>um quarto</b> de proteína (frango, peixe, ovo, carne magra, feijão) e <b>um quarto</b> de carboidrato (arroz, batata, mandioca, macarrão).','Assim você come volume, fibra e proteína, que saciam, sem contar caloria em toda refeição.','Use prato de sobremesa ou raso: porções parecem maiores e você se serve menos sem perceber.']},
@@ -428,6 +535,9 @@ const TIPS=[
  {id:'t7',cat:'Hábitos',ic:'i-drop',c:'#2b8fd6',n:'Calorias que se bebem',s:'Refrigerante, suco e álcool somam muito',b:['Um copo de refrigerante ou suco de caixinha pode ter 100 a 150 kcal e não sacia nada.','Troque por água, água com gás e limão, chá gelado sem açúcar ou café sem açúcar.','Bebida alcoólica soma calorias e abre o apetite. Se for beber, alterne com água.']},
  {id:'t8',cat:'Mente',ic:'i-chart',c:'#1f8a5b',n:'Parou de perder peso?',s:'Platô é normal: veja o que fazer',b:['O peso oscila por água, sal, intestino e ciclo menstrual. Compare médias semanais, não dia a dia.','Se ficar parado por 3 a 4 semanas: revise porções, beliscos e bebidas, aumente os passos diários e inclua musculação.','Medidas da cintura e como a roupa veste também contam como progresso.']},
  {id:'t9',cat:'Movimento',ic:'i-run',c:'#ff6b4a',n:'Movimento que cabe no dia',s:'Não precisa de academia para começar',b:['A recomendação geral é cerca de 150 minutos de atividade moderada por semana: 30 minutos, 5 dias.','Subir escadas, descer um ponto antes, caminhar ao falar no telefone: tudo conta.','Exercícios de força (agachamento, flexão na parede, elástico) 2 vezes por semana ajudam a manter músculo.']},
+ {id:'t11',cat:'Objetivos',ic:'i-run',c:'#e8833a',n:'Como ganhar massa muscular',s:'Treino, proteína e descanso',b:['Músculo cresce com três coisas juntas: <b>treino de força</b> (musculação ou peso do corpo) 3 a 5 vezes por semana, <b>proteína suficiente</b> e <b>descanso</b>.','Distribua a proteína ao longo do dia: ovos, frango, peixe, carne, laticínios, feijões e tofu. O app calcula sua meta diária.','Aumente as cargas aos poucos e durma bem. Suplementos ajudam só quando falta proteína na comida; converse com um nutricionista antes.']},
+ {id:'t12',cat:'Objetivos',ic:'i-plus',c:'#8f5bd6',n:'Ganhar peso com saúde',s:'Engordar sem depender de besteiras',b:['Ganhar peso é comer um pouco <b>mais do que se gasta</b>, com comida nutritiva, não com doces e frituras.','Faça 5 a 6 refeições, inclua a ceia e use alimentos densos: abacate, castanhas, pasta de amendoim, azeite, aveia, banana.','Vitaminas e shakes são ótimos quando falta apetite. Inclua treino de força para o peso ganho virar músculo. Se você perdeu peso sem motivo, procure um médico.']},
+ {id:'t13',cat:'Objetivos',ic:'i-heart',c:'#2b8fd6',n:'Manter o peso depois de emagrecer',s:'A fase que mais importa',b:['Depois de chegar na meta, aumente as calorias aos poucos, cerca de 100 a 200 por semana, até o peso estabilizar.','Mantenha os hábitos que funcionaram: proteína, vegetais, água, sono e movimento.','Pese-se a cada 1 ou 2 semanas. Se subir mais de 2 kg, volte por algumas semanas ao plano de emagrecimento.']},
  {id:'t10',cat:'Base',ic:'i-leaf',c:'#176b47',n:'Quando procurar um profissional',s:'Emagrecer com segurança',b:['Procure médico ou nutricionista se você tem diabetes, pressão alta, problemas na tireoide, está grávida ou amamentando, tem menos de 18 anos ou usa remédios contínuos.','Se perceber uma relação difícil com a comida (compulsão, culpa intensa, ficar sem comer), um psicólogo ou nutricionista pode ajudar muito.','No Brasil, o SUS oferece acompanhamento nas Unidades Básicas de Saúde. Os números deste app são estimativas e não substituem uma consulta.']}];
 
 const MYTHS=[
@@ -454,6 +564,13 @@ const CHALLENGES=[
  {id:'c5',n:'30 dias sem doce à noite',d:30,c:'#8f5bd6',ic:'i-moon',tip:'Uma fruta ou um chá quente resolvem a vontade.'},
  {id:'c6',n:'7 dias dormindo antes das 23h',d:7,c:'#5b5fc7',ic:'i-moon',tip:'Desligue as telas 1 hora antes.'}];
 
+function habitsFor(o){
+ const h=HABITS0.map(x=>({...x}));const set=(id,n,d)=>{const x=h.find(y=>y.id===id);x.n=n;x.d=d};
+ if(o==='ganhar'){set('h3','Lanche reforçado','Vitamina, sanduíche ou fruta com castanhas');set('h4','Almoço: prato completo, sem pular','Arroz, feijão, proteína e salada');set('h7','Jantar completo','Não troque o jantar por lanche leve');h.push({id:'h10',t:'21:30',n:'Ceia nutritiva',d:'Iogurte, vitamina ou pão com queijo'})}
+ if(o==='massa'){set('h3','Lanche da manhã com proteína','Iogurte, ovos, queijo ou shake');set('h4','Almoço: prato completo com proteína','Proteína, carboidrato e vegetais em partes iguais');set('h6','Treino de força','Musculação ou exercícios com peso do corpo');set('h7','Jantar com proteína','Frango, peixe, ovos, carne ou tofu');h.push({id:'h10',t:'21:30',n:'Ceia com proteína',d:'Ajuda na recuperação durante o sono'})}
+ if(o==='manter'){set('h7','Jantar equilibrado','Prato colorido e porção moderada')}
+ return h;
+}
 const RATES=[{n:'Equilibrado',c:'#1f8a5b'},{n:'Mais ou menos',c:'#f5b83d'},{n:'Exagerei',c:'#ff6b4a'}];
 const DMEALS=['Café da manhã','Almoço','Lanche','Jantar'];
 const URGE=['Caminhar 10 minutos','Escovar os dentes','Tomar um chá quente','Ligar ou mandar mensagem para alguém','Tomar um banho','Arrumar uma gaveta ou a mesa','Ouvir 3 músicas que você gosta','Sair do ambiente da cozinha'];
@@ -465,7 +582,7 @@ const BADGES=[
  {id:'b4',n:'1 semana',d:'Sequência de 7 dias',c:'#e8833a',ic:'i-flame'},
  {id:'b5',n:'Bem hidratado',d:'Bateu a meta de água',c:'#2b8fd6',ic:'i-drop'},
  {id:'b6',n:'Na balança',d:'Registrou o peso',c:'#5b5fc7',ic:'i-scale'},
- {id:'b7',n:'−1 kg',d:'Perdeu o primeiro quilo',c:'#1f8a5b',ic:'i-heart'},
+ {id:'b7',n:'1º quilo',d:'1 kg rumo à meta',c:'#1f8a5b',ic:'i-heart'},
  {id:'b8',n:'Estudioso',d:'Leu 5 dicas',c:'#8f5bd6',ic:'i-book'},
  {id:'b9',n:'Caça-mitos',d:'Respondeu o quiz todo',c:'#e0457b',ic:'i-star'},
  {id:'b10',n:'Desafiante',d:'Concluiu um desafio',c:'#ff6b4a',ic:'i-star'},
@@ -494,23 +611,33 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(n,d=1)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const doy=()=>{const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)};
 const doyOf=k=>{const n=new Date(k+'T12:00');return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)};
-function mealIdx(k,dk=today()){const L=MEALS[k].length,pl=S.plan[dk];if(pl&&pl[k]!=null)return ((pl[k]%L)+L)%L;return doyOf(dk)%L}
-function setMeal(k,dk,delta){const L=MEALS[k].length;(S.plan[dk]||(S.plan[dk]={}))[k]=(mealIdx(k,dk)+delta+L)%L;save()}
+function mealIdx(k,dk=today()){const L=mealOpts(k).length,pl=S.plan[dk];if(pl&&pl[k]!=null)return ((pl[k]%L)+L)%L;return doyOf(dk)%L}
+function setMeal(k,dk,delta){const L=mealOpts(k).length;(S.plan[dk]||(S.plan[dk]={}))[k]=(mealIdx(k,dk)+delta+L)%L;save()}
 const addDays=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return keyOf(d)};
 const $=s=>document.querySelector(s);
 
+function objOf(p){return p.obj||(p.goal<p.w?'perder':'manter')}
+function dietX(p=S.profile){const d=(p&&p.diet)||[];return [...new Set(DIETS.filter(x=>d.includes(x.id)).flatMap(x=>x.x))]}
 function calc(p=S.profile){
  if(!p)return null;
- const h=p.h/100,w=curW()||p.w;
+ const h=p.h/100,w=(p===S.profile&&curW())||p.w;
  const bmi=w/(h*h);
  const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='m'?5:-161);
  const tdee=bmr*[1.2,1.375,1.55,1.725][p.act];
  const floor=p.sex==='m'?1500:1200;
- const lose=bmi>=18.5&&p.age>=18&&p.goal<w;
- const kcal=Math.round((lose?Math.max(floor,tdee-500):tdee)/10)*10;
+ const obj=objOf(p);let eff=obj;
+ if(p.age<18)eff='manter';
+ if(obj==='perder'&&bmi<18.5)eff='manter';
+ let k=tdee+OBJ[eff].delta;if(eff==='perder')k=Math.max(floor,k);
+ const kcal=Math.round(k/10)*10;
  const minH=18.5*h*h,maxH=24.9*h*h;
- return{bmi,tdee:Math.round(tdee),kcal,lose,water:Math.round(w*35/50)*50,minH,maxH,w};
+ const prot=Math.round(Math.min(w,25*h*h)*OBJ[eff].pf/5)*5;
+ return{bmi,tdee:Math.round(tdee),kcal,lose:eff==='perder',obj,eff,prot,water:Math.round(w*35/50)*50,minH,maxH,w};
 }
+function mealKeys(){const c=calc();const b=['Café da manhã','Almoço','Lanche','Jantar'];return c&&(c.eff==='ganhar'||c.eff==='massa')?[...b,'Ceia']:b}
+function mealOpts(k){const ex=dietX();const l=MEALS[k].filter(m=>!m.t.some(t=>ex.includes(t)));return l.length?l:MEALS[k]}
+function portion(){const c=calc(),base=mealKeys().length>4?1700:1450;return Math.min(2,Math.max(.75,c.kcal/base))}
+const pk=(m,f=portion())=>Math.round(m.kc*f/10)*10,pp=(m,f=portion())=>Math.round(m.p*f);
 function curW(){const a=[...S.weights].sort((x,y)=>x.d<y.d?-1:1);return a.length?a[a.length-1].w:null}
 function bmiLabel(b){return b<18.5?'Abaixo do peso':b<25?'Peso adequado':b<30?'Sobrepeso':b<35?'Obesidade grau I':b<40?'Obesidade grau II':'Obesidade grau III'}
 function pct(k=today()){const d=day(k);const ids=S.habits.map(h=>h.id);return ids.length?d.done.filter(x=>ids.includes(x)).length/ids.length:0}
@@ -530,7 +657,7 @@ function checkBadges(){
  const s=streak();if(s>=3)award('b3');if(s>=7)award('b4');
  const c=calc();if(c&&Object.values(S.days).some(x=>x.water>=c.water))award('b5');
  if(S.weights.length)award('b6');
- if(S.profile&&curW()!==null&&S.profile.w-curW()>=1)award('b7');
+ if(S.profile&&curW()!==null){const o=objOf(S.profile);if((o==='perder'&&S.profile.w-curW()>=1)||(o==='ganhar'&&curW()-S.profile.w>=1))award('b7')}
  if(S.read.length>=5)award('b8');if(S.quiz.done)award('b9');
  if(CHALLENGES.some(x=>S.ch[x.id]&&S.ch[x.id].days.length>=x.d))award('b10');
  if(S.sos>=3)award('b11');
@@ -558,7 +685,7 @@ function vHoje(){
  const nx=next.find(h=>h.t>=hm)||next[0];
  const wp=Math.min(1,d.water/c.water);
  const dateTxt=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
- const meals=Object.keys(MEALS).map(k=>{const i=mealIdx(k);return{cat:k,n:MEALS[k][i].n,kc:MEALS[k][i].k}});
+ const meals=mealKeys().map(k=>{const m=mealOpts(k)[mealIdx(k)];return{cat:k,n:m.n,kc:'≈ '+pk(m)+' kcal · '+pp(m)+' g prot.'}});
  return `
  <section class="hero">
   <p class="sub">${esc(dateTxt)}</p>
@@ -571,7 +698,7 @@ function vHoje(){
    <div class="stats">
     <div class="stat"><b>${st} ${st===1?'dia':'dias'}</b><span>de sequência</span></div>
     <div class="stat"><b>${fmt(d.water/1000,1)} L</b><span>de ${fmt(c.water/1000,1)} L de água</span></div>
-    <div class="stat"><b>${c.kcal.toLocaleString('pt-BR')}</b><span>kcal/dia de referência</span></div>
+    <div class="stat"><b>${c.kcal.toLocaleString('pt-BR')}</b><span>kcal/dia · ${c.prot} g de proteína</span></div>
    </div>
   </div>
  </section>
@@ -659,15 +786,13 @@ function vRotina(){
  </div>`;
 }
 
-function plateSvg(){
- return `<svg viewBox="0 0 150 150" role="img" aria-label="Prato: metade vegetais, um quarto proteína, um quarto carboidrato">
-  <circle cx="75" cy="75" r="72" fill="var(--card2)"/><circle cx="75" cy="75" r="60" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
-  <path d="M75 75 L75 20 A55 55 0 0 0 75 130 Z" fill="#3fa66f"/>
-  <path d="M75 75 L75 20 A55 55 0 0 1 130 75 Z" fill="#ff6b4a"/>
-  <path d="M75 75 L130 75 A55 55 0 0 1 75 130 Z" fill="#f5b83d"/>
-  <g fill="#fff" opacity=".55"><circle cx="48" cy="60" r="6"/><circle cx="56" cy="95" r="8"/><circle cx="40" cy="82" r="4"/><circle cx="98" cy="52" r="5"/><circle cx="100" cy="98" r="5"/></g>
-  <path d="M75 20V130M75 75H130" stroke="var(--card)" stroke-width="3"/></svg>`;
+function plateSvg(fr){
+ const cols=['#3fa66f','#ff6b4a','#f5b83d'];let a=-Math.PI/2,out='';
+ const P=t=>[75+55*Math.cos(t),75+55*Math.sin(t)].map(v=>v.toFixed(2)).join(' ');
+ fr.forEach((f,i)=>{const b=a+f*2*Math.PI;out+=`<path d="M75 75 L${P(a)} A55 55 0 ${f>.5?1:0} 1 ${P(b)} Z" fill="${cols[i]}" stroke="var(--card)" stroke-width="3"/>`;a=b});
+ return `<svg viewBox="0 0 150 150" role="img" aria-label="Divisão do prato"><circle cx="75" cy="75" r="72" fill="var(--card2)"/><circle cx="75" cy="75" r="60" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${out}<g fill="#fff" opacity=".5"><circle cx="58" cy="52" r="5"/><circle cx="96" cy="96" r="6"/><circle cx="52" cy="96" r="4"/></g></svg>`;
 }
+const fracTxt=f=>f>=.49?'½':f>=.32&&f<=.35?'⅓':'¼';
 function recipeArt(r){return `<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice"><rect width="240" height="110" fill="${r.c}"/><circle cx="190" cy="20" r="50" fill="#fff" opacity=".14"/><ellipse cx="120" cy="88" rx="70" ry="14" fill="#0002"/><ellipse cx="120" cy="70" rx="64" ry="26" fill="#fff"/><ellipse cx="120" cy="66" rx="48" ry="17" fill="${r.c}" opacity=".35"/><circle cx="104" cy="62" r="7" fill="#3fa66f"/><circle cx="130" cy="66" r="8" fill="#fff" opacity=".8"/><circle cx="140" cy="58" r="5" fill="#ff6b4a"/></svg>`}
 
 function vComida(){
@@ -675,15 +800,19 @@ function vComida(){
  const shopLeft=S.shop.filter(x=>!x.done).length;
  return `<div class="wrap view">
   <div><h1>Comida</h1><p class="muted" style="margin-top:6px">Sugestões do dia com comida de verdade, fácil de achar no mercado.</p></div>
-  <section class="card plate">
-   ${plateSvg()}
-   <div><h3>Monte o prato assim</h3>
-    <div class="legend" style="margin-top:10px"><span><i style="background:#3fa66f"></i>½ vegetais e salada</span><span><i style="background:#ff6b4a"></i>¼ proteína</span><span><i style="background:#f5b83d"></i>¼ carboidrato</span></div>
-   </div>
+  <section class="card" style="display:grid;gap:14px">
+   <div class="row between wrapx" style="gap:8px"><span class="pill" style="background:var(--g);color:#fff">${ic(OBJ[c.eff].ic)} ${OBJ[c.eff].n}</span>${(S.profile.diet||[]).map(d=>`<span class="pill">${DIETS.find(x=>x.id===d).n}</span>`).join('')}<button class="chip" data-act="profile" style="margin-left:auto">Mudar</button></div>
+   <div class="plate">${plateSvg(OBJ[c.eff].fr)}
+    <div><h3>Monte o prato assim</h3>
+     <div class="legend" style="margin-top:10px"><span><i style="background:#3fa66f"></i>${fracTxt(OBJ[c.eff].fr[0])} vegetais e salada</span><span><i style="background:#ff6b4a"></i>${fracTxt(OBJ[c.eff].fr[1])} proteína</span><span><i style="background:#f5b83d"></i>${fracTxt(OBJ[c.eff].fr[2])} carboidrato</span></div>
+    </div></div>
+   <ul class="gtips">${GOALTIPS[c.eff].map(t=>`<li>${t}</li>`).join('')}</ul>
   </section>
   <section class="card">
-   <div class="row between wrapx" style="gap:8px"><h2>Cardápio de hoje</h2><span class="pill">≈ ${c.kcal.toLocaleString('pt-BR')} kcal</span></div>
-   <div style="margin-top:6px">${Object.keys(MEALS).map(k=>{const i=mealIdx(k),m=MEALS[k][i];return `<div class="meal"><span class="k">${k}</span><span class="tiny muted" style="text-align:right">${m.k}</span><span class="n">${m.n}</span><button class="chip" data-act="swap" data-k="${k}" aria-label="Trocar ${k}">${ic('i-swap')}Trocar</button></div>`}).join('')}</div>
+   <div class="row between wrapx" style="gap:8px"><h2>Cardápio de hoje</h2><span class="pill">≈ ${c.kcal.toLocaleString('pt-BR')} kcal · ${c.prot} g prot.</span></div>
+   ${portion()>=1.15?`<p class="small" style="margin-top:6px;color:var(--g2);font-weight:600">Porções cerca de ${fmt(portion(),1).replace(',0','')}× maiores que o normal para bater sua meta.</p>`:portion()<=.9?`<p class="small muted" style="margin-top:6px">Porções um pouco menores que o normal.</p>`:''}
+   <div style="margin-top:6px">${mealKeys().map(k=>{const L=mealOpts(k),m=L[mealIdx(k)];return `<div class="meal2"><div class="row between wrapx" style="gap:4px 10px"><span class="k">${k}</span><span class="tiny muted">≈ ${pk(m)} kcal · ${pp(m)} g prot.</span></div><div class="n">${m.n}</div>
+    <div class="row wrapx" style="gap:6px"><button class="chip" data-act="swap" data-k="${k}">${ic('i-swap')}Trocar</button><button class="chip" data-act="mopts" data-k="${k}">${L.length} opções</button><button class="chip" data-act="msubs" data-k="${k}">Não tenho algo</button></div></div>`}).join('')}</div>
    <p class="note" style="margin-top:10px">Calorias aproximadas. Ajuste porções à sua fome e, se puder, com um nutricionista.</p>
   </section>
   <button class="card plan-cta" data-act="planner">
@@ -692,10 +821,10 @@ function vComida(){
   </button>
   ${vDiary()}
   <section>
-   <div class="row between" style="margin-bottom:10px"><h2>Receitas</h2><span class="pill" id="rcount">${RECIPES.length} receitas</span></div>
+   <div class="row between" style="margin-bottom:10px"><h2>Receitas</h2><span class="pill" id="rcount">${RECIPES.filter(r=>!r.t.some(t=>dietX().includes(t))).length} receitas</span></div>
    <input class="input" id="rq" type="search" placeholder="Buscar: frango, aveia, batata-doce…" aria-label="Buscar receitas" style="margin-bottom:10px">
    <div class="row wrapx" style="gap:8px;margin-bottom:12px">${['Todas','Café','Principal','Lanche'].map(g=>`<button class="chip" data-act="rgroup" data-v="${g}" aria-pressed="${g===recG}">${g==='Principal'?'Almoço e jantar':g}</button>`).join('')}</div>
-   <div class="scroll" id="rlist">${RECIPES.map(r=>`<button class="recipe" data-act="recipe" data-id="${r.id}" data-g="${r.g}" data-s="${esc((r.n+' '+r.ing.join(' ')).toLowerCase())}"><div class="art">${recipeArt(r)}</div><div class="b"><h3>${r.n}</h3><p class="tiny muted" style="margin-top:4px">${r.time} · ${r.kcal}</p></div></button>`).join('')}</div>
+   <div class="scroll" id="rlist">${RECIPES.filter(r=>!r.t.some(t=>dietX().includes(t))).map(r=>`<button class="recipe" data-act="recipe" data-id="${r.id}" data-g="${r.g}" data-s="${esc((r.n+' '+r.ing.join(' ')).toLowerCase())}"><div class="art">${recipeArt(r)}</div><div class="b"><h3>${r.n}</h3><p class="tiny muted" style="margin-top:4px">${r.time} · ${r.kcal}</p></div></button>`).join('')}</div>
    <p class="muted small" id="rnone" hidden>Nenhuma receita encontrada.</p>
   </section>
   <section class="card">
@@ -708,9 +837,10 @@ function vComida(){
 }
 
 function vProgresso(){
- const p=S.profile,c=calc(),w=c.w;
- const lost=p.w-w,total=p.w-p.goal;
+ const p=S.profile,c=calc(),w=c.w,o=c.obj;
+ const lost=o==='ganhar'?w-p.w:p.w-w,total=o==='ganhar'?p.goal-p.w:p.w-p.goal;
  const gp=total>0?Math.max(0,Math.min(1,lost/total)):0;
+ const hasGoal=o==='perder'||o==='ganhar';
  const ws=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);
  const weeks=total>0?[Math.ceil(Math.max(0,w-p.goal)/1),Math.ceil(Math.max(0,w-p.goal)/0.5)]:null;
  return `<div class="wrap view">
@@ -718,11 +848,12 @@ function vProgresso(){
   <section class="card">
    <div class="grid2">
     <div><p class="tiny muted">Peso atual</p><p class="big">${fmt(w)} kg</p></div>
-    <div><p class="tiny muted">${lost>=0?'Perdidos':'Ganhos'}</p><p class="big" style="color:${lost>=0?'var(--g2)':'var(--coral)'}">${fmt(Math.abs(lost))} kg</p></div>
+    ${hasGoal?`<div><p class="tiny muted">${lost>=0?(o==='ganhar'?'Ganhos':'Perdidos'):(o==='ganhar'?'Perdidos':'Ganhos')}</p><p class="big" style="color:${lost>=0?'var(--g2)':'var(--coral)'}">${fmt(Math.abs(lost))} kg</p></div>`:`<div><p class="tiny muted">Variação</p><p class="big">${w-p.w>0?'+':w-p.w<0?'−':''}${fmt(Math.abs(w-p.w))} kg</p></div>`}
    </div>
-   <div class="row between small" style="margin-top:16px"><span>Meta: <b>${fmt(p.goal)} kg</b></span><span class="muted">${Math.round(gp*100)}%</span></div>
-   <div class="progress" style="margin-top:8px"><i style="width:${gp*100}%"></i></div>
-   ${weeks&&w>p.goal?`<p class="small muted" style="margin-top:10px">Num ritmo saudável (0,5 a 1 kg por semana), a meta leva entre <b>${weeks[0]} e ${weeks[1]} semanas</b>.</p>`:''}
+   ${hasGoal?`<div class="row between small" style="margin-top:16px"><span>Meta: <b>${fmt(p.goal)} kg</b></span><span class="muted">${Math.round(gp*100)}%</span></div>
+   <div class="progress" style="margin-top:8px"><i style="width:${gp*100}%"></i></div>`:`<p class="small muted" style="margin-top:12px">${o==='massa'?'Objetivo: ganhar massa muscular. A fita métrica (braço, cintura) mostra mais que a balança.':'Objetivo: manter o peso. Variações de até 1 a 2 kg são normais.'}</p>`}
+   ${o==='ganhar'&&weeks&&w<p.goal?`<p class="small muted" style="margin-top:10px">Num ritmo saudável (0,25 a 0,5 kg por semana), a meta leva entre <b>${Math.ceil((p.goal-w)/.5)} e ${Math.ceil((p.goal-w)/.25)} semanas</b>.</p>`:''}
+   ${o==='perder'&&weeks&&w>p.goal?`<p class="small muted" style="margin-top:10px">Num ritmo saudável (0,5 a 1 kg por semana), a meta leva entre <b>${weeks[0]} e ${weeks[1]} semanas</b>.</p>`:''}
   </section>
   <section class="card">
    <div class="row between"><h2>Evolução</h2><button class="btn" style="min-height:44px" data-act="addweight">${ic('i-plus')}Registrar</button></div>
@@ -736,7 +867,9 @@ function vProgresso(){
    <div class="grid2" style="margin-top:12px">
     <div class="stat" style="background:var(--card2)"><span class="tiny muted">IMC</span><b>${fmt(c.bmi)}</b><span class="tiny">${bmiLabel(c.bmi)}</span></div>
     <div class="stat" style="background:var(--card2)"><span class="tiny muted">Gasto diário estimado</span><b>${c.tdee.toLocaleString('pt-BR')} kcal</b></div>
-    <div class="stat" style="background:var(--card2)"><span class="tiny muted">Referência para emagrecer</span><b>${c.kcal.toLocaleString('pt-BR')} kcal</b></div>
+    <div class="stat" style="background:var(--card2)"><span class="tiny muted">Referência para ${OBJ[c.eff].n.toLowerCase()}</span><b>${c.kcal.toLocaleString('pt-BR')} kcal</b></div>
+    <div class="stat" style="background:var(--card2)"><span class="tiny muted">Proteína por dia</span><b>${c.prot} g</b></div>
+    <div class="stat" style="background:var(--card2)"><span class="tiny muted">Água por dia</span><b>${fmt(c.water/1000)} L</b></div>
     <div class="stat" style="background:var(--card2)"><span class="tiny muted">Faixa de peso saudável</span><b>${Math.round(c.minH)}–${Math.round(c.maxH)} kg</b></div>
    </div>
    <p class="note" style="margin-top:10px">Estimativas pela fórmula de Mifflin-St Jeor e pelo IMC. Não substituem avaliação profissional.</p>
@@ -809,7 +942,7 @@ function vDiary(){
  return `<section class="card">
   <div class="row between wrapx" style="gap:6px 12px"><h2>Diário de hoje</h2>${all.length?`<span class="pill">${bal}/${all.length} equilibradas na semana</span>`:''}</div>
   <p class="small muted" style="margin-top:4px">Anote o que comeu. Sem contar calorias, só para perceber seus padrões.</p>
-  <div style="margin-top:8px">${DMEALS.map(m=>{const e=dd[m];return `<button class="dentry" data-act="diary" data-k="${m}">
+  <div style="margin-top:8px">${mealKeys().map(m=>{const e=dd[m];return `<button class="dentry" data-act="diary" data-k="${m}">
    ${e&&e.ph?`<img src="${e.ph}" alt="">`:`<span class="dph">${ic('i-plate')}</span>`}
    <span style="flex:1;text-align:left"><span class="tiny" style="font-weight:600;color:var(--g2)">${m}</span><br>${e?`<span>${esc(e.t||'Registrado')}</span>`:'<span class="muted">Toque para registrar</span>'}</span>
    ${e?`<span class="pill" style="background:${RATES[e.r].c};color:#fff">${RATES[e.r].n}</span>`:ic('i-plus','dplus')}</button>`}).join('')}</div>
@@ -846,13 +979,13 @@ function vMeas(){
 
 /* ---------- Compartilhar ---------- */
 async function shareCard(){
- const p=S.profile,lost=p.w-(curW()||p.w),cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+ const p=S.profile,o=objOf(p),lost=o==='ganhar'?(curW()||p.w)-p.w:o==='perder'?p.w-(curW()||p.w):0,cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
  x.fillStyle='#1f8a5b';x.fillRect(0,0,1080,1350);
  x.fillStyle='#ffffff14';x.beginPath();x.arc(940,140,320,0,7);x.fill();x.beginPath();x.arc(80,1300,260,0,7);x.fill();
  const F=(w,z)=>`${w} ${z}px Sora, Inter, sans-serif`;
  x.fillStyle='#d4f36b';x.font=F(700,56);x.fillText('Leve',90,150);
  x.fillStyle='#fff';x.font=F(600,64);
- const head=lost>=0.1?`${p.name} já perdeu`:`${p.name} está cuidando`;const sub=lost>=0.1?`${fmt(lost)} kg`:'da saúde';
+ const head=lost>=0.1?`${p.name} já ${o==='ganhar'?'ganhou':'perdeu'}`:`${p.name} está cuidando`;const sub=lost>=0.1?`${fmt(lost)} kg`:'da saúde';
  x.fillText(head,90,430);x.font=F(700,lost>=0.1?220:120);x.fillStyle='#d4f36b';x.fillText(sub,84,lost>=0.1?650:580);
  const st=streak(),items=[[st+(st===1?' dia':' dias'),'de sequência'],[S.badges.length+' de '+BADGES.length,'conquistas'],(n=>[n+'',n===1?'dia de rotina':'dias de rotina'])(Object.values(S.days).filter(d=>d.done.length).length)];
  items.forEach((it,i)=>{const y=820+i*140;x.fillStyle='#ffffff22';x.beginPath();x.roundRect(90,y,900,112,28);x.fill();x.fillStyle='#fff';x.font=F(700,54);x.fillText(it[0],130,y+75);const w0=x.measureText(it[0]).width;x.font=F(500,36);x.fillStyle='#ffffffcc';x.fillText(it[1],130+w0+24,y+72)});
@@ -916,16 +1049,16 @@ function plannerSheet(){
  const days=[0,1,2,3,4,5,6].map(i=>{const kk=addDays(today(),i),dt=new Date(kk+'T12:00');return `<button class="chip" data-act="pday" data-v="${i}" aria-pressed="${i===planDay}" style="flex:none">${i===0?'Hoje':dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')} ${dt.getDate()}</button>`}).join('');
  openSheet(`<h2 id="sheetTitle">Planejar a semana</h2><p class="small muted" style="margin-bottom:12px">Use as setas para escolher cada refeição. O cardápio de “Hoje” segue o seu plano.</p>
  <div class="scroll" style="margin:0 -20px 12px;padding:2px 20px 8px;gap:8px">${days}</div>
- <div class="card" style="padding-top:6px;padding-bottom:6px">${Object.keys(MEALS).map(m=>{const i=mealIdx(m,k),x=MEALS[m][i];return `<div class="pslot"><div style="flex:1"><span class="tiny" style="font-weight:600;color:var(--g2)">${m}</span><div style="font-weight:500">${x.n}</div><span class="tiny muted">${x.k}</span></div><div class="row" style="gap:6px"><button class="iconbtn" data-act="pmeal" data-k="${m}" data-v="-1" aria-label="Opção anterior">‹</button><button class="iconbtn" data-act="pmeal" data-k="${m}" data-v="1" aria-label="Próxima opção">›</button></div></div>`}).join('')}</div>
+ <div class="card" style="padding-top:6px;padding-bottom:6px">${mealKeys().map(m=>{const x=mealOpts(m)[mealIdx(m,k)];return `<div class="pslot"><div style="flex:1"><span class="tiny" style="font-weight:600;color:var(--g2)">${m}</span><div style="font-weight:500">${x.n}</div><span class="tiny muted">≈ ${pk(x)} kcal · ${pp(x)} g prot.</span></div><div class="row" style="gap:6px"><button class="iconbtn" data-act="pmeal" data-k="${m}" data-v="-1" aria-label="Opção anterior">‹</button><button class="iconbtn" data-act="pmeal" data-k="${m}" data-v="1" aria-label="Próxima opção">›</button></div></div>`}).join('')}</div>
  <div class="grid2" style="margin-top:14px"><button class="btn ghost" data-act="pauto">${ic("i-swap")}Variar tudo</button><button class="btn" data-act="pshop">${ic('i-cart')}Gerar lista</button></div>
  <p class="note" style="margin-top:10px">“Gerar lista” junta os ingredientes dos 7 dias na sua lista de compras, com quantas refeições usam cada um.</p>`);
 }
 function planShop(){
  const cnt={};
- for(let i=0;i<7;i++){const k=addDays(today(),i);for(const m in MEALS)for(const ing of MEALS[m][mealIdx(m,k)].i)cnt[ing]=(cnt[ing]||0)+1}
+ for(let i=0;i<7;i++){const k=addDays(today(),i);for(const m of mealKeys())for(const ing of mealOpts(m)[mealIdx(m,k)].i)cnt[ing]=(cnt[ing]||0)+1}
  S.shop=S.shop.filter(x=>!x.auto);
  Object.keys(cnt).sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(n=>S.shop.push({n:n+(cnt[n]>1?' (para '+cnt[n]+' refeições)':''),done:false,auto:true}));
- for(let i=0;i<7;i++){const k=addDays(today(),i);S.plan[k]=S.plan[k]||{};for(const m in MEALS)if(S.plan[k][m]==null)S.plan[k][m]=mealIdx(m,k)}
+ for(let i=0;i<7;i++){const k=addDays(today(),i);S.plan[k]=S.plan[k]||{};for(const m of mealKeys())if(S.plan[k][m]==null)S.plan[k][m]=mealIdx(m,k)}
  save();checkBadges();closeSheet();if(cur!=='comida')location.hash='#comida';else render();
  toast(Object.keys(cnt).length+' itens na lista de compras');
  setTimeout(()=>{const l=$('#addShop');l&&l.scrollIntoView({behavior:'smooth',block:'center'})},400);
@@ -934,7 +1067,7 @@ function planShop(){
 /* ---------- Família ---------- */
 function switchProfile(id){
  save();P.active=id;saveP();KEY=keyFor(id);S=loadS();closeSheet();lastDay=today();
- if(!S.profile){ob={step:0,name:'',sex:'f',age:'',h:'',w:'',goal:'',act:1}}
+ if(!S.profile){ob={step:0,name:'',sex:'f',age:'',h:'',w:'',goal:'',act:1,obj:'perder',diet:[]}}
  location.hash='#hoje';cur='';render();if(S.profile)toast('Olá, '+S.profile.name+'!');
 }
 function newProfile(){if(P.list.length>=6)return toast('Máximo de 6 perfis');switchProfile('p'+Date.now().toString(36))}
@@ -957,14 +1090,14 @@ function phoneArt(){return `<svg viewBox="0 0 280 560" role="img" aria-label="Te
  <rect x="30" y="410" width="220" height="64" rx="18" fill="#d4f36b"/><rect x="46" y="428" width="60" height="7" rx="3.5" fill="#0f2a1e88"/><rect x="46" y="444" width="150" height="10" rx="5" fill="#0f2a1e"/>
  <rect x="16" y="494" width="248" height="50" fill="#fff"/><g fill="#9bb5a7">${[52,102,152,202].map(x=>`<rect x="${x-10}" y="508" width="20" height="16" rx="5"/>`).join('')}</g><rect x="232" y="508" width="20" height="16" rx="5" fill="#1f8a5b"/>
 </svg>`}
-const FEAT=[['i-list','#1f8a5b','Rotina diária','Hábitos com horário para marcar, sequência de dias e lembretes.'],['i-drop','#2b8fd6','Água na medida','Meta calculada pelo seu peso e um copo que enche a cada toque.'],['i-plate','#f5b83d','Cardápios brasileiros','Sugestões do dia, 13 receitas fáceis e planejador da semana.'],['i-cart','#e8833a','Lista de compras','Gerada sozinha a partir do seu cardápio da semana.'],['i-chart','#5b5fc7','Progresso real','Gráfico do peso, medidas, IMC e conquistas para comemorar.'],['i-heart','#ff6b4a','SOS da vontade','Um minuto de respiração guiada quando bate a vontade de beliscar.'],['i-run','#e0457b','Movimento','Registre treinos e passos rumo aos 150 minutos por semana.'],['i-user','#8f5bd6','Para a família','Vários perfis no mesmo celular, cada um com seus dados.']];
+const FEAT=[['i-star','#176b47','Para cada objetivo','Emagrecer, manter, ganhar peso ou massa, com opções vegetarianas, veganas, sem lactose e sem glúten.'],['i-list','#1f8a5b','Rotina diária','Hábitos com horário para marcar, sequência de dias e lembretes.'],['i-drop','#2b8fd6','Água na medida','Meta calculada pelo seu peso e um copo que enche a cada toque.'],['i-plate','#f5b83d','Cardápios brasileiros','Sugestões do dia, 13 receitas fáceis e planejador da semana.'],['i-cart','#e8833a','Lista de compras','Gerada sozinha a partir do seu cardápio da semana.'],['i-chart','#5b5fc7','Progresso real','Gráfico do peso, medidas, IMC e conquistas para comemorar.'],['i-heart','#ff6b4a','SOS da vontade','Um minuto de respiração guiada quando bate a vontade de beliscar.'],['i-run','#e0457b','Movimento','Registre treinos e passos rumo aos 150 minutos por semana.'],['i-user','#8f5bd6','Para a família','Vários perfis no mesmo celular, cada um com seus dados.']];
 function landing(){
  landOn=true;const L=$('#land');L.classList.add('on');const back=!!S.profile;
  L.innerHTML=`<header class="l-top"><div class="brand"><svg><use href="#i-logo"/></svg>Leve</div><button class="btn" style="min-height:44px" data-act="lstart">${back?'Voltar ao app':'Começar'}</button></header>
  <section class="l-hero">
   <div class="l-copy">
-   <h1>Emagreça no seu ritmo, sem dieta maluca.</h1>
-   <p class="l-lead">O Leve organiza sua rotina, sua água, suas refeições e seu progresso num app simples, que cabe no bolso e respeita o seu tempo.</p>
+   <h1>Emagrecer, ganhar massa ou só viver melhor. No seu ritmo.</h1>
+   <p class="l-lead">O Leve monta cardápios brasileiros para o seu objetivo, com várias opções e trocas para o que você tem em casa, e organiza sua rotina, água, treinos e progresso.</p>
    <div class="row wrapx" style="gap:10px;margin-top:22px"><button class="btn" style="min-height:54px;font-size:17px;padding:0 26px" data-act="lstart">${back?'Voltar ao app':'Começar grátis'}</button>${standalone()?'':`<button class="btn ghost" style="min-height:54px" data-act="install">${ic('i-down')}Instalar no celular</button>`}</div>
    <p class="small" style="margin-top:14px;opacity:.85">Grátis · sem cadastro · funciona sem internet</p>
   </div>
@@ -979,7 +1112,7 @@ function landing(){
   <div class="l-inst"><div class="card"><h3>iPhone (Safari)</h3><ol class="small"><li>Toque em Compartilhar</li><li>Escolha “Adicionar à Tela de Início”</li><li>Toque em Adicionar</li></ol></div><div class="card"><h3>Android (Chrome)</h3><ol class="small"><li>Toque no menu ⋮</li><li>Escolha “Instalar app”</li><li>Confirme em Instalar</li></ol></div></div>
   ${standalone()?'':`<button class="btn full" style="margin-top:14px;min-height:54px" data-act="install">${ic('i-down')}Instalar agora</button>`}</section>
  <section class="l-band"><h2 class="l-h2">Perguntas frequentes</h2>
-  <div class="l-faq">${[['É grátis?','Sim. Não há cadastro, assinatura nem anúncios.'],['Funciona sem internet?','Sim. Depois de instalado, o Leve abre e funciona mesmo offline.'],['Substitui um nutricionista?','Não. Os números são estimativas para orientar. Se você tem alguma condição de saúde, está grávida, amamentando ou tem menos de 18 anos, procure um profissional.'],['E se eu trocar de celular?','Salve um backup em arquivo em Perfil → Seus dados e restaure no celular novo, direto na tela de boas-vindas.'],['Posso usar com a família?','Sim. Cada pessoa cria seu próprio perfil no mesmo aparelho.']].map(q=>`<details><summary>${q[0]}</summary><p class="small muted">${q[1]}</p></details>`).join('')}</div></section>
+  <div class="l-faq">${[['É grátis?','Sim. Não há cadastro, assinatura nem anúncios.'],['Serve para quem quer engordar ou ganhar massa?','Sim. Você escolhe o objetivo e o app ajusta calorias, proteína, porções, cardápio e rotina.'],['E se eu não tiver um alimento em casa?','Cada refeição tem várias opções e o botão “Não tenho algo”, que sugere substituições.'],['Funciona sem internet?','Sim. Depois de instalado, o Leve abre e funciona mesmo offline.'],['Substitui um nutricionista?','Não. Os números são estimativas para orientar. Se você tem alguma condição de saúde, está grávida, amamentando ou tem menos de 18 anos, procure um profissional.'],['E se eu trocar de celular?','Salve um backup em arquivo em Perfil → Seus dados e restaure no celular novo, direto na tela de boas-vindas.'],['Posso usar com a família?','Sim. Cada pessoa cria seu próprio perfil no mesmo aparelho.']].map(q=>`<details><summary>${q[0]}</summary><p class="small muted">${q[1]}</p></details>`).join('')}</div></section>
  <section class="l-cta"><h2 class="l-h2" style="color:#fff">Comece hoje. Um passo de cada vez.</h2><button class="btn" style="background:var(--lime);color:#0f2a1e;min-height:54px;font-size:17px;margin-top:16px;padding:0 28px" data-act="lstart">${back?'Voltar ao app':'Começar grátis'}</button>
   <p class="tiny" style="opacity:.8;margin-top:18px">O Leve oferece informações educativas e não substitui orientação médica ou nutricional.</p></section>`;
  L.scrollTop=0;
@@ -1070,7 +1203,7 @@ function render(keepScroll){
 addEventListener('hashchange',()=>{closeSheet();render()});
 
 /* ---------- Boas-vindas / perfil ---------- */
-let ob={step:0,name:'',sex:'f',age:'',h:'',w:'',goal:'',act:1};
+let ob={step:0,name:'',sex:'f',age:'',h:'',w:'',goal:'',act:1,obj:'perder',diet:[]};
 const ACTS=[['Sedentário','Pouco ou nenhum exercício'],['Levemente ativo','Exercício 1 a 3 vezes por semana'],['Moderadamente ativo','Exercício 3 a 5 vezes por semana'],['Muito ativo','Exercício intenso 6 a 7 vezes']];
 function onbArt(){return `<div class="onb-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <circle cx="330" cy="40" r="90" fill="#ffffff18"/><circle cx="60" cy="210" r="80" fill="#ffffff12"/>
@@ -1083,9 +1216,9 @@ function onbArt(){return `<div class="onb-art"><svg viewBox="0 0 400 220" preser
  <path d="M318 30c-26 0-38 14-38 34 18 2 38-10 38-34z" fill="#d4f36b"/></svg></div>`}
 function onboarding(){
  const o=$('#onb');o.classList.add('on');const b=$('#onbBody');const st=ob.step;
- const dots=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+ const dots=`<div class="dots">${[0,1,2,3,4,5].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
  let h='';
- if(st===0)h=`${onbArt()}<div><h1 style="font-size:34px">Emagreça no seu ritmo, sem sofrimento.</h1><p class="muted" style="margin-top:10px">Rotina diária, água, cardápios brasileiros, receitas e acompanhamento do seu peso. Tudo fica salvo só no seu celular.</p></div>
+ if(st===0)h=`${onbArt()}<div><h1 style="font-size:34px">Seu objetivo, no seu ritmo.</h1><p class="muted" style="margin-top:10px">Emagrecer, manter, ganhar peso ou massa muscular: rotina, cardápios brasileiros com várias opções, receitas e progresso. Tudo fica salvo só no seu celular.</p></div>
   <div class="field"><label for="o-name">Como podemos te chamar?</label><input class="input" id="o-name" maxlength="24" value="${esc(ob.name)}" placeholder="Seu nome" autocomplete="given-name"></div>
   <button class="btn full" data-act="ob-next">Começar</button>
   ${P.list.some(x=>x.id!==P.active)?`<button class="btn ghost full" data-act="ob-cancel">Voltar para ${esc(P.list.find(x=>x.id!==P.active).name)}</button>`:''}
@@ -1098,23 +1231,31 @@ function onboarding(){
   <div class="field"><label for="o-h">Altura (cm)</label><input class="input" id="o-h" type="number" inputmode="numeric" min="120" max="230" value="${esc(ob.h)}" placeholder="Ex.: 165"></div>
   <div class="field"><label for="o-w">Peso atual (kg)</label><input class="input" id="o-w" type="number" inputmode="decimal" step="0.1" min="30" max="300" value="${esc(ob.w)}" placeholder="Ex.: 78,5"></div>
   <div class="row" style="margin-top:auto"><button class="btn ghost" data-act="ob-back">Voltar</button><button class="btn" style="flex:1" data-act="ob-next">Continuar</button></div>`;
- if(st===3){const hm=ob.h/100;h=`${dots}<h1>Sua meta e rotina</h1>
-  <div class="field"><label for="o-goal">Peso que você quer alcançar (kg)</label><input class="input" id="o-goal" type="number" inputmode="decimal" step="0.1" value="${esc(ob.goal)}" placeholder="Ex.: 70"><span class="note">Faixa saudável para sua altura: ${Math.round(18.5*hm*hm)} a ${Math.round(24.9*hm*hm)} kg.</span></div>
+ if(st===3)h=`${dots}<h1>Qual é o seu objetivo?</h1>
+  <div style="display:grid;gap:8px">${Object.entries(OBJ).map(([k,o])=>`<button class="opt objopt" data-act="ob-obj" data-v="${k}" aria-pressed="${ob.obj===k}"><span class="sos-ic" style="background:var(--g);color:#fff;width:42px;height:42px">${ic(o.ic)}</span><span><b>${o.n}</b><span class="small muted">${o.d}</span></span></button>`).join('')}</div>
+  <div class="field"><label>Alguma preferência ou restrição?</label><div class="row wrapx" style="gap:8px">${DIETS.map(d=>`<button class="chip" data-act="ob-diet" data-v="${d.id}" aria-pressed="${ob.diet.includes(d.id)}">${d.n}</button>`).join('')}</div><span class="note">Opcional. Os cardápios mostram só o que combina com você.</span></div>
+  <div class="row"><button class="btn ghost" data-act="ob-back">Voltar</button><button class="btn" style="flex:1" data-act="ob-next">Continuar</button></div>`;
+ if(st===4){const hm=ob.h/100,need=ob.obj==='perder'||ob.obj==='ganhar';h=`${dots}<h1>${need?'Sua meta e rotina':'Sua rotina'}</h1>
+  ${need?`<div class="field"><label for="o-goal">Peso que você quer alcançar (kg)</label><input class="input" id="o-goal" type="number" inputmode="decimal" step="0.1" value="${esc(ob.goal)}" placeholder="Ex.: ${ob.obj==='perder'?Math.round(ob.w*.92)||70:Math.round(ob.w*1.06)||60}"><span class="note">Faixa saudável para sua altura: ${Math.round(18.5*hm*hm)} a ${Math.round(24.9*hm*hm)} kg.</span></div>`:`<p class="muted">${ob.obj==='massa'?'Para ganhar massa, acompanhe as medidas além da balança. Você pode registrar tudo na aba Progresso.':'Vamos te ajudar a manter o peso atual com saúde.'}</p>`}
   <div class="field"><label>Nível de atividade</label><div style="display:grid;gap:8px">${ACTS.map((a,i)=>`<button class="opt" data-act="ob-act" data-v="${i}" aria-pressed="${ob.act===i}"><b>${a[0]}</b><span class="small muted">${a[1]}</span></button>`).join('')}</div></div>
   <div class="row"><button class="btn ghost" data-act="ob-back">Voltar</button><button class="btn" style="flex:1" data-act="ob-next">Ver meu plano</button></div>`}
- if(st===4){const p=obProfile(),c=calc(p),hm=p.h/100;const warn=[];
-  if(p.age<18)warn.push('Para menores de 18 anos, o emagrecimento deve ser acompanhado por um médico ou nutricionista. Mostramos a referência de manutenção, sem déficit.');
-  if(c.bmi<18.5)warn.push('Seu IMC está abaixo do adequado. Não recomendamos perder peso: procure um profissional de saúde.');
-  else if(p.goal<18.5*hm*hm)warn.push(`Sua meta fica abaixo da faixa saudável. Que tal mirar em pelo menos ${Math.ceil(18.5*hm*hm)} kg? Você pode ajustar no perfil.`);
+ if(st===5){const p=obProfile(),c=calc(p),hm=p.h/100;const warn=[];
+  if(p.age<18)warn.push('Para menores de 18 anos, mudanças de peso devem ser acompanhadas por médico ou nutricionista. Mostramos a referência de manutenção.');
+  if(c.obj==='perder'&&c.bmi<18.5)warn.push('Seu IMC está abaixo do adequado. Não recomendamos perder peso: mostramos a referência de manutenção. Procure um profissional de saúde.');
+  else if(c.obj==='perder'&&p.goal<18.5*hm*hm)warn.push(`Sua meta fica abaixo da faixa saudável. Que tal mirar em pelo menos ${Math.ceil(18.5*hm*hm)} kg? Você pode ajustar no perfil.`);
+  if(c.obj==='ganhar'&&c.bmi>=25)warn.push('Seu IMC já está acima de 25. Para ganhar peso com saúde, o objetivo “Ganhar massa muscular”, com treino de força, costuma ser a melhor escolha.');
+  if(c.obj==='ganhar'&&c.bmi<17)warn.push('Seu IMC está bem abaixo do adequado. Vale procurar um médico para investigar a causa e acompanhar o ganho de peso.');
+  const msg={perder:'Um déficit leve para perder cerca de 0,5 kg por semana.',manter:'Para manter o peso com saúde e energia.',ganhar:'Um superávit moderado para ganhar cerca de 0,25 a 0,5 kg por semana.',massa:'Um leve superávit com bastante proteína para construir músculo junto com o treino.'}[c.eff];
   h=`${dots}<h1>Seu plano, ${esc(p.name)}</h1>
-  <div class="card" style="background:var(--g);color:#fff"><p class="small" style="opacity:.85">Referência diária</p><p class="big" style="font-size:44px">${c.kcal.toLocaleString('pt-BR')} kcal</p><p class="small" style="opacity:.9;margin-top:6px">${c.lose?'Um déficit leve para perder cerca de 0,5 kg por semana.':'Para manter o peso com saúde.'}</p></div>
-  <div class="grid2"><div class="card"><p class="tiny muted">Água por dia</p><p class="big" style="font-size:26px">${fmt(c.water/1000)} L</p></div><div class="card"><p class="tiny muted">IMC atual</p><p class="big" style="font-size:26px">${fmt(c.bmi)}</p><p class="tiny muted">${bmiLabel(c.bmi)}</p></div></div>
+  <div class="card" style="background:var(--g);color:#fff"><p class="small" style="opacity:.85">${OBJ[c.eff].n} · referência diária</p><p class="big" style="font-size:44px">${c.kcal.toLocaleString('pt-BR')} kcal</p><p class="small" style="opacity:.9;margin-top:6px">${msg}</p></div>
+  <div class="grid2"><div class="card"><p class="tiny muted">Proteína por dia</p><p class="big" style="font-size:26px">${c.prot} g</p></div><div class="card"><p class="tiny muted">Água por dia</p><p class="big" style="font-size:26px">${fmt(c.water/1000)} L</p></div></div>
+  <div class="card"><p class="tiny muted">IMC atual</p><p class="big" style="font-size:26px">${fmt(c.bmi)}</p><p class="tiny muted">${bmiLabel(c.bmi)}</p></div>
   ${warn.map(w=>`<div class="warn">${w}</div>`).join('')}
   <p class="note">Os números são estimativas para orientar, não uma prescrição. Se tiver alguma condição de saúde, converse com um médico ou nutricionista.</p>
   <div class="row"><button class="btn ghost" data-act="ob-back">Voltar</button><button class="btn" style="flex:1" data-act="ob-finish">Vamos lá!</button></div>`}
- b.innerHTML=h;const f=b.querySelector('input');if(f&&st!==4)setTimeout(()=>f.focus(),50);
+ b.innerHTML=h;const f=b.querySelector('input');if(f&&st!==5)setTimeout(()=>f.focus(),50);
 }
-function obProfile(){return{name:ob.name.trim(),sex:ob.sex,age:+ob.age,h:+ob.h,w:+String(ob.w).replace(',','.'),goal:+String(ob.goal).replace(',','.'),act:ob.act}}
+function obProfile(){const w=+String(ob.w).replace(',','.'),need=ob.obj==='perder'||ob.obj==='ganhar';return{name:ob.name.trim(),sex:ob.sex,age:+ob.age,h:+ob.h,w,goal:need?+String(ob.goal).replace(',','.'):w,act:ob.act,obj:ob.obj,diet:[...ob.diet]}}
 function obRead(){const g=id=>{const e=$('#'+id);return e?e.value:null};
  if(g('o-name')!==null)ob.name=g('o-name');if(g('o-age')!==null)ob.age=g('o-age');if(g('o-h')!==null)ob.h=g('o-h');if(g('o-w')!==null)ob.w=g('o-w');if(g('o-goal')!==null)ob.goal=g('o-goal')}
 function obValid(){const p=obProfile();
@@ -1122,7 +1263,9 @@ function obValid(){const p=obProfile();
  if(ob.step===1&&!(p.age>=12&&p.age<=100))return'Informe uma idade entre 12 e 100';
  if(ob.step===2&&!(p.h>=120&&p.h<=230))return'Altura entre 120 e 230 cm';
  if(ob.step===2&&!(p.w>=30&&p.w<=300))return'Peso entre 30 e 300 kg';
- if(ob.step===3&&!(p.goal>=30&&p.goal<=300))return'Informe a meta em kg';
+ if(ob.step===4&&!(p.goal>=30&&p.goal<=300))return'Informe a meta em kg';
+ if(ob.step===4&&p.obj==='perder'&&p.goal>=p.w)return'Para emagrecer, a meta deve ser menor que o peso atual';
+ if(ob.step===4&&p.obj==='ganhar'&&p.goal<=p.w)return'Para ganhar peso, a meta deve ser maior que o peso atual';
  return''}
 
 function profileSheet(){
@@ -1134,7 +1277,9 @@ function profileSheet(){
   <div class="field"><label for="p-name">Nome</label><input class="input" id="p-name" name="name" maxlength="24" value="${esc(p.name)}"></div>
   <div class="grid2"><div class="field"><label for="p-age">Idade</label><input class="input" id="p-age" name="age" type="number" inputmode="numeric" value="${p.age}"></div>
   <div class="field"><label for="p-h">Altura (cm)</label><input class="input" id="p-h" name="h" type="number" inputmode="numeric" value="${p.h}"></div></div>
-  <div class="grid2"><div class="field"><label for="p-goal">Meta (kg)</label><input class="input" id="p-goal" name="goal" type="number" step="0.1" inputmode="decimal" value="${p.goal}"></div>
+  <div class="field"><label for="p-obj">Objetivo</label><select class="input" id="p-obj" name="obj">${Object.entries(OBJ).map(([k,o])=>`<option value="${k}" ${objOf(p)===k?'selected':''}>${o.n}</option>`).join('')}</select></div>
+  <div class="field"><label>Preferências alimentares</label><div class="row wrapx" style="gap:8px">${DIETS.map(d=>`<label class="chip" style="cursor:pointer"><input type="checkbox" name="diet" value="${d.id}" ${(p.diet||[]).includes(d.id)?'checked':''} style="accent-color:var(--g)">${d.n}</label>`).join('')}</div></div>
+  <div class="grid2"><div class="field"><label for="p-goal">Meta de peso (kg)</label><input class="input" id="p-goal" name="goal" type="number" step="0.1" inputmode="decimal" value="${p.goal}"></div>
   <div class="field"><label for="p-act">Atividade</label><select class="input" id="p-act" name="act">${ACTS.map((a,i)=>`<option value="${i}" ${p.act===i?'selected':''}>${a[0]}</option>`).join('')}</select></div></div>
   <button class="btn">Salvar</button>
  </form>
@@ -1177,9 +1322,14 @@ document.addEventListener('click',e=>{
  if(a==='toggle')return toggleHabit(id);
  if(a==='water'){const d=day(),c=calc(),was=d.water<c.water;d.water=Math.max(0,d.water+ +v);save();if(+v>0)buzz();if(was&&d.water>=c.water){confetti();toast('Meta de água batida!')}checkBadges();return render()}
  if(a==='mood'){const d=day();d.mood=d.mood===+v?null:+v;save();return render()}
+ if(a==='mopts'){const k=el.dataset.k,L=mealOpts(k),cur=mealIdx(k),ex=dietX();return openSheet(`<h2 id="sheetTitle">${k}: ${L.length} opções</h2><p class="small muted" style="margin-bottom:12px">${ex.length?'Filtrado pelas suas preferências: '+(S.profile.diet||[]).map(d=>DIETS.find(x=>x.id===d).n).join(', ')+'.':'Escolha o que combina com o que você tem em casa.'}</p><div style="display:grid;gap:8px">${L.map((m,i)=>`<button class="opt" data-act="mpick" data-k="${k}" data-i="${i}" aria-pressed="${i===cur}"><b>${m.n}</b><span class="small muted">≈ ${pk(m)} kcal · ${pp(m)} g de proteína</span></button>`).join('')}</div>`)}
+ if(a==='mpick'){(S.plan[today()]||(S.plan[today()]={}))[el.dataset.k]=+el.dataset.i;save();closeSheet();render();return toast('Refeição escolhida')}
+ if(a==='msubs'){const k=el.dataset.k,m=mealOpts(k)[mealIdx(k)];return openSheet(`<h2 id="sheetTitle">Não tem em casa?</h2><p class="small muted" style="margin-bottom:12px">${m.n}. Veja o que dá para usar no lugar:</p><div class="card" style="padding-top:4px;padding-bottom:4px">${m.i.map(g=>{const sb=subsFor(g);return `<div class="subrow"><b>${g}</b><span class="small ${sb?'':'muted'}">${sb&&sb.length?'Troque por: '+sb.join(', '):'Pode deixar de fora ou usar o que tiver parecido.'}</span></div>`}).join('')}</div><button class="btn ghost full" style="margin-top:12px" data-act="mopts" data-k="${k}">Ver outras opções de ${k.toLowerCase()}</button>`)}
+ if(a==='ob-obj'){obRead();ob.obj=v;return onboarding()}
+ if(a==='ob-diet'){obRead();ob.diet=ob.diet.includes(v)?ob.diet.filter(x=>x!==v):[...ob.diet,v];if(v==='vegan'&&ob.diet.includes('vegan')&&!ob.diet.includes('veg'))ob.diet.push('veg');return onboarding()}
  if(a==='swap'){setMeal(el.dataset.k,today(),1);return render()}
  if(a==='delhabit'){const h=S.habits.find(x=>x.id===id);S.habits=S.habits.filter(x=>x.id!==id);save();render();return toast('“'+h.n+'” removido')}
- if(a==='resethabits'){S.habits=HABITS0.map(h=>({...h}));save();render();return toast('Rotina sugerida restaurada')}
+ if(a==='resethabits'){S.habits=habitsFor(calc().eff);save();render();return toast('Rotina sugerida restaurada')}
  if(a==='recipe'){const r=RECIPES.find(x=>x.id===id);return openSheet(`<div style="border-radius:20px;overflow:hidden;height:130px;margin-bottom:14px">${recipeArt(r)}</div><h2 id="sheetTitle">${r.n}</h2><p class="muted small">${r.time} · ${r.kcal} por porção</p><h3 style="margin-top:16px">Ingredientes</h3><ul>${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h3 style="margin-top:12px">Modo de preparo</h3><ol>${r.st.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn full" style="margin-top:12px" data-act="toshop" data-id="${r.id}">${ic('i-cart')}Adicionar à lista de compras</button>`)}
  if(a==='toshop'){const r=RECIPES.find(x=>x.id===id);let n=0;r.ing.forEach(x=>{if(!S.shop.some(s=>s.n===x)){S.shop.push({n:x,done:false});n++}});save();closeSheet();render();return toast(n?n+' itens adicionados à lista':'Os itens já estão na lista')}
  if(a==='shopdel'){S.shop.splice(+el.dataset.i,1);save();return render()}
@@ -1215,13 +1365,13 @@ document.addEventListener('click',e=>{
  if(a==='planner'){planDay=0;return plannerSheet()}
  if(a==='pday'){planDay=+v;return plannerSheet()}
  if(a==='pmeal'){setMeal(el.dataset.k,addDays(today(),planDay),+v);buzz(8);const sc=$('#sheet').scrollTop;plannerSheet();$('#sheet').scrollTop=sc;return}
- if(a==='pauto'){for(let i=0;i<7;i++){const k=addDays(today(),i);S.plan[k]={};for(const m in MEALS)S.plan[k][m]=Math.floor(Math.random()*MEALS[m].length)}save();plannerSheet();return toast('Semana variada!')}
+ if(a==='pauto'){for(let i=0;i<7;i++){const k=addDays(today(),i);S.plan[k]={};for(const m of mealKeys())S.plan[k][m]=Math.floor(Math.random()*mealOpts(m).length)}save();plannerSheet();return toast('Semana variada!')}
  if(a==='pshop')return planShop();
  if(a==='install')return doInstall();
  if(a==='sos')return sosSheet();
  if(a==='sos2')return sos2();
  if(a==='sosw'){day().water+=250;save();buzz();el.innerHTML=ic('i-check','sos-mini')+'<span><b>Água registrada</b></span>';el.disabled=true;return}
- if(a==='sosyes'){const opts=MEALS['Lanche'].slice(0,4);$('#sosOut').innerHTML=`<p class="small" style="margin:16px 0 8px">Fome é sinal do corpo, e comer está certo! Escolha um lanche que sacia:</p><ul>${opts.map(o=>`<li>${o.n} <span class="muted tiny">${o.k}</span></li>`).join('')}</ul>`+sosDone;return}
+ if(a==='sosyes'){const opts=mealOpts('Lanche').slice(0,4).map(o=>({n:o.n,k:'≈ '+o.kc+' kcal'}));$('#sosOut').innerHTML=`<p class="small" style="margin:16px 0 8px">Fome é sinal do corpo, e comer está certo! Escolha um lanche que sacia:</p><ul>${opts.map(o=>`<li>${o.n} <span class="muted tiny">${o.k}</span></li>`).join('')}</ul>`+sosDone;return}
  if(a==='sosno'){const ids=[...URGE].sort(()=>Math.random()-.5).slice(0,4);$('#sosOut').innerHTML=`<p class="small" style="margin:16px 0 8px">Então vamos mudar o foco por 10 minutos. Escolha uma:</p><ul>${ids.map(o=>`<li>${o}</li>`).join('')}</ul><p class="small muted">Se a vontade voltar depois, tudo bem comer algo planejado, sem culpa.</p>`+sosDone;return}
  if(a==='soswin'){S.sos++;save();closeSheet();confetti();checkBadges();render();return toast('Você venceu '+S.sos+(S.sos===1?' vontade':' vontades')+'!')}
  if(a==='challenges')return challengesSheet();
@@ -1242,7 +1392,7 @@ document.addEventListener('click',e=>{
  if(a==='ob-back'){obRead();ob.step--;return onboarding()}
  if(a==='ob-sex'){obRead();ob.sex=v;return onboarding()}
  if(a==='ob-act'){obRead();ob.act=+v;return onboarding()}
- if(a==='ob-finish'){const p=obProfile();S.profile=p;S.weights=[{d:today(),w:p.w}];save();checkBadges();$('#onb').classList.remove('on');location.hash='#hoje';render();setTimeout(()=>toast('Bem-vindo(a), '+p.name+'!'),200);maybeAskInstall(4500)}
+ if(a==='ob-finish'){const p=obProfile();S.profile=p;S.weights=[{d:today(),w:p.w}];S.habits=habitsFor(calc().eff);save();checkBadges();$('#onb').classList.remove('on');location.hash='#hoje';render();setTimeout(()=>toast('Bem-vindo(a), '+p.name+'!'),200);maybeAskInstall(4500)}
 });
 document.addEventListener('change',e=>{
  const el=e.target;
@@ -1269,7 +1419,9 @@ document.addEventListener('submit',e=>{
  if(f.id==='wForm'){const w=+String($('#w-v').value).replace(',','.'),d=$('#w-d').value;if(!(w>=30&&w<=300)||!d)return toast('Confira o peso');S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,w});save();closeSheet();checkBadges();render();toast('Peso registrado')}
  if(f.id==='profForm'){const p=S.profile;const n=f.name.value.trim(),age=+f.age.value,h=+f.h.value,goal=+String(f.goal.value).replace(',','.');
   if(!n||!(age>=12&&age<=100)||!(h>=120&&h<=230)||!(goal>=30&&goal<=300))return toast('Confira os campos');
-  Object.assign(p,{name:n,age,h,goal,act:+f.act.value});save();closeSheet();render();toast('Perfil atualizado')}
+  const obj=f.obj.value,diet=[...f.querySelectorAll('input[name=diet]:checked')].map(x=>x.value),old=objOf(p);
+  Object.assign(p,{name:n,age,h,goal,act:+f.act.value,obj,diet});save();closeSheet();render();
+  if(old!==obj){S.habits=habitsFor(calc().eff);save();render();toast('Objetivo atualizado: rotina e cardápios ajustados')}else toast('Perfil atualizado')}
  if(f.id==='rForm'){let o=null;try{o=JSON.parse($('#r-t').value)}catch(err){}if(!validBk(o))return toast('Texto de backup inválido');confirmBk(o)}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&$('#onb').classList.contains('on')&&e.target.tagName==='INPUT'){e.preventDefault();const b=$('#onbBody [data-act=ob-next]');b&&b.click()}});
