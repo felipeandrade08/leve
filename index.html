@@ -393,6 +393,30 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .frow[hidden]{display:none!important}
 .fh{margin:14px 0 8px}
 .fr{flex:none;text-align:right;white-space:nowrap;line-height:1.35}
+
+/* Boas-vindas e crédito */
+.welcome{position:fixed;inset:0;z-index:69;background:linear-gradient(160deg,#1f8a5b,#176b47 60%,#0f2a1e);color:#fff;display:none;overflow:auto}
+.welcome.on{display:flex;animation:fade .35s both}.welcome.out{animation:fadeout .35s both}
+@keyframes fadeout{to{opacity:0;transform:scale(1.03)}}
+.wel-in{margin:auto;width:min(460px,100%);padding:calc(28px + var(--safe-t)) 24px calc(28px + var(--safe-b));display:grid;gap:18px;justify-items:center;text-align:center}
+.wel-sun{width:120px;height:120px;animation:rise .9s cubic-bezier(.3,1.4,.5,1) both}.wel-sun svg{width:100%;height:100%;animation:spin 24s linear infinite}
+@keyframes rise{from{transform:translateY(40px) scale(.6);opacity:0}}
+.wel-hi{font:600 18px Inter,sans-serif;opacity:.9;animation:up .6s .15s both}
+.wel-q{font-size:clamp(24px,6.5vw,32px);line-height:1.2;animation:up .6s .3s both}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.wel-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;animation:up .6s .45s both}
+.wel-stats span{background:#ffffff1f;border-radius:16px;padding:10px 6px;font-size:12px;display:grid;gap:2px}
+.wel-stats b{font:700 18px Sora,sans-serif;white-space:nowrap}
+.wel-go{background:var(--lime)!important;color:#0f2a1e!important;min-height:56px;font-size:17px;animation:up .6s .6s both}
+.credit{display:grid;gap:10px;justify-items:center;text-align:center;font-size:14px;color:var(--mut)}
+.credit.light{color:#ffffffcc}.credit.light b{color:#fff}
+.btn.wa{background:#25d366;color:#0b3b1f;text-decoration:none;width:100%}
+
+.nbell{width:84px;height:84px;border-radius:50%;background:var(--amber);color:#0f2a1e;display:grid;place-items:center;margin:4px auto 12px;animation:ring 1.6s ease-in-out infinite}
+.nbell svg{width:42px;height:42px}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
+.nnag{border:2px solid var(--amber)}
+.stat b span,.ring b span{display:inline;font:inherit;opacity:1;line-height:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -446,6 +470,7 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 <div class="land" id="land"></div>
 <div class="player" id="player" role="dialog" aria-label="Treino"></div>
 <div class="medal" id="medal"></div>
+<div class="welcome" id="welcome" role="dialog" aria-label="Boas-vindas"></div>
 <div class="onb" id="onb"><div class="onb-in" id="onbBody"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas class="confetti" id="confetti"></canvas>
@@ -710,6 +735,46 @@ const MYTHS=[
  {q:'Comer devagar ajuda a comer menos.',a:true,e:'O sinal de saciedade leva cerca de 20 minutos para chegar ao cérebro.'},
  {q:'Fruta engorda por causa do açúcar.',a:false,e:'Frutas inteiras têm fibra, água e vitaminas. São ótimas no lugar de doces.'}];
 
+/* Dono do projeto: troque o número abaixo (DDI + DDD + número, só dígitos) */
+const OWNER={name:'Felipe Andrade',wa:''};
+const waLink=(t='Olá, Felipe! Uso o app Leve e tenho uma dica/sugestão: ')=>OWNER.wa?'https://wa.me/'+OWNER.wa+'?text='+encodeURIComponent(t):'';
+const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;flex:none"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href="${l}" target="_blank" rel="noopener">${WA_SVG}Dicas e sugestões no WhatsApp</a>`:''}
+function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
+const MOTIV={
+ all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.'],
+ perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
+ manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
+ ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Cada refeição completa é um tijolinho a mais na sua construção.'],
+ massa:['Músculo se constrói com treino, comida e descanso. Hoje é dia de fazer a sua parte.','Proteína no prato, peso na barra, sono na cama. Simples assim.']};
+function motivPhrase(){const c=calc(),l=[...MOTIV.all,...(MOTIV[c?c.obj:'perder']||[])];return l[(doy()*7+(P.list.findIndex(x=>x.id===P.active)+1)*3)%l.length]}
+/* ---------- Notificações ---------- */
+function notifState(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(!('Notification' in window))return ios&&!sa?'install':'unsupported';if(ios&&!sa)return'install';return Notification.permission}
+const nSnoozed=()=>{try{return Date.now()<(+localStorage.getItem('leve.nnag')||0)}catch(e){return false}};
+function notifNag(){const st=notifState();if(!S.profile||st==='granted'||st==='unsupported'||nSnoozed())return'';
+ return `<section class="card nnag"><div class="row" style="align-items:flex-start"><span class="sos-ic" style="background:var(--amber);color:#0f2a1e">${ic('i-bell')}</span><div style="flex:1"><h3>Ative os lembretes</h3><p class="small muted" style="margin-top:4px">${st==='denied'?'As notificações estão bloqueadas. Veja como liberar em 1 minuto.':st==='install'?'No iPhone, os lembretes funcionam com o app instalado na tela de início.':'Água, refeições e hábitos na hora certa. Quem recebe lembretes mantém a rotina com muito mais facilidade.'}</p>
+ <div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="min-height:44px" data-act="nask">${st==='install'?'Como instalar':st==='denied'?'Como liberar':'Ativar agora'}</button><button class="chip" data-act="nlater">Depois</button></div></div></div></section>`}
+function notifSheet(){const st=notifState();
+ const body=st==='install'?`<p class="muted" style="margin-bottom:14px">No iPhone, a Apple só permite notificações de apps instalados. Instale o Leve na tela de início e abra por lá para ativar.</p><button class="btn full" data-act="install">${ic('i-down')}Ver como instalar</button>`
+ :st==='denied'?`<p class="muted" style="margin-bottom:10px">As notificações foram bloqueadas antes. Para liberar:</p><ol class="small" style="display:grid;gap:6px"><li><b>Android:</b> toque e segure o ícone do Leve → Informações do app → Notificações → Permitir. No navegador: cadeado ao lado do endereço → Permissões → Notificações.</li><li><b>iPhone:</b> Ajustes → Notificações → Leve → Permitir Notificações.</li></ol><button class="btn full" style="margin-top:14px" data-act="ncheck">Já liberei</button>`
+ :`<ul class="perks"><li>${ic('i-drop')}Lembrete de água a cada 2 horas</li><li>${ic('i-bell')}Aviso no horário de cada hábito e refeição</li><li>${ic('i-heart')}Sem spam: só o que ajuda no seu dia</li></ul><button class="btn full" style="min-height:56px;font-size:17px" data-act="nreq">${ic('i-bell')}Ativar notificações</button><p class="note" style="margin-top:8px">Na próxima tela, toque em <b>Permitir</b>. Você pode desligar quando quiser no perfil.</p>`;
+ openSheet(`<div class="nbell">${ic('i-bell')}</div><h2 id="sheetTitle" style="text-align:center">Não perca o ritmo</h2>${body}<button class="btn ghost full" style="margin-top:10px" data-act="nlater">Agora não</button>`)}
+function notifOn(){S.remind.water=true;S.remind.habits=true;save();closeSheet();render();confetti();toast('Lembretes ativados!');setTimeout(()=>notify('Lembretes do Leve ativados','Vamos juntos! Você vai receber avisos de água e dos seus hábitos.'),600)}
+function welcomeShow(){
+ if(!S.profile)return;let k='leve.hello.'+P.active,last='';try{last=localStorage.getItem(k)||''}catch(e){}
+ if(last===today())return;try{localStorage.setItem(k,today())}catch(e){}
+ const st=streak(),c=calc(),w=$('#welcome');
+ w.innerHTML=`<div class="wel-in">
+  <div class="wel-sun"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="#d4f36b"/>${[...Array(12)].map((_,i)=>`<rect x="57" y="6" width="6" height="16" rx="3" fill="#d4f36b" transform="rotate(${i*30} 60 60)"/>`).join('')}<path d="M44 66 q16 14 32 0" stroke="#1f8a5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="54" r="4" fill="#1f8a5b"/><circle cx="72" cy="54" r="4" fill="#1f8a5b"/></svg></div>
+  <p class="wel-hi">${greet()}, ${esc(S.profile.name)}!</p>
+  <h1 class="wel-q">“${motivPhrase()}”</h1>
+  <div class="wel-stats"><span><b>${st}</b>${st===1?'dia':'dias'} de sequência</span><span><b>${fmt(c.water/1000)} L</b>de água hoje</span><span><b>${c.kcal.toLocaleString('pt-BR')}</b>kcal de referência</span></div>
+  <button class="btn full wel-go" data-act="welok">Começar meu dia</button>
+  ${credit(true)}
+ </div>`;
+ w.classList.add('on');
+}
 const DAILY=['Coma devagar: largue o garfo entre as garfadas.','Deixe uma garrafa de água sempre à vista.','Comece o almoço pela salada.','Planeje os lanches de amanhã hoje à noite.','Troque o elevador pela escada hoje.','Sirva-se em prato menor no jantar.','Uma caminhada de 10 min depois da refeição ajuda a digestão.','Não coma na frente da TV ou do celular hoje.','Tenha frutas lavadas e visíveis na geladeira.','Progresso, não perfeição: um dia ruim não apaga a semana.'];
 
 const MOODS=['Ótimo','Bem','Normal','Cansado','Difícil'];
@@ -893,6 +958,7 @@ function vHoje(){
   </div>
  </section>
  <div class="wrap" style="margin-top:16px">
+  ${notifNag()}
   ${bkNag()}
   ${reportNag()}
   ${nx?`<button class="card row" data-act="toggle" data-id="${nx.id}" style="text-align:left;width:100%">
@@ -1602,7 +1668,8 @@ function landing(){
  <section class="l-band"><h2 class="l-h2">Perguntas frequentes</h2>
   <div class="l-faq">${[['É grátis?','Sim. Não há cadastro, assinatura nem anúncios.'],['Serve para quem quer engordar ou ganhar massa?','Sim. Você escolhe o objetivo e o app ajusta calorias, proteína, porções, cardápio e rotina.'],['E se eu não tiver um alimento em casa?','Cada refeição tem várias opções e o botão “Não tenho algo”, que sugere substituições.'],['Funciona sem internet?','Sim. Depois de instalado, o Leve abre e funciona mesmo offline.'],['Substitui um nutricionista?','Não. Os números são estimativas para orientar. Se você tem alguma condição de saúde, está grávida, amamentando ou tem menos de 18 anos, procure um profissional.'],['E se eu trocar de celular?','Salve um backup em arquivo em Perfil → Seus dados e restaure no celular novo, direto na tela de boas-vindas.'],['Posso usar com a família?','Sim. Cada pessoa cria seu próprio perfil no mesmo aparelho.']].map(q=>`<details><summary>${q[0]}</summary><p class="small muted">${q[1]}</p></details>`).join('')}</div></section>
  <section class="l-cta"><h2 class="l-h2" style="color:#fff">Comece hoje. Um passo de cada vez.</h2><button class="btn" style="background:var(--lime);color:#0f2a1e;min-height:54px;font-size:17px;margin-top:16px;padding:0 28px" data-act="lstart">${back?'Voltar ao app':'Começar grátis'}</button>
-  <p class="tiny" style="opacity:.8;margin-top:18px">O Leve oferece informações educativas e não substitui orientação médica ou nutricional.</p></section>`;
+  <p class="tiny" style="opacity:.8;margin-top:18px">O Leve oferece informações educativas e não substitui orientação médica ou nutricional.</p>
+  <div style="max-width:420px;margin:22px auto 0">${credit(true)}</div></section>`;
  L.scrollTop=0;
 }
 
@@ -1793,7 +1860,8 @@ function profileSheet(){
   <div class="row" style="justify-content:center;gap:18px"><button class="tiny muted" data-act="backup" style="text-decoration:underline;min-height:40px">Copiar como texto</button><button class="tiny muted" data-act="restore" style="text-decoration:underline;min-height:40px">Colar texto de backup</button></div>
   <button class="small" data-act="wipe" style="color:var(--coral);text-decoration:underline;min-height:40px">${P.list.length>1?'Apagar o perfil de '+esc(S.profile.name):'Apagar tudo e recomeçar'}</button>
  </div>
- <div class="row" style="justify-content:center;margin-top:14px"><button class="small" data-act="about" style="color:var(--g2);font-weight:600;min-height:44px">Sobre o Leve</button>
+ <div style="margin-top:18px">${credit()}</div>
+ <div class="row" style="justify-content:center;margin-top:6px"><button class="small" data-act="about" style="color:var(--g2);font-weight:600;min-height:44px">Sobre o Leve</button>
  </div>`);
 }
 
@@ -1825,6 +1893,11 @@ document.addEventListener('click',e=>{
  if(a==='preplist'){const x=PREPS.find(y=>y.id===id);let n=0;x.ing.forEach(i=>{if(!S.shop.some(q=>q.n===i)){S.shop.push({n:i,done:false});n++}});save();closeSheet();render();return toast(n+' itens adicionados à lista')}
  if(a==='prepdone'){S.prepped=(S.prepped||0)+1;save();closeSheet();checkBadges();render();return toast('Marmitas prontas! Semana garantida.')}
  if(a==='medalok')return closeMedal();
+ if(a==='nask')return notifSheet();
+ if(a==='nlater'){try{localStorage.setItem('leve.nnag',Date.now()+2*864e5)}catch(e){}closeSheet();render();return}
+ if(a==='nreq'){if(!('Notification' in window))return toast('Notificações indisponíveis aqui');Promise.resolve(Notification.requestPermission()).then(r=>{if(r==='granted')notifOn();else{render();notifSheet()}}).catch(()=>toast('Não foi possível pedir permissão'));return}
+ if(a==='ncheck'){if(notifState()==='granted')return notifOn();return toast('Ainda bloqueado. Confira os ajustes e tente de novo.')}
+ if(a==='welok'){const w=$('#welcome');w.classList.add('out');setTimeout(()=>{w.classList.remove('on','out')},350);buzz(10);if(['default','install','denied'].includes(notifState())&&!nSnoozed())setTimeout(notifSheet,450);return}
  if(a==='feat'){eatSuggested(el.dataset.k);return}
  if(a==='fmealundo'){const d=day();d.food=(d.food||[]).filter(f=>!(f.m===el.dataset.k&&f.sug));save();return render()}
  if(a==='fadd')return foodSheet(el.dataset.k);
@@ -1913,7 +1986,7 @@ document.addEventListener('click',e=>{
  if(a==='ob-back'){obRead();ob.step--;return onboarding()}
  if(a==='ob-sex'){obRead();ob.sex=v;return onboarding()}
  if(a==='ob-act'){obRead();ob.act=+v;return onboarding()}
- if(a==='ob-finish'){const p=obProfile();S.profile=p;S.weights=[{d:today(),w:p.w}];S.habits=habitsFor(calc().eff);save();checkBadges();$('#onb').classList.remove('on');location.hash='#hoje';render();setTimeout(()=>toast('Bem-vindo(a), '+p.name+'!'),200);maybeAskInstall(4500)}
+ if(a==='ob-finish'){const p=obProfile();try{localStorage.setItem('leve.hello.'+P.active,today())}catch(e){}S.profile=p;S.weights=[{d:today(),w:p.w}];S.habits=habitsFor(calc().eff);save();checkBadges();$('#onb').classList.remove('on');location.hash='#hoje';render();setTimeout(()=>toast('Bem-vindo(a), '+p.name+'!'),200);setTimeout(()=>{if(['default','install'].includes(notifState())&&!nSnoozed())notifSheet()},1400);maybeAskInstall(9000)}
 });
 document.addEventListener('change',e=>{
  const el=e.target;
@@ -2027,6 +2100,8 @@ let lastDay=today();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();render()}});
 
 render();
+setTimeout(welcomeShow,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)welcomeShow()});
 }
 </script>
 </body>
