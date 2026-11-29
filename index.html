@@ -773,6 +773,8 @@ const MYTHS=[
 
 /* Dono do projeto: troque o número abaixo (DDI + DDD + número, só dígitos) */
 const OWNER={name:'Felipe Andrade',wa:'5516999743009'};
+/* Endereço oficial do app (aparece nas imagens, QR code e textos compartilhados) */
+const SITE_URL='https://leve-umber.vercel.app',SITE_HOST='leve-umber.vercel.app';
 const waLink=(t='Olá, Felipe! Uso o app Leve e tenho uma dica/sugestão: ')=>OWNER.wa?'https://wa.me/'+OWNER.wa+'?text='+encodeURIComponent(t):'';
 const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;flex:none"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
 function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href="${l}" target="_blank" rel="noopener">${WA_SVG}Dicas e sugestões no WhatsApp</a>`:''}
@@ -1635,11 +1637,11 @@ function posterHeader(x,W,u,th,label){
 async function posterFooter(x,W,H,u,th){
  const cp=PST.fmt==='sq',ph=(cp?196:250)*u,py=H-ph-(cp?64:96)*u,px=72*u,pw=W-144*u;
  x.save();x.fillStyle=th.light?'rgba(255,255,255,.72)':'rgba(255,255,255,.12)';x.strokeStyle=th.light?'rgba(31,138,91,.18)':'rgba(255,255,255,.22)';x.lineWidth=2*u;x.beginPath();x.roundRect(px,py,pw,ph,44*u);x.fill();x.stroke();x.restore();
- const q=await qrMatrix(location.origin+'/');const qs=(cp?150:186)*u,qx=px+pw-qs-28*u,qy=py+(ph-qs)/2;
+ const q=await qrMatrix(SITE_URL+'/');const qs=(cp?150:186)*u,qx=px+pw-qs-28*u,qy=py+(ph-qs)/2;
  if(q){x.fillStyle='#ffffff';x.beginPath();x.roundRect(qx,qy,qs,qs,22*u);x.fill();const n=q.getModuleCount(),m=(qs-28*u)/n;x.fillStyle='#0f2a1e';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(qx+14*u+c*m,qy+14*u+r*m,m+.6,m+.6)}
  const tx=px+40*u,tw=(q?qx:px+pw)-tx-24*u;
  x.fillStyle=th.ink;x.font=`800 ${46*u}px Sora, Inter, sans-serif`;x.fillText('Baixe grátis o Leve',tx,py+(cp?70:86)*u,tw);
- x.fillStyle=th.light?'#1f8a5b':th.acc;x.font=`600 ${32*u}px Inter, sans-serif`;x.fillText(location.host,tx,py+(cp?116:138)*u,tw);
+ x.fillStyle=th.light?'#1f8a5b':th.acc;x.font=`600 ${32*u}px Inter, sans-serif`;x.fillText(SITE_HOST,tx,py+(cp?116:138)*u,tw);
  x.fillStyle=th.sub;x.font=`400 ${28*u}px Inter, sans-serif`;x.fillText((q?'Aponte a câmera · ':'')+'por '+OWNER.name,tx,py+(cp?162:190)*u,tw);
 }
 function wrapText(x,txt,maxW,font){x.font=font;const ws=txt.split(' '),ls=[];let l='';for(const w of ws){const t=l?l+' '+w:w;if(x.measureText(t).width>maxW&&l){ls.push(l);l=w}else l=t}if(l)ls.push(l);
@@ -1696,15 +1698,15 @@ async function posterRefresh(){
 async function posterShare(){if(!PST.blob)return;const file=new File([PST.blob],PST.fname,{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:PST.txt});return}}catch(e){if(e.name==='AbortError')return}
  toast('No computador, use “Baixar” e envie a imagem.')}
-function msgShare(t){const cat=MOTIV.vida.includes(t)?'Para a vida':'Saúde e hábitos';return posterOpen('msg',{t,cat,auto:1},'“'+t+'”\n\nMensagem do dia do app Leve 🌿 Baixe grátis: '+location.origin,'mensagem-leve.png')}
+function msgShare(t){const cat=MOTIV.vida.includes(t)?'Para a vida':'Saúde e hábitos';return posterOpen('msg',{t,cat,auto:1},'“'+t+'”\n\nMensagem do dia do app Leve 🌿 Baixe grátis: '+SITE_URL,'mensagem-leve.png')}
 function shareCard(){const p=S.profile,o=objOf(p),cw_=curW()||p.w,lost=o==='ganhar'?cw_-p.w:o==='perder'?p.w-cw_:0,st=streak(),L=levelInfo();
  const nDays=Object.values(S.days).filter(d=>d.done.length).length;
  const data=lost>=0.1?{label:'Meu progresso',kicker:p.name+' já '+(o==='ganhar'?'ganhou':'perdeu'),hero:fmt(lost)+' kg',heroSub:'com saúde, no próprio ritmo'}:{label:'Meu progresso',kicker:p.name+' está no',hero:'Nível '+L.i,heroSub:L.n+' · cuidando da saúde todo dia'};
  data.rows=[[st+(st===1?' dia':' dias'),'de sequência'],[nDays+'',nDays===1?'dia de rotina':'dias de rotina'],[S.badges.length+'/'+BADGES.length,'conquistas'],[L.xp.toLocaleString('pt-BR'),'pontos acumulados']];
- return posterOpen('stat',data,'Estou usando o Leve para cuidar da saúde no meu ritmo! Baixe grátis: '+location.origin,'meu-progresso-leve.png')}
+ return posterOpen('stat',data,'Estou usando o Leve para cuidar da saúde no meu ritmo! Baixe grátis: '+SITE_URL,'meu-progresso-leve.png')}
 function shareReport(){const ws=addDays(weekStart(),repOff*7),st=wkStats(ws);
  const f=k=>new Date(k+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','');
- return posterOpen('stat',{label:'Minha semana',kicker:f(ws)+' a '+f(addDays(ws,6)),hero:Math.round(st.hab*100)+'%',heroSub:'dos hábitos cumpridos',rows:[[st.mv+' min','de movimento'],[fmt(st.watAvg/1000,1)+' L','de água por dia'],[Math.round(st.scAvg)+' pts','de pontuação média'],[st.good+(st.good===1?' dia':' dias'),'acima de 60%']]},'Minha semana no Leve! Baixe grátis: '+location.origin,'minha-semana-leve.png')}
+ return posterOpen('stat',{label:'Minha semana',kicker:f(ws)+' a '+f(addDays(ws,6)),hero:Math.round(st.hab*100)+'%',heroSub:'dos hábitos cumpridos',rows:[[st.mv+' min','de movimento'],[fmt(st.watAvg/1000,1)+' L','de água por dia'],[Math.round(st.scAvg)+' pts','de pontuação média'],[st.good+(st.good===1?' dia':' dias'),'acima de 60%']]},'Minha semana no Leve! Baixe grátis: '+SITE_URL,'minha-semana-leve.png')}
 
 /* ---------- Fotos de progresso (IndexedDB) ---------- */
 const IDB={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('leve-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
