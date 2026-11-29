@@ -425,6 +425,26 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .msgc-top{display:flex;align-items:center;gap:8px;font:700 15px Sora,sans-serif}.msgc-top svg{width:26px;height:26px}
 .msgc-q{font:600 18px/1.3 Sora,sans-serif;flex:1}
 .msgc-s{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:#ffffff26;border-radius:99px;padding:8px 12px;align-self:flex-start}.msgc-s svg{width:16px;height:16px}
+
+.rit{display:grid;gap:12px;color:#fff}
+.rit.am{background:linear-gradient(150deg,#f5a524,#e8833a)}.rit.pm{background:linear-gradient(150deg,#3d4bb8,#1c1f5e)}
+.rit.full{box-shadow:0 0 0 3px var(--lime),var(--sh)}
+.rit-n{font:700 22px Sora,sans-serif;background:#ffffff2e;border-radius:14px;padding:6px 12px}
+.rit-list{display:grid;gap:6px}
+.rit-i{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:14px;background:#ffffff1f;color:#fff;text-align:left;font-weight:500;transition:.2s}
+.rit-i.on{background:#ffffff40}.rit-i.on{text-decoration:line-through;opacity:.85}
+.rit-c{width:28px;height:28px;border-radius:50%;border:2px solid #ffffffb0;display:grid;place-items:center;flex:none;transition:.25s}
+.rit-c svg{width:16px;height:16px;opacity:0;transform:scale(.3);transition:.25s cubic-bezier(.3,1.6,.5,1)}
+.rit-i.on .rit-c{background:#fff;border-color:#fff;color:#1f8a5b}.rit-i.on .rit-c svg{opacity:1;transform:none}
+.rit .chip{background:#ffffff26;color:#fff}.rit .chip[aria-pressed=true]{background:#fff;color:#1c1f5e}
+.rit .seg{background:#ffffff1f}.rit .seg button{color:#fff}.rit .seg button[aria-pressed=true]{background:#fff;color:#1c1f5e}
+.focus-on{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border-radius:14px;background:#fff;color:#b45309;font-weight:700}.focus-on svg{width:18px;height:18px}
+.rit-edit{color:#ffffffcc;text-decoration:underline;justify-self:start;min-height:32px}
+.scorec .big{font-size:40px}
+.lvl{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--card2)}
+.lvl>span:nth-child(2){display:grid}
+.lvl-ic{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--lime) 35%,var(--card));display:grid;place-items:center;flex:none}.lvl-ic svg{width:40px;height:40px}
+.lvl-cur{outline:2px solid var(--g)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -750,8 +770,8 @@ const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heig
 function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href="${l}" target="_blank" rel="noopener">${WA_SVG}Dicas e sugestões no WhatsApp</a>`:''}
 function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
 const MOTIV={
- all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
- vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
+ all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
+ vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
  perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','A balança mostra um número. O espelho e a roupa mostram o resto.','Menos pressa, mais constância: é assim que o peso vai embora e não volta.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
  manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
  ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Ganhar peso com saúde é constância no prato, refeição por refeição.','Cada refeição completa é um tijolinho a mais na sua construção.'],
@@ -836,6 +856,11 @@ function habitsFor(o){
  if(o==='manter'){set('h7','Jantar equilibrado','Prato colorido e porção moderada')}
  return h;
 }
+const RIT0={am:[{id:'a1',n:'Beber um copo de água ao acordar'},{id:'a2',n:'Arrumar a cama'},{id:'a3',n:'Alongar o corpo por 2 minutos'},{id:'a4',n:'Respirar fundo 5 vezes'},{id:'a5',n:'Escolher o foco do dia'},{id:'a6',n:'Tomar um café da manhã com proteína'}],
+ pm:[{id:'p1',n:'Preparar o lanche ou a marmita de amanhã'},{id:'p2',n:'Deixar a garrafa de água cheia'},{id:'p3',n:'Desligar as telas 1 hora antes de dormir'},{id:'p4',n:'Anotar 3 coisas boas do dia'},{id:'p5',n:'Avaliar como foi o dia'},{id:'p6',n:'Ir para a cama no horário'}]};
+const FOCI=['Beber toda a água','Comer fruta 2 vezes','Fazer um treino','Caminhar 30 minutos','Não beliscar fora de hora','Comer devagar','Dormir mais cedo','Comer verdura no almoço e no jantar','Bater a meta de proteína','Ficar sem refrigerante'];
+const LEVELS=[[0,'Semente'],[250,'Broto'],[700,'Muda'],[1400,'Planta'],[2500,'Árvore'],[4000,'Árvore frondosa'],[6000,'Floresta'],[9000,'Floresta lendária']];
+const DAYRATE=['Difícil','Mais ou menos','Bom','Muito bom','Incrível'];
 const RATES=[{n:'Equilibrado',c:'#1f8a5b'},{n:'Mais ou menos',c:'#f5b83d'},{n:'Exagerei',c:'#ff6b4a'}];
 const DMEALS=['Café da manhã','Almoço','Lanche','Jantar'];
 const URGE=['Caminhar 10 minutos','Escovar os dentes','Tomar um chá quente','Ligar ou mandar mensagem para alguém','Tomar um banho','Arrumar uma gaveta ou a mesa','Ouvir 3 músicas que você gosta','Sair do ambiente da cozinha'];
@@ -861,7 +886,11 @@ const BADGES=[
  {id:'b18',n:'Proteína em dia',d:'Bateu a meta de proteína',c:'#e0457b',ic:'i-heart'},
  {id:'b19',n:'Leitor de rótulos',d:'Analisou 3 produtos',c:'#2b8fd6',ic:'i-cart'},
  {id:'b20',n:'Antes e depois',d:'Guardou 2 fotos de progresso',c:'#8f5bd6',ic:'i-star'},
- {id:'b21',n:'Dia anotado',d:'Registrou 4 refeições no dia',c:'#1f8a5b',ic:'i-plate'}];
+ {id:'b21',n:'Dia anotado',d:'Registrou 4 refeições no dia',c:'#1f8a5b',ic:'i-plate'},
+ {id:'b22',n:'Manhã campeã',d:'7 rituais da manhã completos',c:'#f5b83d',ic:'i-star'},
+ {id:'b23',n:'Noite tranquila',d:'7 rituais da noite completos',c:'#5b5fc7',ic:'i-moon'},
+ {id:'b24',n:'Melhor que ontem',d:'Superou a pontuação do dia anterior',c:'#1f8a5b',ic:'i-chart'},
+ {id:'b25',n:'Nível Planta',d:'Chegou ao nível 4',c:'#3fa66f',ic:'i-leaf'}];
 
 /* ---------- Estado ---------- */
 const PKEY='leve.profiles';
@@ -869,7 +898,7 @@ let P;try{P=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!P||!Array.isArray(P.list))P={active:'p1',list:[]};
 const keyFor=id=>id==='p1'?'leve.v1':'leve.v1.'+id;
 let KEY=keyFor(P.active);
-const defaults=()=>({profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false},diary:{},meas:[],ch:{},sos:0,moves:[],steps:{},plan:{}});
+const defaults=()=>({profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false},diary:{},meas:[],ch:{},sos:0,moves:[],steps:{},plan:{},rit:{am:RIT0.am.map(x=>({...x})),pm:RIT0.pm.map(x=>({...x}))}});
 function loadS(){let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object')o={};return Object.assign(defaults(),o)}
 let S=loadS();
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
@@ -959,6 +988,10 @@ function checkBadges(){
  if(S.prepped)award('b16');
  {const c=calc();if(c&&Object.keys(S.days).some(k=>dayProt(k)>=c.prot))award('b18')}
  if(Object.values(S.days).some(x=>new Set((x.food||[]).map(f=>f.m)).size>=4))award('b21');
+ if(Object.keys(S.days).filter(k=>ritPct('am',k)>=1).length>=7)award('b22');
+ if(Object.keys(S.days).filter(k=>ritPct('pm',k)>=1).length>=7)award('b23');
+ if(Object.values(S.days).some(x=>x._beat))award('b24');
+ if(levelInfo().i>=4)award('b25');
  if((S.scans||[]).length>=3)award('b19');
  if(S.photoN>=2)award('b20');
 }
@@ -1001,6 +1034,9 @@ function vHoje(){
  </section>
  <div class="wrap" style="margin-top:16px">
   ${notifNag()}
+  ${new Date().getHours()>=17?ritCard('pm'):''}
+  ${new Date().getHours()<17||ritPct('am')<1?ritCard('am'):''}
+  ${scoreCard()}
   ${bkNag()}
   ${reportNag()}
   ${nx?`<button class="card row" data-act="toggle" data-id="${nx.id}" style="text-align:left;width:100%">
@@ -1063,6 +1099,9 @@ function vRotina(){
     ${week.map(w=>`<div><div style="height:56px;border-radius:10px;background:var(--card2);display:flex;align-items:flex-end;overflow:hidden"><i style="display:block;width:100%;height:${Math.max(4,w.p*100)}%;background:${w.p>=.6?'var(--g)':'var(--amber)'};border-radius:10px"></i></div><span class="tiny ${w.t?'':'muted'}" style="${w.t?'font-weight:700':''}">${w.l}</span></div>`).join('')}
    </div>
   </section>
+  <h2>Rituais do dia</h2>
+  ${ritCard('am')}
+  ${ritCard('pm')}
   <section>
    <div class="row between" style="margin-bottom:10px"><h2>Desafios</h2><button class="chip" data-act="challenges">${ic('i-plus')}Ver todos</button></div>
    ${chCards(9)||`<button class="card" data-act="challenges" style="width:100%;text-align:left"><h3>Comece um desafio</h3><p class="small muted" style="margin-top:4px">21 dias sem refrigerante, 14 dias de caminhada e outros. Pequenas metas, grandes mudanças.</p></button>`}
@@ -1455,6 +1494,50 @@ function recipeArt(r){
  return `<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="110" fill="${BG}"/><circle cx="200" cy="14" r="46" fill="#fff" opacity=".14"/><circle cx="20" cy="104" r="30" fill="#fff" opacity=".08"/>${A[r.id]||plate()}</svg>`;
 }
 
+/* ---------- Rituais, foco e pontuação ---------- */
+const ritPct=(w,k=today())=>{const l=S.rit[w];if(!l.length)return 0;const d=S.days[k]||{};const done=(d[w]||[]).filter(id=>l.some(x=>x.id===id));return done.length/l.length};
+function dayScore(k=today()){const d=S.days[k];if(!d)return 0;const c=calc();
+ const hab=pct(k)*35,rit=((ritPct('am',k)+ritPct('pm',k))/2)*25,wat=Math.min(1,(d.water||0)/c.water)*20;
+ const kc=dayKcal(k),meals=new Set((d.food||[]).map(f=>f.m)).size,food=(meals>=3||(kc>=c.kcal*.85&&kc<=c.kcal*1.15))?10:meals*3;
+ const mv=dayMin(k)>=30||S.moves.some(m=>m.d===k&&m.w)?10:Math.min(10,dayMin(k)/3);
+ return Math.round(Math.min(100,hab+rit+wat+food+mv))}
+const totalXP=()=>Object.keys(S.days).reduce((a,k)=>a+dayScore(k),0);
+function levelInfo(){const xp=totalXP();let i=0;while(i+1<LEVELS.length&&xp>=LEVELS[i+1][0])i++;const cur=LEVELS[i],nx=LEVELS[i+1];return{xp,i:i+1,n:cur[1],next:nx,pc:nx?(xp-cur[0])/(nx[0]-cur[0]):1}}
+const yScore=()=>dayScore(addDays(today(),-1));
+function ritToggle(w,id){const d=day();const l=d[w]||(d[w]=[]);const i=l.indexOf(id);if(i>=0)l.splice(i,1);else{l.push(id);buzz()}
+ const before=d._beat;const sc=dayScore(),ys=yScore();if(!before&&ys>0&&sc>ys){d._beat=1;setTimeout(()=>{confetti();toast('Você superou o dia de ontem! '+sc+' pontos')},200)}
+ if(ritPct(w)>=1&&i<0){confetti();toast(w==='am'?'Manhã completa! Ótimo começo de dia.':'Dia encerrado com chave de ouro. Boa noite!')}
+ save();checkBadges();render()}
+function scoreCard(){const sc=dayScore(),ys=yScore(),L=levelInfo();
+ return `<section class="card scorec"><div class="row between"><div><span class="tiny muted">Pontuação de hoje</span><p class="big"><span data-count="${sc}" data-key="sc">${sc}</span><span class="small muted"> / 100</span></p></div>
+  <div style="text-align:right"><span class="tiny muted">Ontem</span><p style="font:700 22px Sora,sans-serif">${ys}</p></div></div>
+  <div class="progress" style="margin-top:8px"><i style="width:${sc}%;background:linear-gradient(90deg,var(--g),var(--lime))"></i></div>
+  <p class="small" style="margin-top:8px">${ys&&sc>ys?'<b style="color:var(--g2)">Você já superou ontem!</b> Continue assim.':ys?'Meta de hoje: passar de <b>'+ys+' pontos</b> para superar ontem.':'Marque hábitos, rituais, água e refeições para somar pontos.'}</p>
+  <button class="lvl" data-act="levels"><span class="lvl-ic">${levelArt(L.i)}</span><span style="flex:1;text-align:left"><b>Nível ${L.i}: ${L.n}</b><span class="tiny muted">${L.next?L.xp.toLocaleString('pt-BR')+' de '+L.next[0].toLocaleString('pt-BR')+' pontos para '+L.next[1]:'Nível máximo! Você é inspiração.'}</span><span class="progress" style="display:block;margin-top:6px;height:7px"><i style="width:${L.pc*100}%;background:var(--amber)"></i></span></span></button>
+ </section>`}
+function levelArt(i){const h=Math.min(8,i);return `<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="35" rx="14" ry="3" fill="#8a5a2b" opacity=".5"/>${h<=1?'<ellipse cx="20" cy="31" rx="5" ry="3.5" fill="#8a5a2b"/>':`<path d="M20 34 V${34-h*3}" stroke="#3fa66f" stroke-width="2.5" stroke-linecap="round"/>`+[...Array(Math.min(h,6))].map((_,j)=>`<ellipse cx="${20+(j%2?6:-6)}" cy="${32-j*3.6}" rx="${4+j*.5}" ry="2.6" fill="${j>3?'#1f8a5b':'#3fa66f'}" transform="rotate(${j%2?-30:30} ${20+(j%2?6:-6)} ${32-j*3.6})"/>`).join('')+(h>=5?`<circle cx="20" cy="${34-h*3-4}" r="${h+1}" fill="#1f8a5b"/>`:'')}</svg>`}
+function ritCard(w){const d=day(),l=S.rit[w],done=d[w]||[],pc=ritPct(w),am=w==='am';
+ if(!l.length)return'';const full=pc>=1;
+ return `<section class="card rit ${am?'am':'pm'} ${full?'full':''}">
+  <div class="row between"><div><span class="tiny" style="font-weight:600;opacity:.85">${am?'Começo do dia':'Fim do dia'}</span><h2>${am?'Ritual da manhã':'Ritual da noite'}</h2></div><span class="rit-n">${done.filter(id=>l.some(x=>x.id===id)).length}/${l.length}</span></div>
+  ${full?`<p class="small" style="opacity:.9">${am?'Manhã completa! Agora é viver o dia com o foco escolhido.':'Tudo feito. Descanse: amanhã tem mais!'}</p>`:''}
+  <div class="rit-list">${l.map(x=>`<button class="rit-i ${done.includes(x.id)?'on':''}" data-act="rit" data-w="${w}" data-id="${x.id}"><span class="rit-c">${ic('i-check')}</span>${esc(x.n)}</button>`).join('')}</div>
+  ${am?`<div><p class="tiny" style="font-weight:600;opacity:.85;margin-bottom:6px">Meu foco de hoje</p>${d.focus?`<button class="focus-on" data-act="focus">${ic('i-star')}${esc(d.focus)}<span class="tiny" style="opacity:.8;margin-left:auto">trocar</span></button>`:`<div class="row wrapx" style="gap:6px">${FOCI.slice(0,4).map(f=>`<button class="chip" data-act="focuspick" data-v="${esc(f)}">${esc(f)}</button>`).join('')}<button class="chip" data-act="focus">Outros</button></div>`}</div>`
+  :`<div style="display:grid;gap:8px">${d.focus?`<div><p class="tiny" style="font-weight:600;opacity:.85;margin-bottom:6px">Cumpriu o foco “${esc(d.focus)}”?</p><div class="seg">${['Sim','Quase','Não'].map(o=>`<button data-act="focusdone" data-v="${o}" aria-pressed="${d.fdone===o}">${o}</button>`).join('')}</div></div>`:''}
+   <div><p class="tiny" style="font-weight:600;opacity:.85;margin-bottom:6px">Como foi o seu dia?</p><div class="row wrapx" style="gap:6px">${DAYRATE.map((r,i)=>`<button class="chip" data-act="drate2" data-v="${i}" aria-pressed="${d.rate===i}">${r}</button>`).join('')}</div></div>
+   <button class="chip" data-act="grat" style="justify-self:start">${ic('i-heart')}${d.grat?'Ver minhas 3 coisas boas':'Escrever 3 coisas boas de hoje'}</button></div>`}
+  <button class="tiny rit-edit" data-act="ritedit" data-w="${w}">Personalizar ritual</button>
+ </section>`}
+function ritEditSheet(w){const l=S.rit[w];
+ openSheet(`<h2 id="sheetTitle">${w==='am'?'Ritual da manhã':'Ritual da noite'}</h2><p class="small muted" style="margin-bottom:12px">Comece com poucos itens e vá acrescentando conforme ficar fácil. Hábito bom é hábito que cabe no seu dia.</p>
+ <div class="card" style="padding-top:4px;padding-bottom:4px">${l.map(x=>`<div class="row between" style="padding:10px 0;border-top:1px solid var(--line)"><span>${esc(x.n)}</span><button class="tiny" style="color:var(--coral);text-decoration:underline;min-height:40px" data-act="ritdel" data-w="${w}" data-id="${x.id}">remover</button></div>`).join('')||'<p class="small muted" style="padding:12px 0">Vazio.</p>'}</div>
+ <form id="ritForm" data-w="${w}" class="row" style="gap:8px;margin-top:12px"><input class="input" id="rit-n" maxlength="60" placeholder="${w==='am'?'Ex.: ler 5 páginas':'Ex.: separar a roupa de treino'}" required><button class="btn">Adicionar</button></form>
+ <button class="small muted" data-act="ritreset" data-w="${w}" style="text-decoration:underline;min-height:44px;width:100%;margin-top:6px">Restaurar sugestão</button>`)}
+function levelsSheet(){const L=levelInfo();
+ openSheet(`<h2 id="sheetTitle">Seu crescimento</h2><p class="small muted" style="margin-bottom:12px">Cada dia você soma de 0 a 100 pontos: hábitos (35), rituais (25), água (20), refeições anotadas (10) e movimento (10). Os pontos nunca diminuem: você só cresce.</p>
+ <div style="display:grid;gap:8px">${LEVELS.map((x,i)=>`<div class="card row ${i+1===L.i?'lvl-cur':''}" style="padding:12px 14px;${i+1>L.i?'opacity:.5':''}"><span class="lvl-ic">${levelArt(i+1)}</span><span style="flex:1"><b>Nível ${i+1}: ${x[1]}</b><span class="tiny muted" style="display:block">${x[0].toLocaleString('pt-BR')} pontos</span></span>${i+1<L.i?ic('i-check'):i+1===L.i?'<span class="pill">você</span>':''}</div>`).join('')}</div>
+ <p class="small" style="margin-top:12px">Total acumulado: <b>${L.xp.toLocaleString('pt-BR')} pontos</b></p>`)}
+
 /* ---------- Alimentação do dia ---------- */
 const SNACKS=[['Banana',90,1,[]],['Maçã',70,0,[]],['Laranja',60,1,[]],['Mamão (1 fatia)',55,1,[]],['Uvas (1 xícara)',100,1,[]],['Melancia (1 fatia)',50,1,[]],
  ['Barrinha de cereal',90,1,['g']],['Barrinha de proteína',200,15,['l']],['Castanhas (1 punhado)',180,4,[]],['Pão francês',140,4,['g']],['Pão de queijo (1 unidade)',60,1,['l','o']],
@@ -1531,8 +1614,9 @@ function wkStats(ws){
  const dia=ks.flatMap(k=>Object.values(S.diary[k]||{})),bal=dia.filter(e=>e.r===0).length;
  const pdays=ks.filter(k=>dayProt(k)>=c.prot).length;
  const moods=ks.map(k=>(S.days[k]||{}).mood).filter(m=>m!=null);const mood=moods.length?MOODS[[...moods].sort((a,b)=>moods.filter(x=>x===b).length-moods.filter(x=>x===a).length)[0]]:null;
+ const scAvg=ks.reduce((a,k)=>a+dayScore(k),0)/n,amD=ks.filter(k=>ritPct('am',k)>=1).length,pmD=ks.filter(k=>ritPct('pm',k)>=1).length;
  const kd=ks.filter(k=>dayFood(k).length),kavg=kd.length?kd.reduce((a,k)=>a+dayKcal(k),0)/kd.length:0;
- return{ks,n,hab,good,watAvg,watDays,mv,wo,wDelta,dia:dia.length,bal,pdays,mood,kdays:kd.length,kavg};
+ return{ks,n,hab,good,watAvg,watDays,mv,wo,wDelta,dia:dia.length,bal,pdays,mood,kdays:kd.length,kavg,scAvg,amD,pmD};
 }
 function repTip(st,c){const sc=[['hab',st.hab/.8,'Escolha 3 hábitos principais e foque só neles na próxima semana. Constância vale mais que perfeição.'],['wat',st.watDays/st.n,'Deixe uma garrafa de água sempre à vista e use o lembrete de água no perfil.'],['mv',st.mv/150,'Agende 3 treinos em casa de 10 a 15 minutos, como compromisso na agenda.'],['pr',(c.eff==='massa'||c.eff==='ganhar')?st.pdays/st.n:1,'Inclua uma fonte de proteína no café da manhã e na ceia para bater a meta.']].sort((a,b)=>a[1]-b[1]);
  return sc[0][1]>=1?'Semana excelente! Mantenha o ritmo e, se quiser, comece um novo desafio.':sc[0][2]}
@@ -1550,6 +1634,7 @@ function reportSheet(){
   ${row('i-scale','Peso',st.wDelta==null?'—':(st.wDelta>0?'+':st.wDelta<0?'−':'')+fmt(Math.abs(st.wDelta))+' kg',st.wDelta==null?'Registre o peso para comparar':'em relação à pesagem anterior','')}
   ${row('i-plate','Diário',st.dia+' refeições',st.dia?st.bal+' equilibradas':'Experimente registrar suas refeições','')}
   ${row('i-plate','Alimentação',st.kdays?Math.round(st.kavg).toLocaleString('pt-BR')+' kcal':'—',st.kdays?'média em '+st.kdays+(st.kdays>1?' dias registrados':' dia registrado')+' · referência '+c.kcal.toLocaleString('pt-BR'):'Marque o que comer na tela Hoje','')}
+  ${row('i-star','Pontuação média',Math.round(st.scAvg)+' pts','rituais da manhã: '+st.amD+' dias · da noite: '+st.pmD+' dias',arrow(st.scAvg,pv.scAvg))}
   ${row('i-heart','Proteína',st.pdays+' dias','na meta de '+c.prot+' g','')}
   ${st.mood?row('i-leaf','Humor mais comum',st.mood,'como você se sentiu',''):''}
  </div>
@@ -1946,6 +2031,17 @@ document.addEventListener('click',e=>{
  if(a==='preplist'){const x=PREPS.find(y=>y.id===id);let n=0;x.ing.forEach(i=>{if(!S.shop.some(q=>q.n===i)){S.shop.push({n:i,done:false});n++}});save();closeSheet();render();return toast(n+' itens adicionados à lista')}
  if(a==='prepdone'){S.prepped=(S.prepped||0)+1;save();closeSheet();checkBadges();render();return toast('Marmitas prontas! Semana garantida.')}
  if(a==='medalok')return closeMedal();
+ if(a==='rit')return ritToggle(el.dataset.w,id);
+ if(a==='focuspick'){const d=day();d.focus=v;if(S.rit.am.some(x=>x.id==='a5')){(d.am||(d.am=[])).includes('a5')||d.am.push('a5')}save();render();return toast('Foco do dia: '+v)}
+ if(a==='focus')return openSheet(`<h2 id="sheetTitle">Meu foco de hoje</h2><p class="small muted" style="margin-bottom:12px">Escolha uma única coisa para caprichar hoje. À noite você conta se conseguiu.</p><div style="display:grid;gap:8px">${FOCI.map(f=>`<button class="opt" data-act="focuspick2" data-v="${esc(f)}" aria-pressed="${day().focus===f}"><b>${esc(f)}</b></button>`).join('')}</div><form id="focForm" class="row" style="gap:8px;margin-top:12px"><input class="input" id="foc-n" maxlength="50" placeholder="Ou escreva o seu" required><button class="btn">Definir</button></form>`);
+ if(a==='focuspick2'){const d=day();d.focus=v;if(S.rit.am.some(x=>x.id==='a5')){(d.am||(d.am=[])).includes('a5')||d.am.push('a5')}save();closeSheet();render();return toast('Foco do dia: '+v)}
+ if(a==='focusdone'){const d=day();d.fdone=v;save();if(v==='Sim'){confetti();toast('Foco cumprido! Que orgulho.')}else if(v==='Quase')toast('Quase também conta. Amanhã você chega lá!');else toast('Tudo bem. Amanhã é um novo dia.');return render()}
+ if(a==='drate2'){const d=day();d.rate=+v;if(S.rit.pm.some(x=>x.id==='p5')){(d.pm||(d.pm=[])).includes('p5')||d.pm.push('p5')}save();checkBadges();return render()}
+ if(a==='grat'){const g=day().grat||'';return openSheet(`<h2 id="sheetTitle">3 coisas boas de hoje</h2><p class="small muted" style="margin-bottom:12px">Podem ser pequenas: um café gostoso, uma conversa, ter cumprido um hábito. Treinar o olhar para o bom muda o humor.</p><form id="gratForm" style="display:grid;gap:10px">${[0,1,2].map(i=>`<input class="input" id="g${i}" maxlength="80" placeholder="${i+1}." value="${esc(g.split('\n')[i]||'')}">`).join('')}<button class="btn">Salvar</button></form>`)}
+ if(a==='ritedit')return ritEditSheet(el.dataset.w);
+ if(a==='ritdel'){const w=el.dataset.w;S.rit[w]=S.rit[w].filter(x=>x.id!==id);save();render();return ritEditSheet(w)}
+ if(a==='ritreset'){const w=el.dataset.w;S.rit[w]=RIT0[w].map(x=>({...x}));save();render();return ritEditSheet(w)}
+ if(a==='levels')return levelsSheet();
  if(a==='nask')return notifSheet();
  if(a==='msgcat'){msgCat=v;return render()}
  if(a==='msgshare'){msgShare(el.dataset.v).catch(()=>toast('Não foi possível gerar a imagem'));return}
@@ -2067,6 +2163,9 @@ document.addEventListener('submit',e=>{
  if(f.id==='fForm'){const n=$('#ff-n').value.trim();if(!n)return;const kc=Math.max(0,Math.round(+$('#ff-kc').value||0)),pr=Math.max(0,Math.round(+$('#ff-p').value||0));closeSheet();addFood({m:fMeal,n,kc,p:pr});return}
  if(f.id==='feForm'){const fd=dayFood().find(x=>String(x.id)===f.dataset.id);if(!fd)return;fd.kc=Math.max(0,+$('#fe-kc').value||0);fd.p=Math.max(0,+$('#fe-p').value||0);fd.q=1;save();closeSheet();render();return toast('Atualizado')}
  if(f.id==='scanForm'){scanStop();const b=$('#scanbox');if(b)b.classList.add('done');return lookup($('#sc-code').value)}
+ if(f.id==='ritForm'){const w=f.dataset.w,n=$('#rit-n').value.trim();if(!n)return;S.rit[w].push({id:w[0]+Date.now().toString(36),n});save();render();return ritEditSheet(w)}
+ if(f.id==='focForm'){const n=$('#foc-n').value.trim();if(!n)return;day().focus=n;save();closeSheet();render();return toast('Foco do dia: '+n)}
+ if(f.id==='gratForm'){const g=[0,1,2].map(i=>$('#g'+i).value.trim()).filter(Boolean).join('\n');day().grat=g;if(g&&S.rit.pm.some(x=>x.id==='p4')){const d=day();(d.pm||(d.pm=[])).includes('p4')||d.pm.push('p4')}save();closeSheet();checkBadges();render();return toast(g?'Gratidão registrada':'Salvo')}
  if(f.id==='mForm'){const g=id=>{const v=+String($(id).value).replace(',','.');return v>=20&&v<=250?v:null};const m={d:$('#m-d').value||today(),c:g('#m-c'),q:g('#m-q'),b:g('#m-b')};if(!m.c&&!m.q&&!m.b)return toast('Preencha pelo menos uma medida');S.meas=S.meas.filter(x=>x.d!==m.d);S.meas.push(m);save();closeSheet();render();return toast('Medidas salvas')}
  if(f.id==='addHabit'){const n=f.n.value.trim();if(!n)return;S.habits.push({id:'u'+Date.now(),t:f.t.value,n,d:''});save();render();toast('Hábito adicionado')}
  if(f.id==='addShop'){const n=f.n.value.trim();if(!n)return;S.shop.unshift({n,done:false});save();render();setTimeout(()=>{const i=$('#addShop input');i&&i.focus()},0)}
@@ -2148,6 +2247,8 @@ setInterval(()=>{
  if(!S.profile)return;const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),k=today()+hm;
  if(fired[k])return;fired[k]=1;
  if(S.remind.water&&n.getMinutes()===0&&n.getHours()>=8&&n.getHours()<=20&&n.getHours()%2===0){const d=day(),c=calc();if(d.water<c.water)notify('Hora da água','Que tal um copo agora? Faltam '+fmt((c.water-d.water)/1000,2)+' L hoje.')}
+ if(S.remind.habits&&hm==='07:30'&&ritPct('am')<1)notify('Bom dia! Hora do ritual da manhã','Comece o dia com seus checks e escolha o foco de hoje.');
+ if(S.remind.habits&&hm==='21:30'&&ritPct('pm')<1)notify('Hora de encerrar o dia','Faça o ritual da noite e conte como foi seu dia.');
  if(S.remind.habits){const h=S.habits.find(x=>x.t===hm&&!day().done.includes(x.id));if(h)notify(h.n,h.d||'Hora do seu hábito no Leve')}
 },20000);
 
