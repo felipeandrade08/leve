@@ -417,6 +417,14 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 @keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
 .nnag{border:2px solid var(--amber)}
 .stat b span,.ring b span{display:inline;font:inherit;opacity:1;line-height:inherit}
+
+.msgday{background:linear-gradient(140deg,#1f8a5b,#0f2a1e);color:#fff;display:grid;gap:14px}
+.msg-q{font-size:21px;line-height:1.3}
+.msgc{flex:none;width:220px;min-height:250px;border-radius:24px;padding:18px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
+.msgc.t0{background:linear-gradient(150deg,#1f8a5b,#0f2a1e)}.msgc.t1{background:linear-gradient(150deg,#ff6b4a,#b8361d)}.msgc.t2{background:linear-gradient(150deg,#2b8fd6,#173f7a)}.msgc.t3{background:linear-gradient(150deg,#8f5bd6,#3d1f6b)}
+.msgc-top{display:flex;align-items:center;gap:8px;font:700 15px Sora,sans-serif}.msgc-top svg{width:26px;height:26px}
+.msgc-q{font:600 18px/1.3 Sora,sans-serif;flex:1}
+.msgc-s{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:#ffffff26;border-radius:99px;padding:8px 12px;align-self:flex-start}.msgc-s svg{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -736,13 +744,13 @@ const MYTHS=[
  {q:'Fruta engorda por causa do açúcar.',a:false,e:'Frutas inteiras têm fibra, água e vitaminas. São ótimas no lugar de doces.'}];
 
 /* Dono do projeto: troque o número abaixo (DDI + DDD + número, só dígitos) */
-const OWNER={name:'Felipe Andrade',wa:''};
+const OWNER={name:'Felipe Andrade',wa:'5516999743009'};
 const waLink=(t='Olá, Felipe! Uso o app Leve e tenho uma dica/sugestão: ')=>OWNER.wa?'https://wa.me/'+OWNER.wa+'?text='+encodeURIComponent(t):'';
 const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;flex:none"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
 function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href="${l}" target="_blank" rel="noopener">${WA_SVG}Dicas e sugestões no WhatsApp</a>`:''}
 function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
 const MOTIV={
- all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.'],
+ all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.'],
  perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
  manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
  ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Cada refeição completa é um tijolinho a mais na sua construção.'],
@@ -761,6 +769,37 @@ function notifSheet(){const st=notifState();
  :`<ul class="perks"><li>${ic('i-drop')}Lembrete de água a cada 2 horas</li><li>${ic('i-bell')}Aviso no horário de cada hábito e refeição</li><li>${ic('i-heart')}Sem spam: só o que ajuda no seu dia</li></ul><button class="btn full" style="min-height:56px;font-size:17px" data-act="nreq">${ic('i-bell')}Ativar notificações</button><p class="note" style="margin-top:8px">Na próxima tela, toque em <b>Permitir</b>. Você pode desligar quando quiser no perfil.</p>`;
  openSheet(`<div class="nbell">${ic('i-bell')}</div><h2 id="sheetTitle" style="text-align:center">Não perca o ritmo</h2>${body}<button class="btn ghost full" style="margin-top:10px" data-act="nlater">Agora não</button>`)}
 function notifOn(){S.remind.water=true;S.remind.habits=true;save();closeSheet();render();confetti();toast('Lembretes ativados!');setTimeout(()=>notify('Lembretes do Leve ativados','Vamos juntos! Você vai receber avisos de água e dos seus hábitos.'),600)}
+function msgAll(){const c=calc(),t=motivPhrase();const l=[...new Set([t,...(MOTIV[c?c.obj:'perder']||[]),...MOTIV.all])];return l}
+const MSGTH=[['#1f8a5b','#0f2a1e','#d4f36b'],['#ff6b4a','#b8361d','#fff2c9'],['#2b8fd6','#173f7a','#d4f36b'],['#8f5bd6','#3d1f6b','#ffe27a']];
+async function msgShare(txt){
+ try{await document.fonts.load('700 60px Sora');await document.fonts.load('500 30px Inter')}catch(e){}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const th=MSGTH[Math.abs([...txt].reduce((a,ch)=>a+ch.charCodeAt(0),0))%MSGTH.length];
+ const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#ffffff14';x.beginPath();x.arc(W-60,240,380,0,7);x.fill();x.beginPath();x.arc(80,H-160,300,0,7);x.fill();
+ // logo
+ x.save();x.translate(90,150);x.scale(3,3);x.fillStyle='#ffffff';x.beginPath();x.roundRect(0,0,40,40,12);x.fill();
+ x.fillStyle=th[0];x.fill(new Path2D('M9.5 30.5C9.5 18 17 10 31 9.5 30.5 23.5 22.5 31 9.5 30.5z'));x.strokeStyle='#fff';x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(12,28);x.lineTo(27,13);x.stroke();x.fillStyle=th[2];x.beginPath();x.arc(31,31,3.2,0,7);x.fill();x.restore();
+ x.fillStyle='#fff';x.font='700 76px Sora, Inter, sans-serif';x.fillText('Leve',240,248);
+ x.fillStyle='#ffffffbb';x.font='500 34px Inter, sans-serif';x.fillText('Mensagem do dia · '+new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'}),94,380);
+ // aspas e texto
+ let fs=84;const wrap=(t,f)=>{x.font=`700 ${f}px Sora, Inter, sans-serif`;const ws=t.split(' '),ls=[];let l='';for(const w of ws){const tt=l?l+' '+w:w;if(x.measureText(tt).width>W-200&&l){ls.push(l);l=w}else l=tt}ls.push(l);return ls};
+ let lines=wrap(txt,fs);while(lines.length*fs*1.22>820&&fs>48){fs-=6;lines=wrap(txt,fs)}
+ let y0=640+Math.max(0,(820-lines.length*fs*1.22)/2);x.fillStyle=th[2];x.font='700 260px Sora, serif';x.fillText('“',80,y0+150);y0+=140;x.font=`700 ${fs}px Sora, Inter, sans-serif`;x.fillStyle='#fff';lines.forEach((l,i)=>x.fillText(l,100,y0+i*fs*1.22+fs));
+ x.fillStyle=th[2];x.fillRect(100,y0+lines.length*fs*1.22+60,120,10);
+ // rodapé
+ x.fillStyle='#ffffff26';x.beginPath();x.roundRect(90,H-330,W-180,190,36);x.fill();
+ x.fillStyle='#fff';x.font='700 46px Sora, Inter, sans-serif';x.fillText('Baixe grátis: '+location.host,140,H-245);
+ x.fillStyle='#ffffffcc';x.font='500 34px Inter, sans-serif';x.fillText('Seu objetivo no seu ritmo · por '+OWNER.name,140,H-185);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png')),file=new File([blob],'mensagem-do-dia-leve.png',{type:'image/png'});
+ const text='“'+txt+'”\n\nMensagem do dia do app Leve 🌿 Baixe grátis: '+location.origin;
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e.name==='AbortError')return}
+ const url=URL.createObjectURL(blob);
+ openSheet(`<h2 id="sheetTitle">Compartilhar mensagem</h2><img src="${url}" alt="Mensagem do dia" style="width:100%;max-width:300px;display:block;margin:10px auto;border-radius:18px;box-shadow:var(--sh)">
+ <div class="grid2"><a class="btn" href="${url}" download="mensagem-do-dia-leve.png">${ic('i-down')}Baixar</a><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${WA_SVG}WhatsApp</a></div>
+ <button class="btn ghost full" style="margin-top:10px" data-act="msgcopy" data-v="${esc(text)}">Copiar texto</button>
+ <p class="note" style="margin-top:8px">No celular, toque e segure a imagem para salvar ou enviar.</p>`);
+}
 function welcomeShow(){
  if(!S.profile)return;let k='leve.hello.'+P.active,last='';try{last=localStorage.getItem(k)||''}catch(e){}
  if(last===today())return;try{localStorage.setItem(k,today())}catch(e){}
@@ -771,6 +810,7 @@ function welcomeShow(){
   <h1 class="wel-q">“${motivPhrase()}”</h1>
   <div class="wel-stats"><span><b>${st}</b>${st===1?'dia':'dias'} de sequência</span><span><b>${fmt(c.water/1000)} L</b>de água hoje</span><span><b>${c.kcal.toLocaleString('pt-BR')}</b>kcal de referência</span></div>
   <button class="btn full wel-go" data-act="welok">Começar meu dia</button>
+  <button class="chip" data-act="msgshare" data-v="${esc(motivPhrase())}" style="background:#ffffff26;color:#fff;animation:up .6s .7s both">${ic('i-star')}Compartilhar esta mensagem</button>
   ${credit(true)}
  </div>`;
  w.classList.add('on');
@@ -996,6 +1036,11 @@ function vHoje(){
   </section>
   <button class="card sos" data-act="sos"><span class="sos-ic">${ic('i-heart')}</span><span style="text-align:left"><h3>Bateu vontade de beliscar?</h3><span class="small" style="opacity:.9">Toque aqui para 1 minuto de calma</span></span></button>
   ${chCards(1)}
+  <section class="card msgday">
+   <div class="row between"><span class="tiny" style="font-weight:600;opacity:.85">Mensagem do dia</span><svg viewBox="0 0 40 40" style="width:28px;height:28px" aria-hidden="true"><use href="#i-logo"/></svg></div>
+   <h3 class="msg-q">“${motivPhrase()}”</h3>
+   <div class="row wrapx" style="gap:8px"><button class="btn" data-act="msgshare" data-v="${esc(motivPhrase())}" style="background:#fff;color:#0f2a1e;min-height:44px">${ic('i-star')}Compartilhar</button><a class="chip" href="#dicas" style="background:#ffffff26;color:#fff;text-decoration:none">Ver todas</a></div>
+  </section>
   <section class="card" style="background:var(--lime);color:#0f2a1e">
    <p class="tiny" style="font-weight:600">Dica do dia</p>
    <h3 style="margin-top:6px">${DAILY[doy()%DAILY.length]}</h3>
@@ -1149,7 +1194,12 @@ function vDicas(){
  const list=TIPS.filter(t=>tipCat==='Todas'||t.cat===tipCat);
  const q=S.quiz,m=MYTHS[q.i%MYTHS.length];
  return `<div class="wrap view">
-  <div><h1>Dicas</h1><p class="muted" style="margin-top:6px">Leituras de 1 minuto sobre o que mais ajuda a emagrecer.</p></div>
+  <div><h1>Dicas</h1><p class="muted" style="margin-top:6px">Mensagens para motivar e leituras de 1 minuto sobre o que mais ajuda.</p></div>
+  <section>
+   <div class="row between" style="margin-bottom:10px"><h2>Mensagens para compartilhar</h2><span class="pill">${msgAll().length}</span></div>
+   <div class="scroll">${msgAll().map((m,i)=>`<button class="msgc t${i%4}" data-act="msgshare" data-v="${esc(m)}"><span class="msgc-top"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-logo"/></svg>Leve${m===motivPhrase()?' · hoje':''}</span><span class="msgc-q">“${esc(m)}”</span><span class="msgc-s">${ic('i-star')}Compartilhar</span></button>`).join('')}</div>
+   <p class="note" style="margin-top:4px">Toque numa mensagem para enviar no WhatsApp, Instagram ou status. A imagem já vai com o logo e o link do Leve.</p>
+  </section>
   <section class="quiz" aria-live="polite">
    <div class="row between"><span class="tiny" style="font-weight:600;opacity:.8">Mito ou verdade · ${Math.min(q.i+1,MYTHS.length)}/${MYTHS.length}</span><span class="tiny" style="opacity:.8">${q.ok} acertos</span></div>
    ${q.done?`<p class="q">Você acertou ${q.ok} de ${MYTHS.length}!</p><button class="btn full" data-act="quizreset" style="background:var(--lime);color:#0f2a1e">Jogar de novo</button>`
@@ -1894,6 +1944,8 @@ document.addEventListener('click',e=>{
  if(a==='prepdone'){S.prepped=(S.prepped||0)+1;save();closeSheet();checkBadges();render();return toast('Marmitas prontas! Semana garantida.')}
  if(a==='medalok')return closeMedal();
  if(a==='nask')return notifSheet();
+ if(a==='msgshare'){msgShare(el.dataset.v).catch(()=>toast('Não foi possível gerar a imagem'));return}
+ if(a==='msgcopy'){(navigator.clipboard?navigator.clipboard.writeText(el.dataset.v):Promise.reject()).then(()=>toast('Texto copiado'),()=>toast('Não foi possível copiar'));return}
  if(a==='nlater'){try{localStorage.setItem('leve.nnag',Date.now()+2*864e5)}catch(e){}closeSheet();render();return}
  if(a==='nreq'){if(!('Notification' in window))return toast('Notificações indisponíveis aqui');Promise.resolve(Notification.requestPermission()).then(r=>{if(r==='granted')notifOn();else{render();notifSheet()}}).catch(()=>toast('Não foi possível pedir permissão'));return}
  if(a==='ncheck'){if(notifState()==='granted')return notifOn();return toast('Ainda bloqueado. Confira os ajustes e tente de novo.')}
