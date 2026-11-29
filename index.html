@@ -449,8 +449,9 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .pv-wrap{display:grid;place-items:center;background:var(--card2);border-radius:22px;padding:14px}
 .pv{position:relative;width:min(100%,300px);border-radius:16px;overflow:hidden;box-shadow:0 14px 34px #0004;background:var(--card)}
 .pv.story{aspect-ratio:9/16}.pv.post{aspect-ratio:4/5;width:min(100%,340px)}.pv.sq{aspect-ratio:1;width:min(100%,340px)}
-.pv img{width:100%;height:100%;display:block;object-fit:cover}
+.pv img,.pv video{width:100%;height:100%;display:block;object-fit:cover}
 .pv-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.seg svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 .pv-sw{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
 .pv-sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--g)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -781,7 +782,7 @@ function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href=
 function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
 const MOTIV={
  all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
- vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
+ vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Tem dias que só levantar já é uma vitória. Comemore.','Você inspira mais pessoas do que imagina.','Calma: as coisas boas também estão a caminho.','Seja a sua melhor companhia hoje.','O futuro agradece cada escolha corajosa de hoje.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
  perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','A balança mostra um número. O espelho e a roupa mostram o resto.','Menos pressa, mais constância: é assim que o peso vai embora e não volta.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
  manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
  ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Ganhar peso com saúde é constância no prato, refeição por refeição.','Cada refeição completa é um tijolinho a mais na sua construção.'],
@@ -1606,7 +1607,7 @@ function reportSheet(){
 function reportNag(){const d=new Date().getDay();if(d!==0&&d!==1)return'';const ws=d===0?weekStart():addDays(weekStart(),-7);if(S.repSeen===weekStart()||!Object.keys(S.days).some(k=>k>=ws))return'';
  return `<button class="card row" data-act="report" style="width:100%;text-align:left;border:2px solid var(--coral)"><span class="sos-ic" style="background:var(--coral);color:#fff">${ic('i-chart')}</span><span style="flex:1"><h3>Seu resumo da semana está pronto</h3><span class="small muted">Veja como foi e o foco para a próxima</span></span></button>`}
 
-/* ---------- Pôsteres para compartilhar (alta resolução) ---------- */
+/* ---------- Pôsteres e vídeos para compartilhar ---------- */
 const PTH=[
  {id:'folha',n:'Folha',a:'#1f8a5b',b:'#0b2a1c',c1:'#3fbf85',c2:'#0f5c3d',ink:'#ffffff',sub:'#d8efe2',acc:'#d4f36b'},
  {id:'aurora',n:'Aurora',a:'#ff7a59',b:'#7a1f3d',c1:'#ffb36b',c2:'#c2335b',ink:'#ffffff',sub:'#ffe5da',acc:'#fff2b3'},
@@ -1614,90 +1615,117 @@ const PTH=[
  {id:'lavanda',n:'Lavanda',a:'#8f5bd6',b:'#2a1250',c1:'#d18bff',c2:'#5b2ea6',ink:'#ffffff',sub:'#efe3ff',acc:'#ffe27a'},
  {id:'areia',n:'Areia',a:'#fbf3e4',b:'#f1dcc0',c1:'#ffd6a8',c2:'#d4f3c8',ink:'#173a2a',sub:'#5b6b5f',acc:'#1f8a5b',light:1},
  {id:'noite',n:'Noite',a:'#131a2e',b:'#05070f',c1:'#2b3d7a',c2:'#1f8a5b',ink:'#ffffff',sub:'#c9d2e6',acc:'#d4f36b'}];
-const PFMT={story:{n:'Status / Stories',w:1440,h:2560},post:{n:'Post 4:5',w:1440,h:1800},sq:{n:'Quadrado',w:1440,h:1440}};
-let PST={kind:'msg',data:null,th:0,fmt:'story',url:''};
-let qrLib=null;
+/* Área segura: no status/stories o topo (nome e barra) e a base (legenda e resposta) ficam cobertos pelo app */
+const PFMT={story:{n:'Status / Stories',w:1440,h:2560,top:.115,bot:.85},post:{n:'Post 4:5',w:1440,h:1800,top:.06,bot:.95},sq:{n:'Quadrado',w:1440,h:1440,top:.06,bot:.95}};
+let PST={kind:'msg',data:null,th:0,fmt:'story',url:'',cap:false,mode:'img'};
 async function qrMatrix(text){try{if(!window.qrcode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='qrcode.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});const q=qrcode(0,'M');q.addData(text);q.make();return q}catch(e){return null}}
 async function posterFonts(){try{await Promise.all(['800 80px Sora','700 80px Sora','600 40px Sora','500 30px Inter','600 30px Inter','400 30px Inter'].map(f=>document.fonts.load(f)))}catch(e){}}
 function grain(x,W,H,alpha){const n=document.createElement('canvas');n.width=n.height=160;const g=n.getContext('2d'),im=g.createImageData(160,160);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=Math.random()*255*alpha}g.putImageData(im,0,0);x.save();x.fillStyle=x.createPattern(n,'repeat');x.globalCompositeOperation='overlay';x.fillRect(0,0,W,H);x.restore()}
-function leafPath(x,cx,cy,sz,rot,col,alpha){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(sz/40,sz/40);x.translate(-20,-20);x.globalAlpha=alpha;x.fillStyle=col;x.fill(new Path2D('M9.5 30.5C9.5 18 17 10 31 9.5 30.5 23.5 22.5 31 9.5 30.5z'));x.strokeStyle=col;x.globalAlpha=alpha*.9;x.lineWidth=1.2;x.lineCap='round';x.beginPath();x.moveTo(6,34);x.lineTo(27,13);x.stroke();x.restore()}
-function drawLogo(x,X,Y,s,th){x.save();x.translate(X,Y);x.scale(s/40,s/40);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=2;x.fillStyle=th.light?'#1f8a5b':'#ffffff';x.beginPath();x.roundRect(0,0,40,40,12);x.fill();x.shadowColor='transparent';x.fillStyle=th.light?'#ffffff':th.a;x.fill(new Path2D('M9.5 30.5C9.5 18 17 10 31 9.5 30.5 23.5 22.5 31 9.5 30.5z'));x.strokeStyle=th.light?'#1f8a5b':'#ffffff';x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(12,28);x.lineTo(27,13);x.stroke();x.fillStyle=th.light?'#d4f36b':th.acc;x.beginPath();x.arc(31,31,3.2,0,7);x.fill();x.restore()}
-function posterBg(x,W,H,th){
+const LEAF=new Path2D('M9.5 30.5C9.5 18 17 10 31 9.5 30.5 23.5 22.5 31 9.5 30.5z');
+function leafPath(x,cx,cy,sz,rot,col,alpha){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(sz/40,sz/40);x.translate(-20,-20);x.globalAlpha=alpha;x.fillStyle=col;x.fill(LEAF);x.strokeStyle=col;x.globalAlpha=alpha*.9;x.lineWidth=1.2;x.lineCap='round';x.beginPath();x.moveTo(6,34);x.lineTo(27,13);x.stroke();x.restore()}
+function drawLogo(x,X,Y,s,th){x.save();x.translate(X,Y);x.scale(s/40,s/40);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=2;x.fillStyle=th.light?'#1f8a5b':'#ffffff';x.beginPath();x.roundRect(0,0,40,40,12);x.fill();x.shadowColor='transparent';x.fillStyle=th.light?'#ffffff':th.a;x.fill(LEAF);x.strokeStyle=th.light?'#1f8a5b':'#ffffff';x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(12,28);x.lineTo(27,13);x.stroke();x.fillStyle=th.light?'#d4f36b':th.acc;x.beginPath();x.arc(31,31,3.2,0,7);x.fill();x.restore()}
+function bgLayer(W,H,th){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const g=x.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,th.a);g.addColorStop(1,th.b);x.fillStyle=g;x.fillRect(0,0,W,H);
  const blob=(cx,cy,r,c,a)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,c);rg.addColorStop(1,c+'00');x.globalAlpha=a;x.fillStyle=rg;x.fillRect(cx-r,cy-r,r*2,r*2);x.globalAlpha=1};
  blob(W*.92,H*.08,W*.75,th.c1,.75);blob(W*.02,H*.62,W*.7,th.c2,.65);blob(W*.6,H*1.02,W*.6,th.c1,.45);
- x.save();x.globalAlpha=th.light?.12:.1;x.fillStyle=th.light?'#1f8a5b':'#ffffff';const step=W/18;for(let yy=step;yy<H*.2;yy+=step)for(let xx=W*.62;xx<W-step/2;xx+=step){x.beginPath();x.arc(xx,yy,W*.0028,0,7);x.fill()}x.restore();
- const lc=th.light?'#1f8a5b':'#ffffff';leafPath(x,W*.9,H*.46,W*.34,-.5,lc,th.light?.09:.07);leafPath(x,W*.08,H*.86,W*.26,.9,lc,th.light?.08:.06);leafPath(x,W*.97,H*.6,W*.16,.3,lc,th.light?.07:.05);
- grain(x,W,H,th.light?.18:.22);
-}
-function posterHeader(x,W,u,th,label){
- drawLogo(x,96*u,110*u,104*u,th);x.fillStyle=th.ink;x.font=`800 ${70*u}px Sora, Inter, sans-serif`;x.textBaseline='alphabetic';x.fillText('Leve',224*u,186*u);
- x.font=`600 ${30*u}px Inter, sans-serif`;const tw=x.measureText(label).width,pw=tw+56*u,px=W-96*u-pw,py=124*u;x.fillStyle=th.light?'rgba(31,138,91,.12)':'rgba(255,255,255,.16)';x.beginPath();x.roundRect(px,py,pw,72*u,36*u);x.fill();x.fillStyle=th.ink;x.fillText(label,px+28*u,py+47*u);
-}
-async function posterFooter(x,W,H,u,th){
- const cp=PST.fmt==='sq',ph=(cp?196:250)*u,py=H-ph-(cp?64:96)*u,px=72*u,pw=W-144*u;
- x.save();x.fillStyle=th.light?'rgba(255,255,255,.72)':'rgba(255,255,255,.12)';x.strokeStyle=th.light?'rgba(31,138,91,.18)':'rgba(255,255,255,.22)';x.lineWidth=2*u;x.beginPath();x.roundRect(px,py,pw,ph,44*u);x.fill();x.stroke();x.restore();
- const q=await qrMatrix(SITE_URL+'/');const qs=(cp?150:186)*u,qx=px+pw-qs-28*u,qy=py+(ph-qs)/2;
- if(q){x.fillStyle='#ffffff';x.beginPath();x.roundRect(qx,qy,qs,qs,22*u);x.fill();const n=q.getModuleCount(),m=(qs-28*u)/n;x.fillStyle='#0f2a1e';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(qx+14*u+c*m,qy+14*u+r*m,m+.6,m+.6)}
- const tx=px+40*u,tw=(q?qx:px+pw)-tx-24*u;
- x.fillStyle=th.ink;x.font=`800 ${46*u}px Sora, Inter, sans-serif`;x.fillText('Baixe grátis o Leve',tx,py+(cp?70:86)*u,tw);
- x.fillStyle=th.light?'#1f8a5b':th.acc;x.font=`600 ${32*u}px Inter, sans-serif`;x.fillText(SITE_HOST,tx,py+(cp?116:138)*u,tw);
- x.fillStyle=th.sub;x.font=`400 ${28*u}px Inter, sans-serif`;x.fillText((q?'Aponte a câmera · ':'')+'por '+OWNER.name,tx,py+(cp?162:190)*u,tw);
-}
+ x.save();x.globalAlpha=th.light?.12:.1;x.fillStyle=th.light?'#1f8a5b':'#ffffff';const step=W/18;for(let yy=H*.05;yy<H*.22;yy+=step)for(let xx=W*.62;xx<W-step/2;xx+=step){x.beginPath();x.arc(xx,yy,W*.0028,0,7);x.fill()}x.restore();
+ grain(x,W,H,th.light?.18:.22);return cv}
 function wrapText(x,txt,maxW,font){x.font=font;const ws=txt.split(' '),ls=[];let l='';for(const w of ws){const t=l?l+' '+w:w;if(x.measureText(t).width>maxW&&l){ls.push(l);l=w}else l=t}if(l)ls.push(l);
  if(ls.length>1){const last=ls[ls.length-1].split(' ');if(last.length===1){const prev=ls[ls.length-2].split(' ');if(prev.length>2){ls[ls.length-1]=prev.pop()+' '+ls[ls.length-1];ls[ls.length-2]=prev.join(' ')}}}return ls}
-async function renderPoster(){
- await posterFonts();const th=PTH[PST.th],F=PFMT[PST.fmt],W=F.w,H=F.h,u=W/1080;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- posterBg(x,W,H,th);const d=PST.data,today_=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
- const sq=PST.fmt==='sq',top=(sq?250:300)*u,bottom=H-(sq?196+64+44:250+96+70)*u,area=bottom-top,mx=96*u,cw=W-mx*2;
- if(PST.kind==='msg'){
-  posterHeader(x,W,u,th,'Mensagem do dia');
-  let fs=(PST.fmt==='story'?92:78)*u,lines;const lh=1.17;
-  do{lines=wrapText(x,d.t,cw,`800 ${fs}px Sora, Inter, sans-serif`);if(lines.length*fs*lh<=area*.62)break;fs-=4*u}while(fs>46*u);
-  const blockH=lines.length*fs*lh,qh=150*u,total=qh+blockH+150*u;let y=top+(area-total)/2;
-  x.fillStyle=th.light?'rgba(31,138,91,.9)':th.acc;x.font=`800 ${260*u}px Sora, Georgia, serif`;x.fillText('“',mx-10*u,y+210*u);y+=qh+fs*.9;
-  x.fillStyle=th.ink;x.font=`800 ${fs}px Sora, Inter, sans-serif`;x.shadowColor=th.light?'transparent':'rgba(0,0,0,.18)';x.shadowBlur=18*u;x.shadowOffsetY=4*u;
-  lines.forEach((l,i)=>x.fillText(l,mx,y+i*fs*lh));x.shadowColor='transparent';y+=(lines.length-1)*fs*lh+70*u;
-  x.fillStyle=th.light?'#1f8a5b':th.acc;x.beginPath();x.roundRect(mx,y,110*u,12*u,6*u);x.fill();
-  x.fillStyle=th.sub;x.font=`500 ${34*u}px Inter, sans-serif`;x.fillText(today_[0].toUpperCase()+today_.slice(1)+'  ·  '+(d.cat||'Leve'),mx+140*u,y+14*u);
- }else{
-  posterHeader(x,W,u,th,d.label);
-  let y=top+(PST.fmt==='story'?60:0)*u;
-  x.fillStyle=th.sub;x.font=`600 ${44*u}px Inter, sans-serif`;x.fillText(d.kicker,mx,y+50*u,cw);y+=70*u;
-  const base=PST.fmt==='story'?240:PST.fmt==='post'?210:150;let hf=(d.hero.length>6?base*.82:base)*u;x.font=`800 ${hf}px Sora, Inter, sans-serif`;while(x.measureText(d.hero).width>cw&&hf>90*u){hf-=10*u;x.font=`800 ${hf}px Sora, Inter, sans-serif`}
-  x.fillStyle=th.light?'#1f8a5b':th.acc;x.shadowColor=th.light?'transparent':'rgba(0,0,0,.2)';x.shadowBlur=20*u;const hb=y+hf*.84;x.fillText(d.hero,mx-6*u,hb);x.shadowColor='transparent';
-  x.fillStyle=th.ink;x.font=`600 ${46*u}px Sora, Inter, sans-serif`;const sl=wrapText(x,d.heroSub,cw,x.font);sl.forEach((l,i)=>x.fillText(l,mx,hb+hf*.24+46*u+i*58*u));y=hb+hf*.24+46*u+(sl.length-1)*58*u+(PST.fmt==='story'?110:70)*u;
-  const rows=d.rows,gap=20*u;
-  if(PST.fmt==='story'){const rh=138*u,nr=Math.max(0,Math.min(rows.length,Math.floor((bottom-y+gap)/(rh+gap))));
-   rows.slice(0,nr).forEach((r,i)=>{const ry=y+i*(rh+gap);x.fillStyle=th.light?'rgba(255,255,255,.7)':'rgba(255,255,255,.12)';x.beginPath();x.roundRect(mx,ry,cw,rh,36*u);x.fill();
-    x.fillStyle=th.light?'#1f8a5b':th.acc;x.beginPath();x.arc(mx+66*u,ry+rh/2,30*u,0,7);x.fill();x.fillStyle=th.light?'#fff':th.b;x.font=`800 ${30*u}px Sora, Inter, sans-serif`;x.textAlign='center';x.fillText(String(i+1),mx+66*u,ry+rh/2+11*u);x.textAlign='left';
-    x.fillStyle=th.ink;x.font=`800 ${56*u}px Sora, Inter, sans-serif`;x.fillText(r[0],mx+124*u,ry+rh/2+20*u);const w0=x.measureText(r[0]).width;x.fillStyle=th.sub;x.font=`500 ${34*u}px Inter, sans-serif`;x.fillText(r[1],mx+124*u+w0+22*u,ry+rh/2+16*u,cw-124*u-w0-50*u)})}
-  else{const cols=PST.fmt==='sq'?3:2,rn=PST.fmt==='sq'?1:2,tw=(cw-gap*(cols-1))/cols,thh=Math.min(190*u,(bottom-y-gap*(rn-1))/rn);if(thh>100*u)rows.slice(0,cols*rn).forEach((r,i)=>{const tx=mx+(i%cols)*(tw+gap),ty=y+Math.floor(i/cols)*(thh+gap);x.fillStyle=th.light?'rgba(255,255,255,.7)':'rgba(255,255,255,.12)';x.beginPath();x.roundRect(tx,ty,tw,thh,34*u);x.fill();
-    let vf=Math.min(60*u,thh*.36);x.fillStyle=th.ink;x.font=`800 ${vf}px Sora, Inter, sans-serif`;x.fillText(r[0],tx+34*u,ty+thh*.5,tw-60*u);x.fillStyle=th.sub;x.font=`500 ${Math.min(32*u,thh*.2)}px Inter, sans-serif`;x.fillText(r[1],tx+34*u,ty+thh*.5+Math.min(50*u,thh*.3),tw-60*u)})}
+const ez=(t,s,d)=>{const k=Math.min(1,Math.max(0,(t-s)/d));return 1-Math.pow(1-k,3)};
+/* Monta a cena: tudo é calculado uma vez; draw(x,t) desenha o quadro no tempo t (segundos). t grande = imagem final. */
+async function posterScene(scale=1){
+ await posterFonts();const th=PST.th!=null?PTH[PST.th]:PTH[0],F=PFMT[PST.fmt],W=Math.round(F.w*scale),H=Math.round(F.h*scale),u=W/1080;
+ const bg=bgLayer(W,H,th),q=await qrMatrix(SITE_URL+'/'),d=PST.data;
+ const meas=document.createElement('canvas').getContext('2d');
+ const sq=PST.fmt==='sq',story=PST.fmt==='story';
+ const headY=H*F.top,footH=(sq?196:250)*u,footY=H*F.bot-footH-(story?0:30*u),mx=96*u,cw=W-mx*2;
+ const top=headY+(sq?130:190)*u,bottom=footY-(sq?36:70)*u,area=bottom-top;
+ const L={};
+ if(PST.kind==='msg'){let fs=(story?92:78)*u,lines;const lh=1.17;do{lines=wrapText(meas,d.t,cw,`800 ${fs}px Sora, Inter, sans-serif`);if(lines.length*fs*lh<=area*.66)break;fs-=4*u}while(fs>46*u);
+  const blockH=lines.length*fs*lh,qh=150*u,total=qh+blockH+150*u;const y0=top+(area-total)/2;L.fs=fs;L.lh=lh;L.lines=lines;L.qy=y0;L.ty=y0+qh+fs*.9;L.by=L.ty+(lines.length-1)*fs*lh+70*u}
+ else{L.ky=top+(story?40:0)*u;const base=story?200:PST.fmt==='post'?210:150;let hf=(d.hero.length>6?base*.82:base)*u;meas.font=`800 ${hf}px Sora, Inter, sans-serif`;while(meas.measureText(d.hero).width>cw&&hf>90*u){hf-=10*u;meas.font=`800 ${hf}px Sora, Inter, sans-serif`}
+  L.hf=hf;L.hb=L.ky+70*u+hf*.84;meas.font=`600 ${46*u}px Sora, Inter, sans-serif`;L.sub=wrapText(meas,d.heroSub,cw,meas.font);L.ry=L.hb+hf*.24+46*u+(L.sub.length-1)*58*u+(story?80:70)*u;
+  const m=String(d.hero).match(/^([\d.,]+)(.*)$/);L.num=m?parseFloat(m[1].replace(/\./g,'').replace(',','.')):null;L.dec=m&&m[1].includes(',')?(m[1].split(',')[1]||'').length:0;L.suf=m?m[2]:''}
+ const today_=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+ const leaves=[[.9,.46,.34,-.5,.09,.07],[.08,.86,.26,.9,.08,.06],[.97,.62,.16,.3,.07,.05],[.12,.3,.1,-1.1,.06,.05]];
+ function draw(x,t){
+  x.drawImage(bg,0,0);const lc=th.light?'#1f8a5b':'#ffffff';
+  leaves.forEach(([lx,ly,ls,lr,al,ad],i)=>leafPath(x,W*lx+Math.sin(t*.7+i)*14*u,H*ly+Math.cos(t*.5+i*2)*18*u,W*ls,lr+Math.sin(t*.6+i)*.06,lc,th.light?al:ad));
+  // cabeçalho
+  let a=ez(t,0,.6);x.save();x.globalAlpha=a;x.translate(0,(1-a)*-24*u);
+  drawLogo(x,96*u,headY,104*u,th);x.fillStyle=th.ink;x.font=`800 ${70*u}px Sora, Inter, sans-serif`;x.fillText('Leve',224*u,headY+76*u);
+  x.font=`600 ${30*u}px Inter, sans-serif`;const lab=PST.kind==='msg'?'Mensagem do dia':d.label,tw=x.measureText(lab).width,pw=tw+56*u,px=W-96*u-pw;x.fillStyle=th.light?'rgba(31,138,91,.12)':'rgba(255,255,255,.16)';x.beginPath();x.roundRect(px,headY+16*u,pw,72*u,36*u);x.fill();x.fillStyle=th.ink;x.fillText(lab,px+28*u,headY+63*u);x.restore();
+  const acc=th.light?'#1f8a5b':th.acc;
+  if(PST.kind==='msg'){
+   a=ez(t,.4,.7);x.save();x.globalAlpha=a;x.fillStyle=th.light?'rgba(31,138,91,.9)':th.acc;x.translate(mx,L.qy+150*u);x.scale(.6+.4*a,.6+.4*a);x.font=`800 ${260*u}px Sora, Georgia, serif`;x.fillText('“',-10*u,60*u);x.restore();
+   L.lines.forEach((l,i)=>{const b=ez(t,.8+i*.32,.7);if(!b)return;x.save();x.globalAlpha=b;x.fillStyle=th.ink;x.font=`800 ${L.fs}px Sora, Inter, sans-serif`;if(!th.light){x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=18*u;x.shadowOffsetY=4*u}x.fillText(l,mx,L.ty+i*L.fs*L.lh+(1-b)*40*u);x.restore()});
+   const tb=.8+L.lines.length*.32+.3;a=ez(t,tb,.7);if(a>.02){x.fillStyle=acc;x.beginPath();x.roundRect(mx,L.by,110*u*a,12*u,6*u);x.fill()}
+   x.save();x.globalAlpha=ez(t,tb+.3,.6);x.fillStyle=th.sub;x.font=`500 ${34*u}px Inter, sans-serif`;x.fillText(today_[0].toUpperCase()+today_.slice(1)+'  ·  '+(d.cat||'Leve'),mx+140*u,L.by+14*u);x.restore();
+  }else{
+   x.save();x.globalAlpha=ez(t,.3,.6);x.fillStyle=th.sub;x.font=`600 ${44*u}px Inter, sans-serif`;x.fillText(d.kicker,mx,L.ky+50*u,cw);x.restore();
+   a=ez(t,.6,1.4);let hero=d.hero;if(L.num!=null&&a<1){const v=L.num*a;hero=(L.dec?v.toLocaleString('pt-BR',{minimumFractionDigits:L.dec,maximumFractionDigits:L.dec}):Math.round(v).toLocaleString('pt-BR'))+L.suf}
+   x.save();x.globalAlpha=ez(t,.6,.4);x.fillStyle=acc;x.font=`800 ${L.hf}px Sora, Inter, sans-serif`;if(!th.light){x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=20*u}x.fillText(hero,mx-6*u,L.hb);x.restore();
+   x.save();x.globalAlpha=ez(t,1.2,.6);x.fillStyle=th.ink;x.font=`600 ${46*u}px Sora, Inter, sans-serif`;L.sub.forEach((l,i)=>x.fillText(l,mx,L.hb+L.hf*.24+46*u+i*58*u));x.restore();
+   const rows=d.rows,gap=20*u,y=L.ry;
+   if(story){const rh=Math.max(78*u,Math.min(138*u,(bottom-y-gap*(rows.length-1))/rows.length)),k=rh/(138*u),nr=Math.max(0,Math.min(rows.length,Math.floor((bottom-y+gap)/(rh+gap))));
+    rows.slice(0,nr).forEach((r,i)=>{const b=ez(t,1.6+i*.25,.6);if(!b)return;const ry=y+i*(rh+gap);x.save();x.globalAlpha=b;x.translate((1-b)*60*u,0);x.fillStyle=th.light?'rgba(255,255,255,.7)':'rgba(255,255,255,.12)';x.beginPath();x.roundRect(mx,ry,cw,rh,36*u);x.fill();
+     x.fillStyle=acc;x.beginPath();x.arc(mx+66*u,ry+rh/2,30*u,0,7);x.fill();x.fillStyle=th.light?'#fff':th.b;x.font=`800 ${30*u}px Sora, Inter, sans-serif`;x.textAlign='center';x.fillText(String(i+1),mx+66*u,ry+rh/2+11*u);x.textAlign='left';
+     x.fillStyle=th.ink;x.font=`800 ${56*u*k}px Sora, Inter, sans-serif`;x.fillText(r[0],mx+124*u,ry+rh/2+20*u*k);const w0=x.measureText(r[0]).width;x.fillStyle=th.sub;x.font=`500 ${34*u*Math.max(.85,k)}px Inter, sans-serif`;x.fillText(r[1],mx+124*u+w0+22*u,ry+rh/2+16*u*k,cw-124*u-w0-50*u);x.restore()})}
+   else{const cols=sq?3:2,rn=sq?1:2,tw=(cw-gap*(cols-1))/cols,thh=Math.min(190*u,(bottom-y-gap*(rn-1))/rn);if(thh>100*u)rows.slice(0,cols*rn).forEach((r,i)=>{const b=ez(t,1.6+i*.2,.6);if(!b)return;const tx=mx+(i%cols)*(tw+gap),ty=y+Math.floor(i/cols)*(thh+gap);x.save();x.globalAlpha=b;x.translate(0,(1-b)*40*u);x.fillStyle=th.light?'rgba(255,255,255,.7)':'rgba(255,255,255,.12)';x.beginPath();x.roundRect(tx,ty,tw,thh,34*u);x.fill();
+    const vf=Math.min(60*u,thh*.36);x.fillStyle=th.ink;x.font=`800 ${vf}px Sora, Inter, sans-serif`;x.fillText(r[0],tx+34*u,ty+thh*.5,tw-60*u);x.fillStyle=th.sub;x.font=`500 ${Math.min(32*u,thh*.2)}px Inter, sans-serif`;x.fillText(r[1],tx+34*u,ty+thh*.5+Math.min(50*u,thh*.3),tw-60*u);x.restore()})}
+  }
+  // rodapé
+  const fa=ez(t,PST.kind==='msg'?2.2:2.4,.8);if(fa){x.save();x.globalAlpha=fa;x.translate(0,(1-fa)*50*u);
+   const ph=footH,py=footY,px=72*u,pw=W-144*u;x.fillStyle=th.light?'rgba(255,255,255,.75)':'rgba(255,255,255,.13)';x.strokeStyle=th.light?'rgba(31,138,91,.18)':'rgba(255,255,255,.22)';x.lineWidth=2*u;x.beginPath();x.roundRect(px,py,pw,ph,44*u);x.fill();x.stroke();
+   const qs=(sq?150:186)*u,qx=px+pw-qs-28*u,qy=py+(ph-qs)/2;
+   if(q){x.fillStyle='#ffffff';x.beginPath();x.roundRect(qx,qy,qs,qs,22*u);x.fill();const n=q.getModuleCount(),m=(qs-28*u)/n;x.fillStyle='#0f2a1e';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(qx+14*u+c*m,qy+14*u+r*m,m+.6,m+.6)}
+   const tx=px+40*u,tww=(q?qx:px+pw)-tx-24*u;
+   x.fillStyle=th.ink;x.font=`800 ${46*u}px Sora, Inter, sans-serif`;x.fillText('Baixe grátis o Leve',tx,py+(sq?70:86)*u,tww);
+   x.fillStyle=acc;x.font=`600 ${32*u}px Inter, sans-serif`;x.fillText(SITE_HOST,tx,py+(sq?116:138)*u,tww);
+   x.fillStyle=th.sub;x.font=`400 ${28*u}px Inter, sans-serif`;x.fillText((q?'Aponte a câmera · ':'')+'por '+OWNER.name,tx,py+(sq?162:190)*u,tww);x.restore()}
  }
- await posterFooter(x,W,H,u,th);
- return new Promise(r=>cv.toBlob(r,'image/png'));
+ return{W,H,draw,dur:PST.kind==='msg'?(.8+L.lines.length*.32+3.6):4.6};
 }
+async function renderPoster(){const sc=await posterScene(1);const cv=document.createElement('canvas');cv.width=sc.W;cv.height=sc.H;sc.draw(cv.getContext('2d'),99);return new Promise(r=>cv.toBlob(r,'image/png'))}
+const vidType=()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return'';for(const t of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'])try{if(MediaRecorder.isTypeSupported(t))return t}catch(e){}return''};
+async function renderVideo(onp){
+ const type=vidType();if(!type)throw new Error('sem vídeo');const sc=await posterScene(.75),cv=document.createElement('canvas');cv.width=sc.W;cv.height=sc.H;const x=cv.getContext('2d');
+ sc.draw(x,0);const stream=cv.captureStream(30),rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const total=sc.dur+2.4;return new Promise((ok,no)=>{rec.onstop=()=>ok(new Blob(chunks,{type:type.split(';')[0]}));rec.onerror=no;rec.start(200);const t0=performance.now();
+  const loop=()=>{const t=(performance.now()-t0)/1000;sc.draw(x,t);onp&&onp(Math.min(1,t/total));if(t<total)requestAnimationFrame(loop);else setTimeout(()=>rec.stop(),120)};requestAnimationFrame(loop)})}
 async function posterOpen(kind,data,txt,fname){
- PST.kind=kind;PST.data=data;PST.txt=txt;PST.fname=fname;if(PST.th==null)PST.th=0;
+ PST.kind=kind;PST.data=data;PST.txt=txt;PST.fname=fname;PST.mode='img';
  if(kind==='msg'&&data.auto){PST.th=Math.abs([...data.t].reduce((a,ch)=>a+ch.charCodeAt(0),0))%4}
- openSheet(`<h2 id="sheetTitle">Compartilhar</h2><div class="pv-wrap"><div class="pv ${PST.fmt}" id="pv"><div class="pv-load">Criando imagem…</div></div></div>
+ const canVid=!!vidType();
+ openSheet(`<h2 id="sheetTitle">Compartilhar</h2>
+ ${canVid?`<div class="seg" id="pvM" style="margin-bottom:12px"><button data-act="pvmode" data-v="img" aria-pressed="true">${ic('i-star')} Imagem</button><button data-act="pvmode" data-v="vid" aria-pressed="false">${ic('i-run')} Vídeo animado</button></div>`:''}
+ <div class="pv-wrap"><div class="pv ${PST.fmt}" id="pv"><div class="pv-load">Criando imagem…</div></div></div>
  <p class="tiny muted" style="margin:10px 0 6px;font-weight:600">Formato</p><div class="seg" id="pvF">${Object.entries(PFMT).map(([k,f])=>`<button data-act="pvfmt" data-v="${k}" aria-pressed="${PST.fmt===k}">${f.n}</button>`).join('')}</div>
  <p class="tiny muted" style="margin:12px 0 6px;font-weight:600">Cor</p><div class="row wrapx" style="gap:10px" id="pvT">${PTH.map((t,i)=>`<button class="pv-sw" data-act="pvth" data-v="${i}" aria-pressed="${PST.th===i}" aria-label="${t.n}" style="background:linear-gradient(140deg,${t.a},${t.b})"></button>`).join('')}</div>
- <button class="btn full" style="margin-top:16px;min-height:56px;font-size:17px" data-act="pvshare">${ic('i-star')}Compartilhar imagem</button>
+ <label class="row" style="gap:10px;margin-top:14px;font-size:14px;cursor:pointer"><input type="checkbox" id="pvCap" ${PST.cap?'checked':''} style="width:22px;height:22px;accent-color:var(--g)"><span>Enviar com legenda e link <span class="muted">(no status, a legenda cobre a parte de baixo)</span></span></label>
+ <button class="btn full" style="margin-top:14px;min-height:56px;font-size:17px" data-act="pvshare" id="pvGo">${ic('i-star')}Compartilhar</button>
  <div class="grid2" style="margin-top:10px"><a class="btn ghost" id="pvdl" download="${fname}">${ic('i-down')}Baixar</a><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${WA_SVG}Só o texto</a></div>
- <p class="note" style="margin-top:8px">Imagem em alta resolução (${PFMT[PST.fmt].w}×${PFMT[PST.fmt].h}). No celular, você também pode tocar e segurar a prévia para salvar.</p>`);
+ <p class="note" style="margin-top:8px" id="pvNote"></p>`);
  posterRefresh();
 }
+function pvNote(){const n=$('#pvNote');if(!n)return;const F=PFMT[PST.fmt];n.textContent=PST.mode==='vid'?'Vídeo de cerca de 7 segundos com animação, ideal para o status. Fica pronto em poucos segundos.':'Imagem em alta resolução ('+F.w+'×'+F.h+')'+(PST.fmt==='story'?', com margens pensadas para o status: nada importante fica embaixo da barra do topo ou da legenda.':'.')}
 async function posterRefresh(){
- const tok=(PST.tok=(PST.tok||0)+1);const pv=$('#pv');if(!pv)return;pv.className='pv '+PST.fmt;pv.innerHTML='<div class="pv-load">Criando imagem…</div>';
- try{const blob=await renderPoster();if(tok!==PST.tok)return;PST.blob=blob;if(PST.url)URL.revokeObjectURL(PST.url);PST.url=URL.createObjectURL(blob);const p2=$('#pv');if(!p2)return;p2.innerHTML=`<img src="${PST.url}" alt="Prévia da imagem">`;const dl=$('#pvdl');if(dl)dl.href=PST.url;
-  document.querySelectorAll('#pvF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PST.fmt));document.querySelectorAll('#pvT button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===PST.th))}
- catch(e){pv.innerHTML='<div class="pv-load">Não foi possível criar a imagem.</div>'}
+ const tok=(PST.tok=(PST.tok||0)+1);const pv=$('#pv');if(!pv)return;pv.className='pv '+PST.fmt;pvNote();
+ document.querySelectorAll('#pvF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PST.fmt));document.querySelectorAll('#pvT button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===PST.th));document.querySelectorAll('#pvM button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PST.mode));
+ const go=$('#pvGo');if(go)go.disabled=true;
+ pv.innerHTML=`<div class="pv-load">${PST.mode==='vid'?'Gravando animação… <b id="pvP">0%</b>':'Criando imagem…'}</div>`;
+ try{let blob;if(PST.mode==='vid'){blob=await renderVideo(p=>{if(tok===PST.tok){const e=$('#pvP');if(e)e.textContent=Math.round(p*100)+'%'}})}else blob=await renderPoster();
+  if(tok!==PST.tok)return;PST.blob=blob;if(PST.url)URL.revokeObjectURL(PST.url);PST.url=URL.createObjectURL(blob);const p2=$('#pv');if(!p2)return;
+  p2.innerHTML=PST.mode==='vid'?`<video src="${PST.url}" autoplay loop muted playsinline></video>`:`<img src="${PST.url}" alt="Prévia da imagem">`;
+  const dl=$('#pvdl');if(dl){dl.href=PST.url;dl.download=PST.mode==='vid'?PST.fname.replace('.png',blob.type.includes('mp4')?'.mp4':'.webm'):PST.fname}
+  if(go)go.disabled=false}
+ catch(e){const p3=$('#pv');if(p3)p3.innerHTML=`<div class="pv-load">${PST.mode==='vid'?'Este navegador não consegue criar vídeo. Use a imagem.':'Não foi possível criar a imagem.'}</div>`}
 }
-async function posterShare(){if(!PST.blob)return;const file=new File([PST.blob],PST.fname,{type:'image/png'});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:PST.txt});return}}catch(e){if(e.name==='AbortError')return}
- toast('No computador, use “Baixar” e envie a imagem.')}
+async function posterShare(){if(!PST.blob)return;const ext=PST.mode==='vid'?(PST.blob.type.includes('mp4')?'.mp4':'.webm'):'.png';const file=new File([PST.blob],PST.fname.replace('.png',ext),{type:PST.blob.type});
+ const cap=$('#pvCap')?$('#pvCap').checked:PST.cap;PST.cap=cap;const payload=cap?{files:[file],text:PST.txt}:{files:[file]};
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share(payload);return}}catch(e){if(e.name==='AbortError')return}
+ toast('No computador, use “Baixar” e envie o arquivo.')}
 function msgShare(t){const cat=MOTIV.vida.includes(t)?'Para a vida':'Saúde e hábitos';return posterOpen('msg',{t,cat,auto:1},'“'+t+'”\n\nMensagem do dia do app Leve 🌿 Baixe grátis: '+SITE_URL,'mensagem-leve.png')}
 function shareCard(){const p=S.profile,o=objOf(p),cw_=curW()||p.w,lost=o==='ganhar'?cw_-p.w:o==='perder'?p.w-cw_:0,st=streak(),L=levelInfo();
  const nDays=Object.values(S.days).filter(d=>d.done.length).length;
@@ -2098,7 +2126,8 @@ document.addEventListener('click',e=>{
  if(a==='nask')return notifSheet();
  if(a==='msgcat'){msgCat=v;return render()}
  if(a==='msgshare'){const w=$('#welcome');if(w.classList.contains('on'))w.classList.remove('on');msgShare(el.dataset.v);return}
- if(a==='pvfmt'){PST.fmt=v;const n=document.querySelector('#sheet .note');if(n)n.textContent='Imagem em alta resolução ('+PFMT[v].w+'×'+PFMT[v].h+'). No celular, você também pode tocar e segurar a prévia para salvar.';return posterRefresh()}
+ if(a==='pvfmt'){PST.fmt=v;return posterRefresh()}
+ if(a==='pvmode'){PST.mode=v;return posterRefresh()}
  if(a==='pvth'){PST.th=+v;return posterRefresh()}
  if(a==='pvshare'){posterShare();return}
  if(a==='msgcopy'){(navigator.clipboard?navigator.clipboard.writeText(el.dataset.v):Promise.reject()).then(()=>toast('Texto copiado'),()=>toast('Não foi possível copiar'));return}
