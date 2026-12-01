@@ -454,6 +454,32 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .seg svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 .pv-sw{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
 .pv-sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--g)}
+
+/* Tratamento */
+.medc{display:grid;gap:10px}
+.med-ic{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--g) 15%,var(--card));color:var(--g2);display:grid;place-items:center}.med-ic svg{width:20px;height:20px}
+.med-ring{position:relative;width:96px;height:96px;flex:none}.med-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.med-ring circle{fill:none;stroke-width:9;stroke-linecap:round}.med-ring .bg{stroke:var(--card2)}.med-ring .fg{stroke:var(--g)}
+.med-ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px Sora,sans-serif}
+.bodymap{width:min(240px,80%);display:block;margin:6px auto 0}
+.chip.sym.s1{background:#fde7c2;color:#7a4b00}.chip.sym.s2{background:#ffc8a8;color:#7a2e00}.chip.sym.s3{background:var(--coral);color:#fff}
+.chip svg{width:16px;height:16px}
+.supp{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:14px;background:var(--card2);text-align:left;font-weight:500}
+.supp .rit-c{border-color:var(--line)}.supp.on .rit-c{background:var(--g);border-color:var(--g);color:#fff}.supp.on .rit-c svg{opacity:1;transform:none}.supp.on>span:nth-child(2){text-decoration:line-through;opacity:.7}
+/* Nutrição */
+.macs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mac{display:grid}
+.ftext{display:grid;gap:8px;background:var(--card2);box-shadow:none}
+.iconbtn.mic{flex:none;background:var(--g);color:#fff}.iconbtn.mic svg{width:22px;height:22px}.iconbtn.mic.rec{background:var(--coral);animation:pulse 1.2s infinite}
+.trow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.trow:first-child{border-top:0}
+.iconbtn.sm{width:36px;height:36px;border-radius:10px;font:700 18px Inter;box-shadow:none;background:var(--card2)}
+/* Relatório impresso */
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important}body{background:#fff;color:#111}
+ .rp{font:12px/1.45 Inter,Arial,sans-serif;color:#111;padding:8mm}.rp-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1f8a5b;padding-bottom:8px;margin-bottom:10px}
+ .rp h1{font:700 20px Sora,Arial;margin:0}.rp h2{font:700 14px Sora,Arial;color:#1f8a5b;margin:14px 0 6px}.rp-logo{font:800 22px Sora,Arial;color:#1f8a5b}
+ .rp table{width:100%;border-collapse:collapse;margin:4px 0}.rp th,.rp td{border:1px solid #d5dfd9;padding:5px 7px;text-align:left;vertical-align:top}.rp th{background:#eef5f0;font-weight:600}
+ .rp-f{margin-top:14px;color:#555;font-size:10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -508,6 +534,7 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 <div class="player" id="player" role="dialog" aria-label="Treino"></div>
 <div class="medal" id="medal"></div>
 <div class="welcome" id="welcome" role="dialog" aria-label="Boas-vindas"></div>
+<div id="printArea"></div>
 <div class="onb" id="onb"><div class="onb-in" id="onbBody"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas class="confetti" id="confetti"></canvas>
@@ -724,26 +751,34 @@ const PREPS=[
   ing:['10 ovos','500 g de lentilha','500 g de arroz','2 abobrinhas','2 cenouras','1 tomate','Cebola, alho e cheiro-verde'],
   st:['Cozinhe a lentilha por 20 min (não precisa de molho) e tempere com alho refogado.','Bata os ovos com abobrinha ralada, tomate, sal e cheiro-verde.','Asse em forma untada a 180 °C por 25 min e corte em 5 pedaços.','Cozinhe o arroz e as cenouras.','Monte 5 potes: arroz, lentilha, omelete e cenoura.']}];
 
-const MOVES=[{n:'Treino em casa',m:5},{n:'Caminhada',m:3.5},{n:'Corrida',m:8},{n:'Bicicleta',m:6},{n:'Musculação',m:5},{n:'Dança',m:5},{n:'Natação',m:7},{n:'Funcional',m:7},{n:'Yoga e alongamento',m:2.5},{n:'Futebol',m:7},{n:'Outro',m:4}];
+const MOVES=[{n:'Treino em casa',m:5},{n:'Hidroginástica',m:4},{n:'Pilates',m:3},{n:'Spinning',m:8.5},{n:'Crossfit',m:8},{n:'Lutas',m:7.5},{n:'Vôlei',m:4},{n:'Basquete',m:6.5},{n:'Tênis ou beach tennis',m:7},{n:'Subir escadas',m:8},{n:'Caminhada',m:3.5},{n:'Corrida',m:8},{n:'Bicicleta',m:6},{n:'Musculação',m:5},{n:'Dança',m:5},{n:'Natação',m:7},{n:'Funcional',m:7},{n:'Yoga e alongamento',m:2.5},{n:'Futebol',m:7},{n:'Outro',m:4}];
 const INTS=[{n:'Leve',f:.8,w:.5},{n:'Moderada',f:1,w:1},{n:'Intensa',f:1.3,w:2}];
 
 const RECIPES=[
- {id:'r1',t:['o','c','l'],g:'Café',n:'Crepioca de frango',time:'10 min',kcal:'≈ 300 kcal',c:'#f5b83d',ing:['1 ovo','2 colheres (sopa) de goma de tapioca','3 colheres (sopa) de frango desfiado','1 colher (sopa) de requeijão light','Sal, orégano e tomate a gosto'],st:['Bata o ovo com a tapioca e uma pitada de sal.','Despeje em frigideira antiaderente aquecida e espalhe.','Quando firmar, vire e recheie com frango, requeijão e tomate.','Dobre ao meio e sirva com salada.']},
- {id:'r2',t:['c'],g:'Principal',n:'Frango grelhado com limão',time:'25 min',kcal:'≈ 260 kcal',c:'#ff6b4a',ing:['2 filés de peito de frango','1 limão','2 dentes de alho amassados','1 colher (chá) de azeite','Páprica, sal e salsinha'],st:['Tempere o frango com limão, alho, páprica e sal por 15 min.','Aqueça a frigideira com o azeite.','Grelhe 5 a 6 min de cada lado, até dourar e não ficar rosado por dentro.','Finalize com salsinha.']},
- {id:'r3',t:['c'],g:'Principal',n:'Sopa de legumes com frango',time:'35 min',kcal:'≈ 320 kcal',c:'#1f8a5b',ing:['150 g de frango em cubos','1 cenoura','1 abobrinha','1 chuchu','1/2 cebola e 2 dentes de alho','1 litro de água','Cheiro-verde'],st:['Refogue cebola e alho com um fio de azeite.','Junte o frango e doure.','Acrescente os legumes picados e a água.','Cozinhe por 20 min, acerte o sal e finalize com cheiro-verde.']},
- {id:'r4',t:['f'],g:'Principal',n:'Salada de grão-de-bico',time:'15 min',kcal:'≈ 380 kcal',c:'#d4a017',ing:['1 xícara de grão-de-bico cozido','1 lata de atum em água','1 tomate','1/2 pepino','1/4 de cebola roxa','Limão, azeite, sal e hortelã'],st:['Pique tomate, pepino e cebola.','Misture com o grão-de-bico e o atum escorrido.','Tempere com limão, 1 colher (chá) de azeite, sal e hortelã.','Sirva gelada: rende 2 porções.']},
- {id:'r5',t:['o','g'],g:'Café',n:'Panqueca de banana e aveia',time:'10 min',kcal:'≈ 280 kcal',c:'#c9a227',ing:['1 banana madura','1 ovo','3 colheres (sopa) de aveia','Canela a gosto'],st:['Amasse a banana e misture com ovo, aveia e canela.','Aqueça frigideira antiaderente em fogo baixo.','Faça pequenas panquecas, 2 min de cada lado.','Sirva com frutas vermelhas ou iogurte.']},
- {id:'r6',t:['c','l'],g:'Principal',n:'Escondidinho de abóbora',time:'40 min',kcal:'≈ 420 kcal',c:'#e8833a',ing:['500 g de abóbora cabotiá','300 g de carne moída magra','1 cebola e 2 dentes de alho','1 tomate','2 colheres (sopa) de queijo ralado','Sal, pimenta e cheiro-verde'],st:['Cozinhe a abóbora e amasse como purê, com sal.','Refogue cebola e alho, junte a carne e o tomate até cozinhar bem.','Em refratário, coloque a carne e cubra com o purê.','Polvilhe queijo e leve ao forno por 15 min. Rende 3 porções.']},
- {id:'r7',t:['l','g'],g:'Café',n:'Overnight oats de morango',time:'5 min',kcal:'≈ 290 kcal',c:'#e0457b',ing:['4 colheres (sopa) de aveia','1 pote de iogurte natural (170 g)','1/2 xícara de morangos picados','1 colher (chá) de chia (opcional)','Canela a gosto'],st:['Em um pote com tampa, misture aveia, iogurte, chia e canela.','Cubra com os morangos.','Feche e deixe na geladeira durante a noite.','De manhã é só comer: café pronto em segundos.']},
- {id:'r8',t:['o','l'],g:'Café',n:'Omelete de forno com legumes',time:'25 min',kcal:'≈ 250 kcal',c:'#3fa66f',ing:['4 ovos','1/2 abobrinha ralada','1 cenoura ralada','1/2 tomate picado','2 colheres (sopa) de queijo branco','Sal, orégano e cheiro-verde'],st:['Bata os ovos com sal e orégano.','Misture os legumes e o queijo.','Despeje em forminhas de muffin untadas.','Asse a 180 °C por 20 min. Rende 2 porções e dura 3 dias na geladeira.']},
- {id:'r9',t:['c','l'],g:'Principal',n:'Strogonoff leve de frango',time:'25 min',kcal:'≈ 330 kcal',c:'#d98a3d',ing:['300 g de peito de frango em cubos','1 cebola e 2 dentes de alho','150 g de champignon','2 colheres (sopa) de extrato de tomate','1 pote de iogurte natural (170 g)','Sal, páprica e salsinha'],st:['Doure o frango com um fio de azeite e reserve.','Refogue cebola, alho e champignon.','Volte o frango, junte o extrato e 1/2 xícara de água.','Desligue o fogo e misture o iogurte. Sirva com arroz e salada. Rende 3 porções.']},
- {id:'r10',t:['f'],g:'Principal',n:'Peixe assado com batata-doce',time:'35 min',kcal:'≈ 400 kcal',c:'#2b8fd6',ing:['2 filés de tilápia','1 batata-doce média em rodelas','1 limão','1 colher (sopa) de azeite','Alho, sal, pimenta e alecrim'],st:['Tempere o peixe com limão, alho e sal.','Arrume a batata-doce em uma assadeira com azeite e alecrim.','Asse por 15 min a 200 °C, junte o peixe e asse mais 15 min.','Sirva com salada verde.']},
- {id:'r11',t:[],g:'Lanche',n:'Homus caseiro',time:'10 min',kcal:'≈ 120 kcal',c:'#c9a227',ing:['1 xícara de grão-de-bico cozido','1 colher (sopa) de tahine ou pasta de amendoim','Suco de 1/2 limão','1 dente de alho','Sal, cominho e água gelada'],st:['Bata tudo no liquidificador ou processador.','Adicione água gelada aos poucos até ficar cremoso.','Acerte sal e limão.','Sirva com palitos de cenoura e pepino. Rende 4 porções.']},
- {id:'r12',t:[],g:'Lanche',n:'Chips de batata-doce',time:'25 min',kcal:'≈ 150 kcal',c:'#e8833a',ing:['1 batata-doce','1 colher (chá) de azeite','Sal, páprica e alecrim'],st:['Corte a batata-doce em fatias bem finas.','Misture com azeite e temperos.','Asse na airfryer a 180 °C por 15 a 20 min, mexendo na metade (ou no forno, 25 min).','Deixe esfriar para ficarem crocantes.']},
- {id:'r13',t:['l'],g:'Lanche',n:'Mousse de maracujá leve',time:'10 min + geladeira',kcal:'≈ 130 kcal',c:'#f5b83d',ing:['2 potes de iogurte natural (340 g)','Polpa de 1 maracujá','1 colher (sopa) de mel','1 envelope de gelatina sem sabor (opcional, para firmar)'],st:['Se usar gelatina, hidrate e dissolva conforme a embalagem.','Bata o iogurte com a polpa (sem sementes), o mel e a gelatina.','Distribua em 3 potinhos e decore com algumas sementes.','Leve à geladeira por 2 horas.']},
- {id:'r14',t:[],g:'Café',n:'Tofu mexido (vegano)',time:'10 min',kcal:'≈ 220 kcal',c:'#d4a017',ing:['200 g de tofu firme','1/2 tomate picado','1/4 de cebola','1 pitada de cúrcuma','Sal, pimenta e cheiro-verde'],st:['Esfarele o tofu com um garfo.','Refogue a cebola com um fio de azeite.','Junte o tofu, a cúrcuma e o tomate e mexa por 5 min.','Tempere e sirva com pão, cuscuz ou tapioca.']},
- {id:'r15',t:[],g:'Principal',n:'Strogonoff de grão-de-bico',time:'25 min',kcal:'≈ 380 kcal',c:'#c66b3d',ing:['2 xícaras de grão-de-bico cozido','150 g de champignon','1 cebola e 2 dentes de alho','2 colheres (sopa) de extrato de tomate','200 ml de leite de coco','Sal, páprica e salsinha'],st:['Refogue cebola, alho e champignon.','Junte o grão-de-bico e o extrato de tomate.','Acrescente o leite de coco e cozinhe por 5 min.','Sirva com arroz e salada. Rende 3 porções.']},
- {id:'r16',t:['l','g'],g:'Lanche',n:'Vitamina para ganhar peso',time:'5 min',kcal:'≈ 520 kcal',c:'#8f5bd6',ing:['300 ml de leite','1 banana','2 colheres (sopa) de aveia','1 colher (sopa) de pasta de amendoim','1 colher (chá) de cacau ou mel (opcional)'],st:['Bata tudo no liquidificador.','Beba entre as refeições ou como ceia.','Para versão vegana, use bebida vegetal.','Boa opção para quem quer ganhar peso ou massa e tem pouco apetite.']}];
+ {id:'r1',p:22,t:['o','c','l'],g:'Café',n:'Crepioca de frango',time:'10 min',kcal:'≈ 300 kcal',c:'#f5b83d',ing:['1 ovo','2 colheres (sopa) de goma de tapioca','3 colheres (sopa) de frango desfiado','1 colher (sopa) de requeijão light','Sal, orégano e tomate a gosto'],st:['Bata o ovo com a tapioca e uma pitada de sal.','Despeje em frigideira antiaderente aquecida e espalhe.','Quando firmar, vire e recheie com frango, requeijão e tomate.','Dobre ao meio e sirva com salada.']},
+ {id:'r2',p:30,t:['c'],g:'Principal',n:'Frango grelhado com limão',time:'25 min',kcal:'≈ 260 kcal',c:'#ff6b4a',ing:['2 filés de peito de frango','1 limão','2 dentes de alho amassados','1 colher (chá) de azeite','Páprica, sal e salsinha'],st:['Tempere o frango com limão, alho, páprica e sal por 15 min.','Aqueça a frigideira com o azeite.','Grelhe 5 a 6 min de cada lado, até dourar e não ficar rosado por dentro.','Finalize com salsinha.']},
+ {id:'r3',p:25,t:['c'],g:'Principal',n:'Sopa de legumes com frango',time:'35 min',kcal:'≈ 320 kcal',c:'#1f8a5b',ing:['150 g de frango em cubos','1 cenoura','1 abobrinha','1 chuchu','1/2 cebola e 2 dentes de alho','1 litro de água','Cheiro-verde'],st:['Refogue cebola e alho com um fio de azeite.','Junte o frango e doure.','Acrescente os legumes picados e a água.','Cozinhe por 20 min, acerte o sal e finalize com cheiro-verde.']},
+ {id:'r4',p:22,t:['f'],g:'Principal',n:'Salada de grão-de-bico',time:'15 min',kcal:'≈ 380 kcal',c:'#d4a017',ing:['1 xícara de grão-de-bico cozido','1 lata de atum em água','1 tomate','1/2 pepino','1/4 de cebola roxa','Limão, azeite, sal e hortelã'],st:['Pique tomate, pepino e cebola.','Misture com o grão-de-bico e o atum escorrido.','Tempere com limão, 1 colher (chá) de azeite, sal e hortelã.','Sirva gelada: rende 2 porções.']},
+ {id:'r5',p:12,t:['o','g'],g:'Café',n:'Panqueca de banana e aveia',time:'10 min',kcal:'≈ 280 kcal',c:'#c9a227',ing:['1 banana madura','1 ovo','3 colheres (sopa) de aveia','Canela a gosto'],st:['Amasse a banana e misture com ovo, aveia e canela.','Aqueça frigideira antiaderente em fogo baixo.','Faça pequenas panquecas, 2 min de cada lado.','Sirva com frutas vermelhas ou iogurte.']},
+ {id:'r6',p:24,t:['c','l'],g:'Principal',n:'Escondidinho de abóbora',time:'40 min',kcal:'≈ 420 kcal',c:'#e8833a',ing:['500 g de abóbora cabotiá','300 g de carne moída magra','1 cebola e 2 dentes de alho','1 tomate','2 colheres (sopa) de queijo ralado','Sal, pimenta e cheiro-verde'],st:['Cozinhe a abóbora e amasse como purê, com sal.','Refogue cebola e alho, junte a carne e o tomate até cozinhar bem.','Em refratário, coloque a carne e cubra com o purê.','Polvilhe queijo e leve ao forno por 15 min. Rende 3 porções.']},
+ {id:'r7',p:14,t:['l','g'],g:'Café',n:'Overnight oats de morango',time:'5 min',kcal:'≈ 290 kcal',c:'#e0457b',ing:['4 colheres (sopa) de aveia','1 pote de iogurte natural (170 g)','1/2 xícara de morangos picados','1 colher (chá) de chia (opcional)','Canela a gosto'],st:['Em um pote com tampa, misture aveia, iogurte, chia e canela.','Cubra com os morangos.','Feche e deixe na geladeira durante a noite.','De manhã é só comer: café pronto em segundos.']},
+ {id:'r8',p:15,t:['o','l'],g:'Café',n:'Omelete de forno com legumes',time:'25 min',kcal:'≈ 250 kcal',c:'#3fa66f',ing:['4 ovos','1/2 abobrinha ralada','1 cenoura ralada','1/2 tomate picado','2 colheres (sopa) de queijo branco','Sal, orégano e cheiro-verde'],st:['Bata os ovos com sal e orégano.','Misture os legumes e o queijo.','Despeje em forminhas de muffin untadas.','Asse a 180 °C por 20 min. Rende 2 porções e dura 3 dias na geladeira.']},
+ {id:'r9',p:28,t:['c','l'],g:'Principal',n:'Strogonoff leve de frango',time:'25 min',kcal:'≈ 330 kcal',c:'#d98a3d',ing:['300 g de peito de frango em cubos','1 cebola e 2 dentes de alho','150 g de champignon','2 colheres (sopa) de extrato de tomate','1 pote de iogurte natural (170 g)','Sal, páprica e salsinha'],st:['Doure o frango com um fio de azeite e reserve.','Refogue cebola, alho e champignon.','Volte o frango, junte o extrato e 1/2 xícara de água.','Desligue o fogo e misture o iogurte. Sirva com arroz e salada. Rende 3 porções.']},
+ {id:'r10',p:30,t:['f'],g:'Principal',n:'Peixe assado com batata-doce',time:'35 min',kcal:'≈ 400 kcal',c:'#2b8fd6',ing:['2 filés de tilápia','1 batata-doce média em rodelas','1 limão','1 colher (sopa) de azeite','Alho, sal, pimenta e alecrim'],st:['Tempere o peixe com limão, alho e sal.','Arrume a batata-doce em uma assadeira com azeite e alecrim.','Asse por 15 min a 200 °C, junte o peixe e asse mais 15 min.','Sirva com salada verde.']},
+ {id:'r11',p:6,t:[],g:'Lanche',n:'Homus caseiro',time:'10 min',kcal:'≈ 120 kcal',c:'#c9a227',ing:['1 xícara de grão-de-bico cozido','1 colher (sopa) de tahine ou pasta de amendoim','Suco de 1/2 limão','1 dente de alho','Sal, cominho e água gelada'],st:['Bata tudo no liquidificador ou processador.','Adicione água gelada aos poucos até ficar cremoso.','Acerte sal e limão.','Sirva com palitos de cenoura e pepino. Rende 4 porções.']},
+ {id:'r12',p:2,t:[],g:'Lanche',n:'Chips de batata-doce',time:'25 min',kcal:'≈ 150 kcal',c:'#e8833a',ing:['1 batata-doce','1 colher (chá) de azeite','Sal, páprica e alecrim'],st:['Corte a batata-doce em fatias bem finas.','Misture com azeite e temperos.','Asse na airfryer a 180 °C por 15 a 20 min, mexendo na metade (ou no forno, 25 min).','Deixe esfriar para ficarem crocantes.']},
+ {id:'r13',p:9,t:['l'],g:'Lanche',n:'Mousse de maracujá leve',time:'10 min + geladeira',kcal:'≈ 130 kcal',c:'#f5b83d',ing:['2 potes de iogurte natural (340 g)','Polpa de 1 maracujá','1 colher (sopa) de mel','1 envelope de gelatina sem sabor (opcional, para firmar)'],st:['Se usar gelatina, hidrate e dissolva conforme a embalagem.','Bata o iogurte com a polpa (sem sementes), o mel e a gelatina.','Distribua em 3 potinhos e decore com algumas sementes.','Leve à geladeira por 2 horas.']},
+ {id:'r14',p:20,t:[],g:'Café',n:'Tofu mexido (vegano)',time:'10 min',kcal:'≈ 220 kcal',c:'#d4a017',ing:['200 g de tofu firme','1/2 tomate picado','1/4 de cebola','1 pitada de cúrcuma','Sal, pimenta e cheiro-verde'],st:['Esfarele o tofu com um garfo.','Refogue a cebola com um fio de azeite.','Junte o tofu, a cúrcuma e o tomate e mexa por 5 min.','Tempere e sirva com pão, cuscuz ou tapioca.']},
+ {id:'r15',p:14,t:[],g:'Principal',n:'Strogonoff de grão-de-bico',time:'25 min',kcal:'≈ 380 kcal',c:'#c66b3d',ing:['2 xícaras de grão-de-bico cozido','150 g de champignon','1 cebola e 2 dentes de alho','2 colheres (sopa) de extrato de tomate','200 ml de leite de coco','Sal, páprica e salsinha'],st:['Refogue cebola, alho e champignon.','Junte o grão-de-bico e o extrato de tomate.','Acrescente o leite de coco e cozinhe por 5 min.','Sirva com arroz e salada. Rende 3 porções.']},
+ {id:'r16',p:20,t:['l','g'],g:'Lanche',n:'Vitamina para ganhar peso',time:'5 min',kcal:'≈ 520 kcal',c:'#8f5bd6',ing:['300 ml de leite','1 banana','2 colheres (sopa) de aveia','1 colher (sopa) de pasta de amendoim','1 colher (chá) de cacau ou mel (opcional)'],st:['Bata tudo no liquidificador.','Beba entre as refeições ou como ceia.','Para versão vegana, use bebida vegetal.','Boa opção para quem quer ganhar peso ou massa e tem pouco apetite.']},
+ {id:'r17',p:30,t:['l','o'],g:'Café',n:'Panqueca proteica',time:'10 min',kcal:'≈ 300 kcal',c:'#d79a52',ing:['2 ovos','1 dose de whey (ou 3 colheres de iogurte natural)','2 colheres (sopa) de aveia','Canela'],st:['Bata tudo com um garfo até ficar homogêneo.','Despeje em frigideira antiaderente em fogo baixo.','Vire quando firmar, 2 min de cada lado.','Sirva com frutas vermelhas.']},
+ {id:'r18',p:28,t:['c'],g:'Principal',n:'Frango desfiado cremoso',time:'25 min',kcal:'≈ 320 kcal',c:'#e8b46a',ing:['300 g de peito de frango cozido e desfiado','2 colheres (sopa) de requeijão light','1 tomate picado','1/2 cebola','Cheiro-verde e sal'],st:['Refogue a cebola e o tomate.','Junte o frango desfiado e um pouco da água do cozimento.','Desligue e misture o requeijão.','Rende 3 porções; ótimo para marmita e para quem tem pouca fome.']},
+ {id:'r19',p:24,t:['l'],g:'Lanche',n:'Iogurte proteico com frutas',time:'3 min',kcal:'≈ 220 kcal',c:'#e0457b',ing:['1 pote de iogurte natural','1 dose de whey ou 2 colheres de leite em pó','1/2 xícara de frutas vermelhas','1 colher (chá) de chia'],st:['Misture o whey no iogurte até ficar cremoso.','Cubra com as frutas e a chia.','Lanche pequeno e rico em proteína, bom para dias de pouco apetite.']},
+ {id:'r20',p:26,t:['f','o'],g:'Principal',n:'Omelete de atum',time:'10 min',kcal:'≈ 290 kcal',c:'#2b8fd6',ing:['2 ovos','1/2 lata de atum','Tomate e cebolinha','Sal e orégano'],st:['Bata os ovos com sal.','Misture o atum escorrido, o tomate e a cebolinha.','Cozinhe em frigideira tampada em fogo baixo por 5 min.','Sirva com salada.']},
+ {id:'r21',p:22,t:[],g:'Principal',n:'Lentilha com legumes',time:'30 min',kcal:'≈ 330 kcal',c:'#c66b3d',ing:['1 xícara de lentilha','1 cenoura','1 abobrinha','1 tomate','Alho, cebola, cominho e cheiro-verde'],st:['Cozinhe a lentilha por 15 min.','Refogue alho e cebola, junte os legumes picados.','Misture a lentilha e o tomate e cozinhe por mais 10 min.','Rende 3 porções; vegana e rica em fibra.']},
+ {id:'r22',p:20,t:['l'],g:'Lanche',n:'Vitamina proteica de banana',time:'5 min',kcal:'≈ 280 kcal',c:'#f5b83d',ing:['200 ml de leite','1 banana','1 dose de whey ou 3 colheres de leite em pó','Canela'],st:['Bata tudo no liquidificador.','Beba devagar: boa opção quando a fome está baixa.']},
+ {id:'r23',p:35,t:['c'],g:'Principal',n:'Carne de panela magra',time:'50 min',kcal:'≈ 380 kcal',c:'#b8763a',ing:['500 g de patinho em cubos','1 cebola','2 tomates','2 cenouras','Alho, louro e sal'],st:['Doure a carne em levas na panela de pressão.','Junte cebola, alho, tomate e louro.','Cubra com água e cozinhe 30 min na pressão.','Acrescente a cenoura e cozinhe mais 5 min. Rende 4 porções.']},
+ {id:'r24',p:21,t:['l','o'],g:'Café',n:'Muffin de ovo e queijo',time:'25 min',kcal:'≈ 210 kcal',c:'#f2c94c',ing:['6 ovos','100 g de queijo branco em cubos','Espinafre ou tomate picado','Sal e orégano'],st:['Bata os ovos com sal.','Distribua queijo e legumes em forminhas.','Cubra com os ovos e asse a 180 °C por 20 min.','Rende 6 muffins; 2 por porção. Dura 3 dias na geladeira.']}];
 
 const TIPS=[
  {id:'t1',cat:'Base',ic:'i-plate',c:'#1f8a5b',n:'Como montar o prato',s:'O método mais simples que existe',b:['Divida o prato em três partes. <b>Metade</b> de vegetais (salada, legumes), <b>um quarto</b> de proteína (frango, peixe, ovo, carne magra, feijão) e <b>um quarto</b> de carboidrato (arroz, batata, mandioca, macarrão).','Assim você come volume, fibra e proteína, que saciam, sem contar caloria em toda refeição.','Use prato de sobremesa ou raso: porções parecem maiores e você se serve menos sem perceber.']},
@@ -781,7 +816,7 @@ const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heig
 function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href="${l}" target="_blank" rel="noopener">${WA_SVG}Dicas e sugestões no WhatsApp</a>`:''}
 function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
 const MOTIV={
- all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
+ all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Proteína no prato é cuidado com o corpo que você está construindo.','O remédio ajuda, mas são os seus hábitos que sustentam o resultado.','Anotar o que você come é olhar para si com atenção, não com julgamento.','Força nas pernas, leveza na mente.','Cada aplicação registrada, cada copo de água: tudo soma.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
  vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Tem dias que só levantar já é uma vitória. Comemore.','Você inspira mais pessoas do que imagina.','Calma: as coisas boas também estão a caminho.','Seja a sua melhor companhia hoje.','O futuro agradece cada escolha corajosa de hoje.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
  perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','A balança mostra um número. O espelho e a roupa mostram o resto.','Menos pressa, mais constância: é assim que o peso vai embora e não volta.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
  manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
@@ -871,7 +906,8 @@ const BADGES=[
  {id:'b22',n:'Manhã campeã',d:'7 rituais da manhã completos',c:'#f5b83d',ic:'i-star'},
  {id:'b23',n:'Noite tranquila',d:'7 rituais da noite completos',c:'#5b5fc7',ic:'i-moon'},
  {id:'b24',n:'Melhor que ontem',d:'Superou a pontuação do dia anterior',c:'#1f8a5b',ic:'i-chart'},
- {id:'b25',n:'Nível Planta',d:'Chegou ao nível 4',c:'#3fa66f',ic:'i-leaf'}];
+ {id:'b25',n:'Nível Planta',d:'Chegou ao nível 4',c:'#3fa66f',ic:'i-leaf'},
+ {id:'b26',n:'Tratamento em dia',d:'4 aplicações seguidas registradas',c:'#1f8a5b',ic:'i-check'}];
 
 /* ---------- Estado ---------- */
 const PKEY='leve.profiles';
@@ -879,7 +915,7 @@ let P;try{P=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!P||!Array.isArray(P.list))P={active:'p1',list:[]};
 const keyFor=id=>id==='p1'?'leve.v1':'leve.v1.'+id;
 let KEY=keyFor(P.active);
-const defaults=()=>({profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false},diary:{},meas:[],ch:{},sos:0,moves:[],steps:{},plan:{},rit:{am:RIT0.am.map(x=>({...x})),pm:RIT0.pm.map(x=>({...x}))}});
+const defaults=()=>({profile:null,days:{},weights:[],habits:HABITS0.map(h=>({...h})),shop:[],read:[],quiz:{i:0,ok:0,done:false},badges:[],remind:{water:false,habits:false},diary:{},meas:[],ch:{},sos:0,moves:[],steps:{},plan:{},rit:{am:RIT0.am.map(x=>({...x})),pm:RIT0.pm.map(x=>({...x}))},med:null,doses:[],sym:[],supps:[],fav:[]});
 function loadS(){let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object')o={};return Object.assign(defaults(),o)}
 let S=loadS();
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
@@ -917,7 +953,8 @@ function calc(p=S.profile){
  return{bmi,tdee:Math.round(tdee),kcal,lose:eff==='perder',obj,eff,prot,water:Math.round(w*35/50)*50,minH,maxH,w};
 }
 function mealKeys(){const c=calc();const b=['Café da manhã','Almoço','Lanche','Jantar'];return c&&(c.eff==='ganhar'||c.eff==='massa')?[...b,'Ceia']:b}
-function mealOpts(k){const ex=dietX();let l=MEALS[k].filter(m=>!m.t.some(t=>ex.includes(t)));if(!l.length)l=MEALS[k];
+function noEat(){return((S.profile&&S.profile.noeat)||'').toLowerCase().split(',').map(x=>x.trim()).filter(x=>x.length>2)}
+function mealOpts(k){const ex=dietX(),ne=noEat();let l=MEALS[k].filter(m=>!m.t.some(t=>ex.includes(t))&&!ne.some(w=>(m.n+' '+m.i.join(' ')).toLowerCase().includes(w)));if(!l.length)l=MEALS[k];
  if(S.profile&&S.profile.econ&&l.length>3){const cs=l.map(m=>costOf(m)).sort((a,b)=>a-b),lim=cs[Math.max(2,Math.ceil(cs.length*.55)-1)];l=l.filter(m=>costOf(m)<=lim)}
  return l}
 function weekCost(){let t=0;for(let i=0;i<7;i++){const k=addDays(today(),i);for(const m of mealKeys())t+=costOf(mealOpts(m)[mealIdx(m,k)],portion())}return t}
@@ -973,6 +1010,7 @@ function checkBadges(){
  if(Object.keys(S.days).filter(k=>ritPct('pm',k)>=1).length>=7)award('b23');
  if(Object.values(S.days).some(x=>x._beat))award('b24');
  if(levelInfo().i>=4)award('b25');
+ if(S.med&&S.doses.length&&doseStreak()>=4)award('b26');
  if((S.scans||[]).length>=3)award('b19');
  if(S.photoN>=2)award('b20');
 }
@@ -1018,6 +1056,8 @@ function vHoje(){
   ${new Date().getHours()>=17?ritCard('pm'):''}
   ${new Date().getHours()<17||ritPct('am')<1?ritCard('am'):''}
   ${scoreCard()}
+  ${medCard()}
+  ${suppCard()}
   ${bkNag()}
   ${reportNag()}
   ${nx?`<button class="card row" data-act="toggle" data-id="${nx.id}" style="text-align:left;width:100%">
@@ -1150,8 +1190,8 @@ function vComida(){
   <section>
    <div class="row between" style="margin-bottom:10px"><h2>Receitas</h2><span class="pill" id="rcount">${RECIPES.filter(r=>!r.t.some(t=>dietX().includes(t))).length} receitas</span></div>
    <input class="input" id="rq" type="search" placeholder="Buscar: frango, aveia, batata-doce…" aria-label="Buscar receitas" style="margin-bottom:10px">
-   <div class="row wrapx" style="gap:8px;margin-bottom:12px">${['Todas','Café','Principal','Lanche'].map(g=>`<button class="chip" data-act="rgroup" data-v="${g}" aria-pressed="${g===recG}">${g==='Principal'?'Almoço e jantar':g}</button>`).join('')}</div>
-   <div class="scroll" id="rlist">${RECIPES.filter(r=>!r.t.some(t=>dietX().includes(t))).map(r=>`<button class="recipe" data-act="recipe" data-id="${r.id}" data-g="${r.g}" data-s="${esc((r.n+' '+r.ing.join(' ')).toLowerCase())}"><div class="art">${recipeArt(r)}</div><div class="b"><h3>${r.n}</h3><p class="tiny muted" style="margin-top:4px">${r.time} · ${r.kcal}</p></div></button>`).join('')}</div>
+   <div class="row wrapx" style="gap:8px;margin-bottom:12px">${['Todas','Favoritas','Proteicas','Café','Principal','Lanche'].map(g=>`<button class="chip" data-act="rgroup" data-v="${g}" aria-pressed="${g===recG}">${g==='Principal'?'Almoço e jantar':g}</button>`).join('')}</div>
+   <div class="scroll" id="rlist">${RECIPES.filter(r=>!r.t.some(t=>dietX().includes(t))).map(r=>`<button class="recipe" data-act="recipe" data-id="${r.id}" data-g="${r.g}" data-p="${r.p||0}" data-s="${esc((r.n+' '+r.ing.join(' ')).toLowerCase())}"><div class="art">${recipeArt(r)}</div><div class="b"><h3>${r.n}</h3><p class="tiny muted" style="margin-top:4px">${r.time} · ${r.kcal}</p></div></button>`).join('')}</div>
    <p class="muted small" id="rnone" hidden>Nenhuma receita encontrada.</p>
   </section>
   <section class="card">
@@ -1177,6 +1217,7 @@ function vProgresso(){
     <div><p class="tiny muted">Peso atual</p><p class="big"><span data-count="${w}" data-dec="1" data-key="w">${fmt(w)}</span> kg</p></div>
     ${hasGoal?`<div><p class="tiny muted">${lost>=0?(o==='ganhar'?'Ganhos':'Perdidos'):(o==='ganhar'?'Perdidos':'Ganhos')}</p><p class="big" style="color:${lost>=0?'var(--g2)':'var(--coral)'}">${fmt(Math.abs(lost))} kg</p></div>`:`<div><p class="tiny muted">Variação</p><p class="big">${w-p.w>0?'+':w-p.w<0?'−':''}${fmt(Math.abs(w-p.w))} kg</p></div>`}
    </div>
+   ${(()=>{const pj=hasGoal?projection():null;return pj?`<p class="small" style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card2)">${pj.msg}</p>`:''})()}
    ${hasGoal?`<div class="row between small" style="margin-top:16px"><span>Meta: <b>${fmt(p.goal)} kg</b></span><span class="muted">${Math.round(gp*100)}%</span></div>
    <div class="progress" style="margin-top:8px"><i style="width:${gp*100}%"></i></div>`:`<p class="small muted" style="margin-top:12px">${o==='massa'?'Objetivo: ganhar massa muscular. A fita métrica (braço, cintura) mostra mais que a balança.':'Objetivo: manter o peso. Variações de até 1 a 2 kg são normais.'}</p>`}
    ${o==='ganhar'&&weeks&&w<p.goal?`<p class="small muted" style="margin-top:10px">Num ritmo saudável (0,25 a 0,5 kg por semana), a meta leva entre <b>${Math.ceil((p.goal-w)/.5)} e ${Math.ceil((p.goal-w)/.25)} semanas</b>.</p>`:''}
@@ -1191,6 +1232,8 @@ function vProgresso(){
   ${vMeas()}
   <section class="card"><div class="row between"><h2>Fotos do progresso</h2><label class="chip" style="cursor:pointer">${ic('i-plus')}Foto<input type="file" id="ph-in" accept="image/*" capture="environment" hidden></label></div><div id="photos" style="margin-top:12px"><p class="small muted">Carregando…</p></div><p class="note" style="margin-top:10px">As fotos ficam só neste aparelho e não entram no backup. Tire sempre no mesmo lugar, com a mesma luz e roupa.</p></section>
   <button class="btn full coral" data-act="share">${ic('i-star')}Compartilhar meu progresso</button>
+  <a class="card row" href="#tratamento" style="text-decoration:none;color:inherit"><span class="sos-ic" style="background:var(--g);color:#fff">${SYR_SVG}</span><span style="flex:1"><h3>${medOn()?'Meu tratamento':'Usa caneta para emagrecer?'}</h3><span class="small muted">${medOn()?'Aplicações, nível estimado, sintomas e relatório':'Acompanhe aplicações, rodízio de locais e sintomas do GLP-1'}</span></span></a>
+  <button class="btn ghost full" data-act="pdf">${ic('i-down')}Relatório para a consulta (PDF)</button>
   <section class="card">
    <h2>Seus números</h2>
    <div class="grid2" style="margin-top:12px">
@@ -1301,14 +1344,14 @@ function pruneDiary(){const lim=new Date();lim.setDate(lim.getDate()-14);const l
 
 /* ---------- Medidas ---------- */
 function vMeas(){
- const ms=[...S.meas].sort((a,b)=>a.d<b.d?-1:1),f=ms[0],l=ms[ms.length-1];
- const row=(k,n)=>{if(!l||!l[k])return '';const dif=f&&f[k]&&f!==l?l[k]-f[k]:null;return `<div class="stat" style="background:var(--card2)"><span class="tiny muted">${n}</span><b>${fmt(l[k],1)} cm</b>${dif!==null?`<span class="tiny" style="color:${dif<=0?'var(--g2)':'var(--coral)'}">${dif<=0?'−':'+'}${fmt(Math.abs(dif),1)} cm desde o início</span>`:''}</div>`};
+ const ms=[...S.meas].sort((a,b)=>a.d<b.d?-1:1).map(m=>m.b&&!m.be?Object.assign({},m,{be:m.b}):m),f=ms[0],l=ms[ms.length-1];
+ const row=([k,n])=>{if(!l||!l[k])return '';const dif=f&&f[k]&&f!==l?l[k]-f[k]:null;return `<div class="stat" style="background:var(--card2)"><span class="tiny muted">${n}</span><b>${fmt(l[k],1)} cm</b>${dif!==null?`<span class="tiny" style="color:${dif<=0?'var(--g2)':'var(--coral)'}">${dif<=0?'−':'+'}${fmt(Math.abs(dif),1)} cm</span>`:''}</div>`};
  const rce=l&&l.c?l.c/S.profile.h:null;
  return `<section class="card">
   <div class="row between"><h2>Medidas</h2><button class="chip" data-act="addmeas">${ic('i-plus')}Registrar</button></div>
-  ${l?`<div class="grid2" style="margin-top:12px">${row('c','Cintura')}${row('q','Quadril')}${row('b','Braço')}
-   ${rce?`<div class="stat" style="background:var(--card2)"><span class="tiny muted">Cintura ÷ altura</span><b>${fmt(rce,2)}</b><span class="tiny" style="color:${rce<.5?'var(--g2)':'var(--coral)'}">${rce<.5?'Faixa saudável (abaixo de 0,5)':'Ideal: abaixo de 0,5'}</span></div>`:''}</div>`
-  :`<p class="small muted" style="margin-top:8px">A fita métrica mostra progresso que a balança às vezes esconde. Meça a cintura na altura do umbigo, a cada 2 semanas.</p>`}
+  ${l?`<div class="grid2" style="margin-top:12px">${MEAS.map(row).join('')}
+   ${rce?`<div class="stat" style="background:var(--card2)"><span class="tiny muted">Cintura ÷ altura</span><b>${fmt(rce,2)}</b><span class="tiny" style="color:${rce<.5?'var(--g2)':'var(--coral)'}">${rce<.5?'Faixa saudável':'Ideal: abaixo de 0,5'}</span></div>`:''}</div>${f!==l?`<p class="tiny muted" style="margin-top:8px">Diferença desde ${new Date(f.d+'T12:00').toLocaleDateString('pt-BR')}</p>`:''}`
+  :`<p class="small muted" style="margin-top:8px">Até 11 medidas, com lados esquerdo e direito. A fita métrica mostra progresso que a balança às vezes esconde.</p>`}
  </section>`;
 }
 
@@ -1517,7 +1560,7 @@ function slotNow(){const h=new Date().getHours(),ks=mealKeys();return h<10?'Caf�
 function addFood(o,quiet){const d=day(),c=calc(),before=dayKcal(),bp=dayProt();(d.food||(d.food=[])).push(Object.assign({id:Date.now()+Math.random(),q:1},o));save();buzz();
  if(!quiet){if(bp<c.prot&&dayProt()>=c.prot){confetti();toast('Meta de proteína batida!')}else toast(o.n.split(' (')[0]+': +'+Math.round(o.kc)+' kcal')}
  checkBadges();render()}
-function eatSuggested(k){const m=mealOpts(k)[mealIdx(k)];addFood({m:k,n:m.n,kc:pk(m),p:pp(m),sug:1})}
+function eatSuggested(k){const m=mealOpts(k)[mealIdx(k)];addFood(Object.assign({m:k,n:m.n,kc:pk(m),p:pp(m),sug:1},macroEst(pk(m),pp(m),m.i)))}
 function foodCard(){
  const c=calc(),kc=dayKcal(),pr=dayProt(),pk_=Math.min(1,kc/c.kcal),pp_=Math.min(1,pr/c.prot),over=kc>c.kcal*1.1,left=c.kcal-kc;
  const msg=kc===0?'Marque o que você comer e acompanhe o dia, como na água.':over?(c.eff==='perder'?'Passou um pouco da referência hoje. Tudo bem: amanhã é um novo dia, sem compensar.':'Referência do dia atingida!'):left<=c.kcal*.1?'Você está na medida certa hoje!':(c.eff==='ganhar'||c.eff==='massa')?'Faltam '+left.toLocaleString('pt-BR')+' kcal. Não pule refeições!':'Faltam cerca de '+left.toLocaleString('pt-BR')+' kcal para a referência do dia.';
@@ -1527,6 +1570,7 @@ function foodCard(){
    <div><div class="row between small"><span><b>${kc.toLocaleString('pt-BR')}</b> de ${c.kcal.toLocaleString('pt-BR')} kcal</span><span class="muted">${Math.round(kc/c.kcal*100)}%</span></div><div class="progress"><i style="width:${pk_*100}%;background:${over&&c.eff==='perder'?'var(--amber)':'var(--g)'}"></i></div></div>
    <div><div class="row between small"><span><b>${pr}</b> de ${c.prot} g de proteína</span><span class="muted">${Math.round(pr/c.prot*100)}%</span></div><div class="progress"><i style="width:${pp_*100}%;background:#e0457b"></i></div></div>
   </div>
+  ${(()=>{const M=dayMac(),T=macroTargets();const b=(n,v,t,col)=>`<div class="mac"><span class="tiny muted">${n}</span><div class="progress" style="height:6px;margin:4px 0"><i style="width:${Math.min(100,v/t*100)}%;background:${col}"></i></div><span class="tiny"><b>${Math.round(v)}</b>/${t} g</span></div>`;return `<div class="macs">${b('Carboidrato',M.c,T.c,'#f5b83d')}${b('Gordura',M.f,T.f,'#2b8fd6')}${b('Fibra',M.fb,T.fb,'#3fa66f')}</div>`})()}
   <p class="small muted">${msg}</p>
   <div class="fslots">${mealKeys().map(k=>{const items=dayFood().filter(f=>f.m===k),m=mealOpts(k)[mealIdx(k)],tot=items.reduce((a,f)=>a+f.kc,0);
    return `<div class="fslot ${items.length?'on':''}"><div class="row between"><b>${k}</b>${items.length?`<span class="tiny muted">${Math.round(tot)} kcal</span>`:''}</div>
@@ -1536,17 +1580,23 @@ function foodCard(){
   <div><p class="tiny muted" style="margin-bottom:6px">Beliscou algo? Toque para somar:</p><div class="row wrapx" style="gap:6px">${SNACKS.filter(okDiet).slice(0,6).map((f,i)=>`<button class="chip" data-act="fsnack" data-n="${esc(f[0])}">${esc(f[0].split(' (')[0])}</button>`).join('')}<button class="chip" data-act="fadd" data-k="">${ic('i-plus')}Outros</button></div></div>
  </section>`}
 let fMeal='';
+const MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function foodSheet(k){
  fMeal=k||slotNow();const ks=mealKeys();
  const opts=mealOpts(fMeal),mi=mealIdx(fMeal);
  const item=(n,kc,p,extra='')=>`<button class="opt frow" data-act="fpick" data-n="${esc(n)}" data-kc="${kc}" data-p="${p}" ${extra}><span>${esc(n)}</span><span class="tiny muted fr">${Math.round(kc)} kcal<br>${Math.round(p)} g prot.</span></button>`;
  openSheet(`<h2 id="sheetTitle">O que você comeu?</h2>
  <div class="row wrapx" style="gap:6px;margin:8px 0 12px" id="fMeals">${ks.map(x=>`<button class="chip" data-act="fmeal" data-v="${x}" aria-pressed="${x===fMeal}">${x}</button>`).join('')}</div>
+ <div class="card ftext"><p class="small" style="font-weight:600">Descreva ou fale o que comeu</p>
+  <div class="row" style="gap:8px;align-items:flex-start"><textarea class="input" id="ftxt" rows="2" placeholder="Ex.: 4 colheres de arroz, 1 concha de feijão, 150g de frango e salada" style="padding:10px 12px;min-height:64px"></textarea><button class="iconbtn mic" data-act="voice" aria-label="Falar">${MIC_SVG}</button></div>
+  <button class="btn ghost" style="min-height:42px" data-act="ftparse">Analisar</button><div id="ftres"></div></div>
+ <p class="tiny muted" style="margin:12px 0 6px;font-weight:600">Ou escolha da lista</p>
  <input class="input" id="fq" type="search" placeholder="Buscar: banana, pão, frango, barrinha…" aria-label="Buscar alimento" style="margin-bottom:12px">
  <div id="flist">
   <h3 class="fh">Cardápio: ${esc(fMeal)}</h3>${[opts[mi],...opts.filter((_,i)=>i!==mi)].map(m=>item(m.n,pk(m),pp(m),'data-sug="1"')).join('')}
   <h3 class="fh">Frutas, lanches e extras</h3>${SNACKS.filter(okDiet).map(f=>item(f[0],f[1],f[2])).join('')}
   <h3 class="fh">Proteínas</h3>${PFOODS.filter(okDiet).map(f=>item(f[0],f[1],f[2])).join('')}
+  <h3 class="fh">Mais alimentos</h3>${FD.filter(f=>!f.t.some(t=>dietX().includes(t))).map(f=>item(f.n+' ('+f.u+')',f.kc,f.p)).join('')}
  </div>
  <p class="small muted" id="fnone" hidden>Nada encontrado. Adicione abaixo do seu jeito.</p>
  <form id="fForm" class="card" style="display:grid;gap:10px;margin-top:14px"><h3>Adicionar do meu jeito</h3>
@@ -1563,6 +1613,223 @@ function foodEdit(id){const f=dayFood().find(x=>String(x.id)===String(id));if(!f
  <form id="feForm" data-id="${f.id}" class="grid2" style="margin-top:12px"><input class="input" id="fe-kc" type="number" inputmode="numeric" value="${Math.round(f.kc)}" aria-label="Calorias"><input class="input" id="fe-p" type="number" inputmode="numeric" value="${Math.round(f.p)}" aria-label="Proteína"><button class="btn" style="grid-column:1/-1">Salvar valores</button></form>
  <button class="small" data-act="fdel" data-id="${f.id}" style="color:var(--coral);text-decoration:underline;min-height:44px;width:100%;margin-top:6px">Remover do dia</button>`);
 }
+
+/* ---------- Tratamento com GLP-1 ---------- */
+/* hl = meia-vida aproximada (horas); ka = absorção (1/h). Modelo simplificado só para visualização. */
+const DRUGS={
+ tirzepatida:{n:'Tirzepatida',hl:120,ka:.06,freq:7,doses:[2.5,5,7.5,10,12.5,15],brands:['Mounjaro','Zepbound','Tirzec','Tirzedral','Manipulada (frasco)']},
+ semaglutida:{n:'Semaglutida injetável',hl:168,ka:.05,freq:7,doses:[.25,.5,1,1.7,2,2.4],brands:['Ozempic','Wegovy','Ozivy','Manipulada (frasco)']},
+ semaoral:{n:'Semaglutida comprimido',hl:168,ka:.5,freq:1,doses:[3,7,14],brands:['Rybelsus']},
+ liraglutida:{n:'Liraglutida',hl:13,ka:.15,freq:1,doses:[.6,1.2,1.8,2.4,3],brands:['Saxenda','Victoza','Olire','Lirux','Manipulada (frasco)']},
+ outro:{n:'Outro GLP-1',hl:120,ka:.06,freq:7,doses:[],brands:['Outro']}};
+const SITES=['Abdômen esquerdo','Abdômen direito','Coxa esquerda','Coxa direita','Braço esquerdo','Braço direito'];
+const SYMS=['Náusea','Vômito','Refluxo ou azia','Prisão de ventre','Diarreia','Fadiga','Tontura','Dor de cabeça','Falta de apetite','Queda de cabelo','Dor abdominal','Arrotos'];
+const SEV=['','Leve','Moderado','Forte'];
+const SUPP_PRESETS=[['Creatina','08:00'],['Whey','16:00'],['Vitamina D','08:00'],['Multivitamínico','08:00'],['Ômega 3','12:00'],['Vitamina B12','08:00'],['Probiótico','08:00'],['Remédio','08:00']];
+const isoNow=()=>{const d=new Date();return keyOf(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+const dt=s=>new Date(s.length<=10?s+'T12:00':s);
+const fdt=s=>{const d=dt(s);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const medOn=()=>S.med&&S.med.on;
+const lastDose=()=>[...S.doses].sort((a,b)=>a.d<b.d?-1:1).pop();
+function nextDose(){const m=S.med,l=lastDose();if(!m)return null;const fq=+m.freq||7;let d;
+ if(l){d=dt(l.d);d.setDate(d.getDate()+fq)}else{d=dt(m.start||today());}
+ const[h,mi]=(m.time||'08:00').split(':');d.setHours(+h,+mi,0,0);return d}
+function medLevelAt(t){const m=S.med,D=DRUGS[m.drug]||DRUGS.outro,ke=Math.LN2/D.hl,ka=D.ka;let c=0;
+ for(const x of S.doses){const h=(t-dt(x.d))/36e5;if(h<0)continue;c+=x.mg*ka/(ka-ke)*(Math.exp(-ke*h)-Math.exp(-ka*h))}return c}
+function adherence(){const m=S.med;if(!m||S.doses.length<2)return null;const ds=[...S.doses].sort((a,b)=>a.d<b.d?-1:1),fq=+m.freq||7;
+ const span=(new Date()-dt(ds[0].d))/864e5,exp=Math.max(1,Math.floor(span/fq)+1);return Math.min(1,ds.length/exp)}
+function doseStreak(){const fq=+S.med.freq||7;const ds=[...S.doses].sort((a,b)=>a.d<b.d?1:-1);if(!ds.length)return 0;let n=1;
+ for(let i=0;i<ds.length-1;i++){const gap=(dt(ds[i].d)-dt(ds[i+1].d))/864e5;if(gap<=fq+1.5)n++;else break}return n}
+function suggestSite(){const used={};[...S.doses].sort((a,b)=>a.d<b.d?-1:1).forEach((x,i)=>{if(x.site!=null)used[x.site]=i});let best=0,bv=1e9;SITES.forEach((_,i)=>{const v=used[i]??-1;if(v<bv){bv=v;best=i}});return best}
+function medCard(full){if(!medOn())return'';const m=S.med,D=DRUGS[m.drug]||DRUGS.outro,nd=nextDose(),l=lastDose();
+ const hrs=(nd-new Date())/36e5,days=Math.ceil(hrs/24),fq=+m.freq||7,pc=Math.max(0,Math.min(1,1-hrs/(fq*24)));const R=42,C=2*Math.PI*R;
+ const lab=hrs<=0?'Hoje':hrs<24?(nd.getDate()===new Date().getDate()?'Hoje':'Amanhã'):days+'d';
+ return `<section class="card medc">
+  <div class="row between"><h2 class="row" style="gap:8px"><span class="med-ic">${SYR_SVG}</span>Aplicação</h2><span class="pill" style="background:color-mix(in srgb,var(--g) 15%,var(--card));color:var(--g2)">${esc(m.brand||D.n)}</span></div>
+  <div class="row" style="align-items:center;gap:14px;margin-top:6px"><div style="flex:1;display:grid;gap:8px">
+   <div><span class="tiny muted">Próxima dose</span><p style="font-weight:600">${nd.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')} às ${pad(nd.getHours())}:${pad(nd.getMinutes())}</p></div>
+   <div><span class="tiny muted">Última dose</span><p style="font-weight:600">${l?fmt(l.mg,l.mg%1?2:0).replace(/,?0+$/,'')+' mg · '+fdt(l.d):'Nenhuma registrada'}</p></div></div>
+   <div class="med-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${C*pc} ${C}" style="${hrs<=0?'stroke:var(--coral)':''}"/></svg><b>${lab}</b></div></div>
+  <div class="row wrapx" style="gap:8px"><button class="btn" style="min-height:44px;flex:1" data-act="dose">${ic('i-plus')}Registrar aplicação</button>${full?'':`<a class="chip" href="#tratamento">Ver tratamento</a>`}</div>
+ </section>`}
+const SYR_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4M17 7l3-3M19 9L9 19l-4 1 1-4L16 6zM14 8l2 2M11 11l2 2M8 14l2 2"/></svg>';
+function levelChart(){const box=$('#medchart');if(!box)return;const s=box.querySelector('svg'),W=box.clientWidth,H=box.clientHeight,pl=8,pr=8,pt=16,pb=26;
+ const now=new Date(),t0=new Date(now-28*864e5),t1=new Date(+now+7*864e5),N=140,pts=[];let mx=0;
+ // projeção: adiciona a próxima dose prevista (tracejado)
+ const nd=nextDose(),cur=(S.doses.length?lastDose().mg:+S.med.dose)||1;
+ for(let i=0;i<=N;i++){const t=new Date(+t0+(t1-t0)*i/N);let v=medLevelAt(t);if(t>now&&nd&&t>nd){const D=DRUGS[S.med.drug]||DRUGS.outro,ke=Math.LN2/D.hl,h=(t-nd)/36e5;v+=cur*D.ka/(D.ka-ke)*(Math.exp(-ke*h)-Math.exp(-D.ka*h))}pts.push([t,v]);mx=Math.max(mx,v)}
+ if(!mx){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="var(--mut)">Registre aplicações para ver o gráfico</text>`;return}
+ const X=t=>pl+(W-pl-pr)*((t-t0)/(t1-t0)),Y=v=>pt+(H-pt-pb)*(1-v/mx);
+ const past=pts.filter(p=>p[0]<=now),fut=pts.filter(p=>p[0]>=now);const path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ const area=path(past)+` L${X(now)} ${H-pb} L${X(t0)} ${H-pb}Z`;const nowPct=Math.round(medLevelAt(now)/mx*100);
+ s.innerHTML=`<defs><linearGradient id="mg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f8a5b" stop-opacity=".35"/><stop offset="1" stop-color="#1f8a5b" stop-opacity="0"/></linearGradient></defs>
+ <path d="${area}" fill="url(#mg2)"/><path d="${path(past)}" fill="none" stroke="#1f8a5b" stroke-width="3" stroke-linejoin="round"/><path d="${path(fut)}" fill="none" stroke="#1f8a5b" stroke-width="2.5" stroke-dasharray="5 6" opacity=".7"/>
+ ${S.doses.filter(x=>dt(x.d)>=t0).map(x=>`<circle cx="${X(dt(x.d))}" cy="${H-pb}" r="4" fill="var(--coral)"/>`).join('')}
+ <line x1="${X(now)}" x2="${X(now)}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".5"/><text x="${Math.min(W-40,X(now)+6)}" y="${pt+8}" font-size="12" font-weight="600" fill="var(--ink)">hoje · ${nowPct}%</text>
+ <text x="${pl}" y="${H-6}" font-size="11" fill="var(--mut)">4 semanas atrás</text><text x="${W-pr}" y="${H-6}" font-size="11" text-anchor="end" fill="var(--mut)">+7 dias</text>`}
+function bodyMap(sel,sug){const P=[[114,118],[86,118],[112,196],[88,196],[140,92],[60,92]];
+ return `<svg viewBox="0 0 200 270" class="bodymap" aria-label="Escolha o local da aplicação"><g fill="var(--card2)" stroke="var(--line)" stroke-width="2"><circle cx="100" cy="30" r="20"/><rect x="70" y="54" width="60" height="100" rx="24"/><rect x="44" y="60" width="22" height="84" rx="11"/><rect x="134" y="60" width="22" height="84" rx="11"/><rect x="74" y="146" width="24" height="110" rx="12"/><rect x="102" y="146" width="24" height="110" rx="12"/></g>
+ ${P.map(([x,y],i)=>`<g data-act="dsite" data-v="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="15" fill="${i===sel?'var(--g)':i===sug?'color-mix(in srgb,var(--lime) 70%,transparent)':'#ffffff'}" stroke="${i===sel?'var(--g)':'var(--mut)'}" stroke-width="2"/>${i===sel?`<path d="M${x-6} ${y} l4 4 l8 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}</g>`).join('')}</svg>`}
+let dsel={mg:null,site:null};
+function doseSheet(){const m=S.med,D=DRUGS[m.drug]||DRUGS.outro,sug=suggestSite();dsel={mg:+m.dose||D.doses[0]||null,site:sug};
+ const ds=[...new Set([...(D.doses||[]),+m.dose].filter(Boolean))].sort((a,b)=>a-b);
+ openSheet(`<h2 id="sheetTitle">Registrar aplicação</h2><p class="small muted" style="margin-bottom:12px">${esc(m.brand||D.n)}. Registre a dose que você aplicou, conforme a prescrição do seu médico.</p>
+ <form id="doseForm" style="display:grid;gap:14px">
+  <div class="grid2"><div class="field"><label for="ds-d">Data</label><input class="input" id="ds-d" type="date" value="${today()}" max="${today()}"></div><div class="field"><label for="ds-t">Hora</label><input class="input" id="ds-t" type="time" value="${pad(new Date().getHours())}:${pad(new Date().getMinutes())}"></div></div>
+  <div class="field"><label>Dose (mg)</label><div class="row wrapx" style="gap:6px" id="dsMg">${ds.map(x=>`<button type="button" class="chip" data-act="dmg" data-v="${x}" aria-pressed="${x===dsel.mg}">${String(x).replace('.',',')} mg</button>`).join('')}</div><input class="input" id="ds-mg" type="number" step="0.05" min="0.05" max="40" inputmode="decimal" value="${dsel.mg||''}" placeholder="Outra dose em mg" style="margin-top:6px"></div>
+  <div class="field"><label>Local da aplicação</label><p class="tiny muted">Sugestão de rodízio: <b id="dsSug">${SITES[sug]}</b> (o local menos usado recentemente)</p><div id="dsMap">${bodyMap(dsel.site,sug)}</div><p class="tiny muted" style="text-align:center;margin-top:-4px">Visão de frente: o lado esquerdo do corpo aparece à direita da figura</p><p class="small" style="text-align:center;font-weight:600" id="dsName">${SITES[dsel.site]}</p></div>
+  <div class="field"><label for="ds-n">Observação (opcional)</label><input class="input" id="ds-n" maxlength="80" placeholder="Ex.: troquei de caneta"></div>
+  <button class="btn" style="min-height:54px">${ic('i-check')}Salvar aplicação</button>
+ </form>`)}
+function medSetupSheet(){const m=S.med||{drug:'tirzepatida',brand:'Mounjaro',freq:7,dose:2.5,time:'08:00',form:'caneta',start:today(),conc:''};
+ openSheet(`<h2 id="sheetTitle">Meu tratamento</h2><p class="small muted" style="margin-bottom:12px">Para quem usa medicamento GLP-1 prescrito pelo médico. O Leve só organiza seus registros: não indica nem altera doses.</p>
+ <form id="medForm" style="display:grid;gap:14px">
+  <div class="field"><label for="md-drug">Substância</label><select class="input" id="md-drug">${Object.entries(DRUGS).map(([k,d])=>`<option value="${k}" ${m.drug===k?'selected':''}>${d.n}</option>`).join('')}</select></div>
+  <div class="field"><label for="md-brand">Nome do medicamento</label><input class="input" id="md-brand" list="mdBrands" value="${esc(m.brand||'')}" placeholder="Ex.: Mounjaro"><datalist id="mdBrands">${Object.values(DRUGS).flatMap(d=>d.brands).map(b=>`<option value="${b}">`).join('')}</datalist></div>
+  <div class="field"><label>Forma</label><div class="seg"><button type="button" data-act="mdform" data-v="caneta" aria-pressed="${m.form!=='frasco'}">Caneta</button><button type="button" data-act="mdform" data-v="frasco" aria-pressed="${m.form==='frasco'}">Frasco e seringa</button></div><input type="hidden" id="md-form" value="${m.form||'caneta'}"></div>
+  <div class="grid2"><div class="field"><label for="md-dose">Dose atual (mg)</label><input class="input" id="md-dose" type="number" step="0.05" min="0.05" max="40" inputmode="decimal" value="${m.dose||''}" required></div>
+  <div class="field"><label for="md-freq">A cada (dias)</label><input class="input" id="md-freq" type="number" min="1" max="30" inputmode="numeric" value="${m.freq||7}" required></div></div>
+  <div class="grid2"><div class="field"><label for="md-start">Próxima aplicação (data)</label><input class="input" id="md-start" type="date" value="${m.start||today()}"></div><div class="field"><label for="md-time">Horário</label><input class="input" id="md-time" type="time" value="${m.time||'08:00'}"></div></div>
+  <div class="field" id="mdConcF" ${m.form==='frasco'?'':'hidden'}><label for="md-conc">Concentração do frasco (mg/mL)</label><input class="input" id="md-conc" type="number" step="0.01" min="0.1" max="100" inputmode="decimal" value="${m.conc||''}" placeholder="Está no rótulo ou na receita"></div>
+  <p class="note">A data da próxima dose é calculada a partir da última aplicação registrada. Se o médico mudar a frequência, é só atualizar aqui.</p>
+  <button class="btn">Salvar</button>
+  ${S.med?`<button type="button" class="small" data-act="medoff" style="color:var(--coral);text-decoration:underline;min-height:44px">Desativar acompanhamento</button>`:''}
+ </form>`)}
+function calcSheet(){const m=S.med||{};
+ openSheet(`<h2 id="sheetTitle">Calculadora de volume</h2><p class="small muted" style="margin-bottom:12px">Para quem usa frasco e seringa de insulina U-100. Converte a dose <b>prescrita</b> em unidades (UI) da seringa. Não define nem sugere dose.</p>
+ <form id="calcForm" style="display:grid;gap:12px">
+  <div class="grid2"><div class="field"><label for="cc-d">Dose prescrita (mg)</label><input class="input" id="cc-d" type="number" step="0.01" min="0.01" inputmode="decimal" value="${m.dose||''}" required></div><div class="field"><label for="cc-c">Concentração (mg/mL)</label><input class="input" id="cc-c" type="number" step="0.01" min="0.01" inputmode="decimal" value="${m.conc||''}" required></div></div>
+  <button class="btn">Calcular</button></form><div id="calcOut"></div>
+ <div class="warn" style="margin-top:12px">Confira o resultado com o médico ou o farmacêutico antes de aplicar, principalmente ao trocar de frasco ou de concentração. Use somente seringa U-100 (1 mL = 100 UI).</div>`)}
+function calcShow(dose,conc){const ml=dose/conc,ui=ml*100,out=$('#calcOut');if(!out)return;
+ const ok=ui>0&&ui<=100;const mark=Math.min(100,ui);
+ out.innerHTML=`<div class="card" style="margin-top:12px;display:grid;gap:10px;text-align:center">
+  <span class="tiny muted">Puxe na seringa U-100</span><p class="big" style="font-size:44px">${fmt(ui,1)} UI</p><span class="small">= ${fmt(ml,3)} mL · ${fmt(dose,2)} mg ÷ ${fmt(conc,2)} mg/mL × 100</span>
+  <svg viewBox="0 0 320 60" style="width:100%"><rect x="20" y="18" width="260" height="24" rx="6" fill="var(--card2)" stroke="var(--line)" stroke-width="2"/><rect x="20" y="18" width="${2.6*mark}" height="24" rx="6" fill="#2b8fd6" opacity=".75"/><rect x="280" y="24" width="30" height="12" rx="3" fill="var(--line)"/>${[0,10,20,30,40,50,60,70,80,90,100].map(v=>`<line x1="${20+2.6*v}" x2="${20+2.6*v}" y1="${v%50?36:30}" y2="42" stroke="var(--ink)" stroke-width="1.2"/>${v%20===0?`<text x="${20+2.6*v}" y="14" font-size="10" text-anchor="middle" fill="var(--mut)">${v}</text>`:''}`).join('')}</svg>
+  ${ok?'':`<p class="small" style="color:var(--coral);font-weight:600">O volume passa de 1 mL (100 UI). Confira a dose e a concentração com seu médico.</p>`}</div>`}
+function symToday(){return S.sym.filter(x=>x.d===today())}
+function symPatterns(){if(!S.doses.length||!S.sym.length)return'';const ds=[...S.doses].map(x=>dt(x.d)).sort((a,b)=>a-b);const fq=Math.min(7,+S.med.freq||7),bins=Array(fq).fill(0),cnt=Array(fq).fill(0);
+ const days=new Set(S.sym.map(x=>x.d));days.forEach(k=>{const t=dt(k);const prev=ds.filter(x=>x<=t).pop();if(!prev)return;const i=Math.floor((t-prev)/864e5);if(i<fq){bins[i]+=S.sym.filter(x=>x.d===k).reduce((a,x)=>a+x.s,0);cnt[i]++}});
+ const mx=Math.max(1,...bins);if(!bins.some(Boolean))return'';const top=bins.indexOf(Math.max(...bins));
+ return `<div style="margin-top:12px"><p class="tiny muted" style="margin-bottom:6px">Intensidade dos sintomas por dia após a aplicação</p><div class="mbars" style="grid-template-columns:repeat(${fq},minmax(0,1fr))">${bins.map((b,i)=>`<div><div class="mb"><i style="height:${b?Math.max(8,b/mx*100):0}%;background:#e0457b"></i></div><span class="tiny muted">${i===0?'Dia':'+'+i}</span></div>`).join('')}</div>
+ <p class="small" style="margin-top:8px">Seus sintomas costumam ser mais fortes <b>${top===0?'no dia da aplicação':top+(top===1?' dia':' dias')+' depois'}</b>. Leve essa informação para a consulta.</p></div>`}
+function suppCard(){if(!S.supps.length)return'';const d=day(),done=d.supp||[];
+ return `<section class="card"><div class="row between"><h2>Suplementos e remédios</h2><button class="chip" data-act="supp">${ic('i-plus')}Editar</button></div>
+  <div class="rit-list" style="margin-top:10px">${[...S.supps].sort((a,b)=>a.t<b.t?-1:1).map(x=>`<button class="supp ${done.includes(x.id)?'on':''}" data-act="suppck" data-id="${x.id}"><span class="rit-c">${ic('i-check')}</span><span style="flex:1;text-align:left">${esc(x.n)}${x.q?` <span class="tiny muted">${esc(x.q)}</span>`:''}</span><span class="tiny muted">${esc(x.t)}</span></button>`).join('')}</div></section>`}
+function suppSheet(){openSheet(`<h2 id="sheetTitle">Suplementos e remédios</h2><p class="small muted" style="margin-bottom:12px">Receba um lembrete no horário e marque quando tomar.</p>
+ <div class="card" style="padding-top:4px;padding-bottom:4px">${S.supps.map(x=>`<div class="row between" style="padding:10px 0;border-top:1px solid var(--line)"><span>${esc(x.n)} <span class="tiny muted">${esc(x.q||'')} · ${esc(x.t)}</span></span><button class="tiny" style="color:var(--coral);text-decoration:underline;min-height:40px" data-act="suppdel" data-id="${x.id}">remover</button></div>`).join('')||'<p class="small muted" style="padding:12px 0">Nenhum ainda.</p>'}</div>
+ <p class="tiny muted" style="margin:12px 0 6px;font-weight:600">Atalhos</p><div class="row wrapx" style="gap:6px">${SUPP_PRESETS.map(([n,t])=>`<button class="chip" data-act="supppre" data-n="${n}" data-t="${t}">${n}</button>`).join('')}</div>
+ <form id="suppForm" style="display:grid;gap:10px;margin-top:12px"><input class="input" id="sp-n" maxlength="40" placeholder="Nome (ex.: Creatina)" required><div class="grid2"><input class="input" id="sp-q" maxlength="30" placeholder="Quantidade (ex.: 5 g)"><input class="input" id="sp-t" type="time" value="08:00"></div><button class="btn">Adicionar</button></form>`)}
+function vTratamento(){
+ if(!medOn())return `<div class="wrap view"><a href="#progresso" class="small" style="color:var(--g2);font-weight:600">‹ Voltar</a><section class="card" style="display:grid;gap:12px;text-align:center"><div class="nbell" style="background:var(--g);color:#fff">${SYR_SVG}</div><h1>Acompanhe seu tratamento</h1><p class="muted">Usa caneta ou medicamento GLP-1 (tirzepatida, semaglutida ou liraglutida)? Organize aplicações, rodízio dos locais, sintomas e leve um relatório para a consulta.</p><button class="btn" data-act="medsetup">Começar</button><p class="note">O Leve não tem vínculo com fabricantes. As marcas citadas pertencem aos seus donos.</p></section></div>`;
+ const m=S.med,D=DRUGS[m.drug]||DRUGS.outro,ad=adherence(),sk=doseStreak(),st=symToday(),ds=[...S.doses].sort((a,b)=>a.d<b.d?1:-1);
+ return `<div class="wrap view">
+  <div class="row between"><div><h1>Tratamento</h1><p class="muted small" style="margin-top:4px">${esc(m.brand||D.n)} · ${D.n} · a cada ${m.freq} ${+m.freq===1?'dia':'dias'}</p></div><button class="iconbtn" data-act="medsetup" aria-label="Configurar">${ic('i-user')}</button></div>
+  ${medCard(1)}
+  <div class="grid2"><div class="card"><span class="tiny muted">Aplicações seguidas</span><p class="big" style="font-size:30px">${sk}</p></div><div class="card"><span class="tiny muted">Adesão</span><p class="big" style="font-size:30px">${ad==null?'—':Math.round(ad*100)+'%'}</p></div></div>
+  <section class="card"><h2>Nível estimado no corpo</h2><p class="tiny muted">Modelo simplificado com a meia-vida média da substância. Serve só para visualizar o ciclo da semana, não é exame.</p><div class="fig" id="medchart" style="height:200px;margin-top:8px"><svg></svg></div></section>
+  <section class="card"><div class="row between"><h2>Sintomas de hoje</h2><span class="pill">${st.length?st.length+' registrado'+(st.length>1?'s':''):'nenhum'}</span></div>
+   <p class="tiny muted" style="margin:4px 0 10px">Toque para marcar e toque de novo para mudar a intensidade: leve, moderado ou forte.</p>
+   <div class="row wrapx" style="gap:6px">${SYMS.map(k=>{const x=st.find(y=>y.k===k);return `<button class="chip sym s${x?x.s:0}" data-act="sym" data-v="${k}">${k}${x?' · '+SEV[x.s]:''}</button>`}).join('')}</div>
+   ${symPatterns()}
+   <p class="note" style="margin-top:10px">Procure atendimento se tiver vômitos que não param, dor abdominal forte e persistente, sinais de desidratação ou reação alérgica.</p></section>
+  ${suppCard()||`<button class="card row" data-act="supp" style="width:100%;text-align:left"><span class="sos-ic" style="background:#2b8fd6;color:#fff">${ic('i-bell')}</span><span style="flex:1"><h3>Suplementos e remédios</h3><span class="small muted">Lembretes de creatina, whey, vitaminas e outros</span></span></button>`}
+  ${m.form==='frasco'?`<button class="card row" data-act="calc" style="width:100%;text-align:left"><span class="sos-ic" style="background:var(--amber);color:#0f2a1e">${SYR_SVG}</span><span style="flex:1"><h3>Calculadora de volume</h3><span class="small muted">Quantas UI puxar na seringa para a dose prescrita</span></span></button>`:''}
+  <section class="card"><h2>Histórico de aplicações</h2>${ds.length?ds.slice(0,10).map(x=>`<div class="wlog"><span>${fdt(x.d)} <span class="tiny muted">${x.site!=null?SITES[x.site]:''}</span></span><span><b>${String(x.mg).replace('.',',')} mg</b> <button class="tiny muted" data-act="dosedel" data-id="${x.id}" style="text-decoration:underline;margin-left:6px">×</button></span></div>`).join(''):'<p class="small muted" style="margin-top:8px">Nenhuma aplicação registrada ainda.</p>'}</section>
+  <section class="card"><h2>Dicas para o tratamento</h2><ul class="gtips" style="margin-top:8px"><li>Bata a meta de proteína todo dia: ela protege a massa magra enquanto você emagrece.</li><li>Com pouca fome, prefira porções pequenas e comece pela proteína.</li><li>Beba água ao longo do dia; náusea e prisão de ventre pioram com desidratação.</li><li>Faça treino de força 2 a 3 vezes por semana.</li><li>Evite frituras e refeições muito gordurosas perto da aplicação se tiver náusea.</li></ul></section>
+  <button class="btn ghost full" data-act="pdf">${ic('i-down')}Relatório para a consulta (PDF)</button>
+  <p class="note">O Leve é uma ferramenta de acompanhamento e educação. Não substitui a orientação do seu médico. Marcas citadas pertencem aos seus titulares, sem vínculo com o app.</p>
+ </div>`}
+
+/* ---------- Base de alimentos (porção · kcal, proteína, carboidrato, gordura, fibra) ---------- */
+const FOODDB=[
+ ['Arroz branco','4 colheres (100 g)',100,130,2.5,28,.3,.4,['arroz'],['g0']],['Arroz integral','4 colheres (100 g)',100,124,2.6,26,1,2.7,['arroz integral'],[]],
+ ['Feijão','1 concha (100 g)',100,76,4.8,13.6,.5,8.5,['feijão','feijao'],[]],['Lentilha','1 concha (100 g)',100,93,6.3,16.3,.5,7.9,['lentilha'],[]],['Grão-de-bico','1/2 xícara (100 g)',100,164,8.9,27,2.6,7.6,['grão-de-bico','grao de bico','grão de bico'],[]],
+ ['Frango grelhado','1 filé (100 g)',100,159,32,0,2.5,0,['frango','peito de frango','filé de frango','file de frango'],['c']],['Frango assado (coxa)','1 pedaço (100 g)',100,215,26,0,12,0,['coxa','sobrecoxa','frango assado'],['c']],
+ ['Carne moída','3 colheres (100 g)',100,212,26.7,0,10.9,0,['carne moída','carne moida'],['c']],['Bife','1 bife (100 g)',100,219,32,0,9,0,['bife','carne','alcatra','patinho','contrafilé'],['c']],
+ ['Peixe grelhado','1 filé (100 g)',100,128,26,0,2.7,0,['peixe','tilápia','tilapia','merluza','salmão'],['f']],['Atum em lata','1/2 lata (60 g)',60,70,15,0,1,0,['atum'],['f']],['Sardinha em lata','1/2 lata (60 g)',60,110,13,0,6,0,['sardinha'],['f']],
+ ['Ovo cozido','1 unidade',50,72,6.3,.4,5,0,['ovo','ovos','ovo cozido'],['o']],['Ovo frito','1 unidade',50,90,6.3,.4,7,0,['ovo frito'],['o']],['Omelete','2 ovos',100,180,13,1,14,0,['omelete','omelette','ovos mexidos'],['o']],
+ ['Pão francês','1 unidade',50,150,4,29,1.5,1.2,['pão francês','pao frances','pãozinho','paozinho','pão','pao'],['g']],['Pão integral','2 fatias',50,125,5,22,1.7,3.4,['pão integral','pao integral'],['g']],['Pão de queijo','1 unidade',30,105,1.5,13,5,.3,['pão de queijo','pao de queijo'],['l','o']],
+ ['Tapioca','1 média',60,200,0,50,0,0,['tapioca'],[]],['Cuscuz','1 xícara (100 g)',100,113,2.2,25,.7,2.1,['cuscuz'],[]],['Macarrão','1 prato (200 g)',200,260,9,52,1.6,3,['macarrão','macarrao','massa','espaguete','miojo'],['g']],
+ ['Batata cozida','1 média',150,78,1.8,18,.1,1.8,['batata'],[]],['Batata-doce','1 média',150,116,1.4,28,.1,3.3,['batata doce','batata-doce'],[]],['Mandioca','1 pedaço (100 g)',100,125,.6,30,.3,1.6,['mandioca','aipim','macaxeira'],[]],
+ ['Batata frita','1 porção (100 g)',100,312,3.4,41,15,3.8,['batata frita','fritas'],[]],['Salada de folhas','1 prato',100,30,1.5,5,.3,2.5,['salada','alface','folhas','rúcula'],[]],['Legumes cozidos','1 xícara',120,60,2.5,12,.3,4,['legumes','brócolis','brocolis','cenoura','abobrinha','chuchu','vagem'],[]],
+ ['Sopa de legumes','1 prato',350,150,8,20,4,4,['sopa','caldo'],[]],['Banana','1 unidade',100,90,1.1,23,.3,2.6,['banana'],[]],['Maçã','1 unidade',130,70,.4,19,.2,2.4,['maçã','maca'],[]],['Laranja','1 unidade',150,60,1.2,15,.2,3,['laranja','mexerica','tangerina'],[]],
+ ['Mamão','1 fatia',150,55,.8,14,.2,2.5,['mamão','mamao','papaia'],[]],['Uva','1 xícara',150,100,1,27,.2,1.4,['uva','uvas'],[]],['Melancia','1 fatia',200,50,1,12,.2,.6,['melancia','melão','melao'],[]],['Morango','1 xícara',150,50,1,12,.5,3,['morango','morangos'],[]],['Abacate','1/2 unidade',100,160,2,8.5,14.7,6.7,['abacate'],[]],
+ ['Iogurte natural','1 pote (170 g)',170,100,7,8,5,0,['iogurte'],['l']],['Leite','1 copo (200 ml)',200,120,6.4,9.4,6.4,0,['leite'],['l']],['Café com leite','1 xícara',200,90,4,8,4,0,['café com leite','cafe com leite','pingado'],['l']],['Café preto','1 xícara',100,5,0,0,0,0,['café','cafe'],[]],
+ ['Queijo branco','2 fatias',40,100,7,1.3,8,0,['queijo','queijo branco','queijo minas'],['l']],['Muçarela','2 fatias',30,90,6.6,1,7,0,['muçarela','mussarela','mozarela'],['l']],['Requeijão','1 colher',30,75,2.5,1,7,0,['requeijão','requeijao'],['l']],['Manteiga','1 colher de chá',10,72,0,0,8,0,['manteiga','margarina'],['l']],
+ ['Pasta de amendoim','1 colher',15,95,4,3,8,1.2,['pasta de amendoim','amendoim'],[]],['Castanhas','1 punhado',30,180,4,7,16,2,['castanha','castanhas','nozes','amêndoas'],[]],['Aveia','2 colheres',30,115,4.4,20,2.2,2.8,['aveia'],['g']],['Granola','3 colheres',30,130,3,20,4.5,2,['granola'],['g']],
+ ['Whey protein','1 dose',30,120,24,3,1.5,0,['whey','proteína em pó','proteina em po','shake'],['l']],['Barrinha de cereal','1 unidade',25,90,1,16,2.5,1,['barrinha de cereal','barra de cereal'],['g']],['Barrinha de proteína','1 unidade',50,200,15,20,7,3,['barrinha de proteína','barrinha de proteina','barrinha','barra de proteína'],['l']],
+ ['Chocolate','1 quadradinho (25 g)',25,135,2,15,8,1,['chocolate','bombom'],['l']],['Biscoito recheado','3 unidades',40,150,2,22,6,.6,['biscoito recheado','bolacha recheada','bolacha','biscoito'],['g']],['Biscoito de água e sal','4 unidades',30,120,2.5,19,3.8,.8,['água e sal','agua e sal','cream cracker'],['g']],
+ ['Bolo','1 fatia',60,230,3,35,9,.6,['bolo'],['g','o','l']],['Pizza','1 fatia',100,280,12,30,12,2,['pizza'],['g','l']],['Hambúrguer','1 lanche',200,500,25,40,25,2,['hambúrguer','hamburguer','x-burguer','x burguer','lanche','sanduíche','sanduiche'],['g','c','l']],
+ ['Cachorro-quente','1 unidade',150,350,12,40,15,2,['cachorro quente','cachorro-quente','hot dog'],['g','c']],['Salgado frito','1 unidade',100,300,7,30,17,1.5,['coxinha','salgado','pastel','risole','kibe','quibe'],['g']],['Esfirra','1 unidade',80,230,9,30,8,1.5,['esfirra','esfiha'],['g','c']],
+ ['Açaí','1 copo (300 ml)',300,400,4,60,15,6,['açaí','acai'],[]],['Sorvete','1 bola',60,130,2,16,7,0,['sorvete','picolé'],['l']],['Refrigerante','1 lata',350,140,0,35,0,0,['refrigerante','refri','coca','guaraná','guarana'],[]],['Refrigerante zero','1 lata',350,2,0,0,0,0,['zero','coca zero','diet'],[]],
+ ['Suco natural','1 copo',250,110,1,26,.3,.5,['suco'],[]],['Cerveja','1 lata',350,150,1,13,0,0,['cerveja','chopp','chope'],['g']],['Vinho','1 taça',150,125,0,4,0,0,['vinho'],[]],
+ ['Feijoada','1 concha',150,220,14,15,12,6,['feijoada'],['c']],['Farofa','2 colheres',30,110,1,15,5,1.2,['farofa'],[]],['Strogonoff','1 concha',150,250,20,6,16,.5,['strogonoff','estrogonofe'],['c','l']],['Lasanha','1 pedaço',250,420,22,35,21,2.5,['lasanha'],['g','c','l']],
+ ['Prato feito','1 prato (arroz, feijão, carne e salada)',450,650,35,75,20,10,['prato feito','pf','marmita','almoço completo'],['c']],['Tofu','100 g',100,120,12,2,7,1,['tofu'],[]],['Proteína de soja','1/2 xícara',100,110,13,8,.5,4,['proteína de soja','proteina de soja','pts'],[]],
+ ['Pipoca','2 xícaras',25,130,4,25,2,4,['pipoca'],[]],['Mel','1 colher',20,60,0,16,0,0,['mel'],[]],['Granola com iogurte','1 pote',200,250,10,35,8,3,['iogurte com granola'],['l','g']]];
+const FD=FOODDB.map(([n,u,gr,kc,p,c,f,fb,al,t])=>({n,u,gr,kc,p,c,f,fb,al:[n.toLowerCase(),...al],t:t.filter(x=>x!=='g0')}));
+const NUMW={'meio':.5,'meia':.5,'um':1,'uma':1,'dois':2,'duas':2,'três':3,'tres':3,'quatro':4,'cinco':5,'seis':6};
+const COMPOUND=FD.flatMap(f=>f.al).filter(a=>/ (com|e) /.test(a)).sort((a,b)=>b.length-a.length);
+function parseFoods(txt){const out=[];let t0=txt.toLowerCase();COMPOUND.forEach(a=>{t0=t0.split(a).join(a.replace(/ /g,'_'))});t0.replace(/\s+e\s+/g,',').replace(/\s+com\s+/g,',').split(/[,;+\n]|\bmais\b/).map(x=>x.replace(/_/g,' ').trim()).filter(Boolean).forEach(part=>{
+ let best=null,bl=0;FD.forEach(f=>f.al.forEach(a=>{if(part.includes(a)&&a.length>bl){best=f;bl=a.length}}));if(!best)return out.push({raw:part});
+ let q=1;const g=part.match(/(\d+[.,]?\d*)\s*(g|gr|gramas|ml)\b/);const n=part.match(/(^|\s)(\d+[.,]?\d*)(?!\s*(g|gr|gramas|ml)\b)/);const w=part.split(/\s+/).find(x=>NUMW[x]!=null);
+ let num=n?parseFloat(n[2].replace(',','.')):w?NUMW[w]:null;
+ const UF=[['colher',25],['concha',100],['xícara',160],['xicara',160],['copo',200],['fatia',30],['pedaço',100],['pedaco',100],['lata',350],['pote',170],['punhado',30],['dose',30],['bola',60],['taça',150],['prato',300],['unidade',null],['un ',null]];
+ const uf=UF.find(([k])=>part.includes(k));
+ if(g)q=parseFloat(g[1].replace(',','.'))/best.gr;
+ else if(num!=null&&uf){const ul=best.u.toLowerCase(),pm=ul.match(/^(\d+\/\d+|\d+[.,]?\d*)/),pn=pm?(pm[1].includes('/')?(+pm[1].split('/')[0])/(+pm[1].split('/')[1]):parseFloat(pm[1].replace(',','.'))):1;
+  if(ul.includes(uf[0].slice(0,5)))q=num/pn;else if(uf[1])q=num*uf[1]/best.gr;else q=num}
+ else if(num!=null)q=num;
+ if(/\bprato\b|\bporção\b|\bporcao\b/.test(part)&&!g&&best.gr<200)q*=2;q=Math.max(.25,Math.min(10,q));out.push({f:best,q})});return out}
+function macroEst(kc,p,ings=[]){const s=ings.join(' ').toLowerCase();let fb=0;
+ if(/feijão|lentilha|grão|ervilha/.test(s))fb+=6;fb+=ings.filter(i=>VEGS.includes(i)||/legume|verdura|brócolis|couve|espinafre|abobrinha|abóbora/.test(i.toLowerCase())).length*2;fb+=ings.filter(i=>FRUITS.includes(i)).length*2.5;if(/integral|aveia|batata-doce|chia|linhaça|quinoa/.test(s))fb+=3;
+ const f=Math.round(kc*.28/9*10)/10,c=Math.max(0,Math.round((kc-4*p-9*f)/4));return{c,f,fb:Math.min(18,Math.round(fb))}}
+function macroOfName(n,kc,p){const f=FD.find(x=>x.n.toLowerCase()===n.toLowerCase()||x.al.some(a=>n.toLowerCase().startsWith(a)));if(f&&Math.abs(f.kc-kc)<kc*.5+20){const r=kc/f.kc||1;return{c:Math.round(f.c*r),f:Math.round(f.f*r*10)/10,fb:Math.round(f.fb*r*10)/10}}return macroEst(kc,p)}
+const dayMac=(k=today())=>dayFood(k).reduce((a,x)=>{const m=x.c==null?macroOfName(x.n,x.kc,x.p):x;a.c+=m.c||0;a.f+=m.f||0;a.fb+=m.fb||0;return a},{c:0,f:0,fb:0});
+function macroTargets(){const c=calc();const f=Math.round(c.kcal*.28/9),cb=Math.max(50,Math.round((c.kcal-c.prot*4-f*9)/4));return{c:cb,f,fb:S.profile.sex==='m'?30:25}}
+let recog=null;
+function voiceStart(btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Seu navegador não tem reconhecimento de voz. Digite o que comeu.');
+ if(recog){recog.stop();return}recog=new SR();recog.lang='pt-BR';recog.interimResults=true;recog.continuous=false;const ta=$('#ftxt');const base=ta.value?ta.value+', ':'';btn.classList.add('rec');
+ recog.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t};recog.onend=()=>{btn.classList.remove('rec');recog=null;if(ta.value.trim())textPreview()};recog.onerror=()=>{btn.classList.remove('rec');recog=null;toast('Não consegui ouvir. Tente de novo ou digite.')};recog.start()}
+let tParsed=[];
+function textPreview(){const ta=$('#ftxt');if(!ta)return;tParsed=parseFoods(ta.value);renderParsed()}
+function renderParsed(){const out=$('#ftres');if(!out)return;
+ if(!tParsed.length){out.innerHTML='';return}
+ out.innerHTML=`<div class="card" style="display:grid;gap:8px;margin-top:10px">${tParsed.map((x,i)=>x.f?`<div class="trow"><span style="flex:1"><b>${esc(x.f.n)}</b> <span class="tiny muted">${fmt(x.q,x.q%1?1:0)} × ${esc(x.f.u)}</span><br><span class="tiny muted">${Math.round(x.f.kc*x.q)} kcal · P ${Math.round(x.f.p*x.q)} g · C ${Math.round(x.f.c*x.q)} g · G ${Math.round(x.f.f*x.q)} g</span></span><span class="row" style="gap:4px"><button class="iconbtn sm" data-act="tq" data-i="${i}" data-v="-0.5" aria-label="Menos">−</button><button class="iconbtn sm" data-act="tq" data-i="${i}" data-v="0.5" aria-label="Mais">+</button></span></div>`:`<div class="trow"><span class="small muted">Não reconheci “${esc(x.raw)}”. Use a busca abaixo ou “Adicionar do meu jeito”.</span></div>`).join('')}
+  ${tParsed.some(x=>x.f)?`<div class="row between small"><b>Total</b><b>${Math.round(tParsed.filter(x=>x.f).reduce((a,x)=>a+x.f.kc*x.q,0))} kcal</b></div><button class="btn" data-act="taddall">${ic('i-check')}Adicionar em ${esc(fMeal)}</button>`:''}</div>`}
+
+/* ---------- Medidas completas ---------- */
+const MEAS=[['ne','Pescoço'],['pt','Peito'],['c','Cintura'],['ab','Abdômen'],['q','Quadril'],['be','Braço esquerdo'],['bd','Braço direito'],['ce','Coxa esquerda'],['cd','Coxa direita'],['pae','Panturrilha esquerda'],['pad','Panturrilha direita']];
+function projection(){const p=S.profile,o=objOf(p);if(o!=='perder'&&o!=='ganhar')return null;const lim=addDays(today(),-90);const ws=[...S.weights].filter(x=>x.d>=lim).sort((a,b)=>a.d<b.d?-1:1);if(ws.length<3)return{msg:'Registre o peso em pelo menos 3 semanas diferentes para ver a projeção.'};
+ const t0=dt(ws[0].d),xs=ws.map(x=>(dt(x.d)-t0)/864e5),ys=ws.map(x=>x.w);if(xs[xs.length-1]<10)return{msg:'Continue registrando: com 2 semanas de dados a projeção fica confiável.'};
+ const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});const sl=sxy/sxx;
+ const cur=curW(),need=p.goal-cur;if(Math.abs(need)<.2)return{msg:'Você chegou na meta! Que conquista.'};if(!sl||Math.sign(sl)!==Math.sign(need))return{msg:'No ritmo das últimas semanas o peso não está indo em direção à meta. Revise a rotina com calma: constância vence.',sl};
+ const days=need/sl,d=new Date();d.setDate(d.getDate()+Math.round(days));return{date:d,sl,msg:`No ritmo atual (${fmt(Math.abs(sl*7),2)} kg por semana), você chega a ${fmt(p.goal)} kg por volta de <b>${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b>.`}}
+
+/* ---------- Relatório para a consulta ---------- */
+function reportPrint(){const p=S.profile,c=calc(),ws=[...S.weights].sort((a,b)=>a.d<b.d?-1:1),since=addDays(today(),-30);
+ const ks=[...Array(30)].map((_,i)=>addDays(today(),-29+i)),kd=ks.filter(k=>dayFood(k).length);
+ const avg=(arr)=>arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:0;
+ const ms=[...S.meas].sort((a,b)=>a.d<b.d?-1:1),m0=ms[0],m1=ms[ms.length-1];
+ const symC={};S.sym.filter(x=>x.d>=since).forEach(x=>{symC[x.k]=symC[x.k]||{n:0,s:0};symC[x.k].n++;symC[x.k].s=Math.max(symC[x.k].s,x.s)});
+ const ds=[...S.doses].sort((a,b)=>a.d<b.d?1:-1).slice(0,12);const D=S.med?DRUGS[S.med.drug]||DRUGS.outro:null;
+ const wpts=ws.slice(-20),wmin=Math.min(...wpts.map(x=>x.w),p.goal)-1,wmax=Math.max(...wpts.map(x=>x.w))+1;
+ const spark=wpts.length>1?`<svg viewBox="0 0 600 140" style="width:100%;height:140px"><polyline fill="none" stroke="#1f8a5b" stroke-width="3" points="${wpts.map((x,i)=>`${10+i*580/(wpts.length-1)},${10+120*(1-(x.w-wmin)/(wmax-wmin))}`).join(' ')}"/><line x1="10" x2="590" y1="${10+120*(1-(p.goal-wmin)/(wmax-wmin))}" y2="${10+120*(1-(p.goal-wmin)/(wmax-wmin))}" stroke="#ff6b4a" stroke-dasharray="6 6"/></svg>`:'';
+ const box=$('#printArea');box.innerHTML=`<div class="rp">
+ <div class="rp-h"><div><h1>Relatório de acompanhamento</h1><p>${esc(p.name)} · ${p.age} anos · ${p.h} cm · gerado em ${new Date().toLocaleDateString('pt-BR')} pelo app Leve</p></div><div class="rp-logo">Leve</div></div>
+ <h2>Resumo</h2><table><tr><th>Objetivo</th><td>${OBJ[c.obj].n}</td><th>IMC atual</th><td>${fmt(c.bmi)} (${bmiLabel(c.bmi)})</td></tr>
+ <tr><th>Peso inicial</th><td>${fmt(p.w)} kg</td><th>Peso atual</th><td>${fmt(c.w)} kg (${c.w-p.w>0?'+':''}${fmt(c.w-p.w)} kg)</td></tr>
+ <tr><th>Meta</th><td>${fmt(p.goal)} kg</td><th>Referência diária</th><td>${c.kcal.toLocaleString('pt-BR')} kcal · ${c.prot} g de proteína</td></tr></table>
+ ${spark?`<h2>Evolução do peso</h2>${spark}<table><tr>${wpts.slice(-8).map(x=>`<td>${new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}<br><b>${fmt(x.w)} kg</b></td>`).join('')}</tr></table>`:''}
+ ${S.med?`<h2>Tratamento</h2><p>${esc(S.med.brand||D.n)} (${D.n}) · dose atual ${String(S.med.dose).replace('.',',')} mg a cada ${S.med.freq} dia(s)${adherence()!=null?' · adesão estimada '+Math.round(adherence()*100)+'%':''}</p>
+ <table><tr><th>Data</th><th>Dose</th><th>Local</th><th>Obs.</th></tr>${ds.map(x=>`<tr><td>${fdt(x.d)}</td><td>${String(x.mg).replace('.',',')} mg</td><td>${x.site!=null?SITES[x.site]:'—'}</td><td>${esc(x.note||'')}</td></tr>`).join('')||'<tr><td colspan="4">Sem registros</td></tr>'}</table>`:''}
+ <h2>Sintomas (últimos 30 dias)</h2>${Object.keys(symC).length?`<table><tr><th>Sintoma</th><th>Dias</th><th>Maior intensidade</th></tr>${Object.entries(symC).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${k}</td><td>${v.n}</td><td>${SEV[v.s]}</td></tr>`).join('')}</table>`:'<p>Nenhum sintoma registrado.</p>'}
+ ${m1?`<h2>Medidas (cm)</h2><table><tr><th>Medida</th><th>${new Date(m0.d+'T12:00').toLocaleDateString('pt-BR')}</th><th>${new Date(m1.d+'T12:00').toLocaleDateString('pt-BR')}</th><th>Diferença</th></tr>${MEAS.filter(([k])=>m1[k]||m0[k]).map(([k,n])=>`<tr><td>${n}</td><td>${m0[k]?fmt(m0[k],1):'—'}</td><td>${m1[k]?fmt(m1[k],1):'—'}</td><td>${m0[k]&&m1[k]&&m0!==m1?(m1[k]-m0[k]>0?'+':'')+fmt(m1[k]-m0[k],1):'—'}</td></tr>`).join('')}</table>`:''}
+ <h2>Hábitos (últimos 30 dias)</h2><table><tr><th>Dias com refeições registradas</th><td>${kd.length}</td><th>Média de calorias</th><td>${kd.length?Math.round(avg(kd.map(dayKcal))).toLocaleString('pt-BR')+' kcal':'—'}</td></tr>
+ <tr><th>Média de proteína</th><td>${kd.length?Math.round(avg(kd.map(dayProt)))+' g':'—'}</td><th>Água (média)</th><td>${fmt(avg(ks.map(k=>(S.days[k]||{}).water||0))/1000,1)} L/dia</td></tr>
+ <tr><th>Movimento (30 dias)</th><td>${ks.reduce((a,k)=>a+dayMin(k),0)} min</td><th>Treinos em casa</th><td>${S.moves.filter(m=>m.w&&m.d>=since).length}</td></tr></table>
+ <p class="rp-f">Registros feitos pelo próprio paciente no app Leve. Valores de calorias e nível do medicamento são estimativas. Este relatório não substitui avaliação profissional.</p></div>`;
+ setTimeout(()=>{try{window.print()}catch(e){toast('Use o menu do navegador para imprimir ou salvar em PDF')}},300)}
 
 /* ---------- Relatório da semana ---------- */
 let repOff=0;
@@ -1958,7 +2225,7 @@ function drawChart(){
 }
 
 /* ---------- Roteador ---------- */
-const VIEWS={hoje:vHoje,rotina:vRotina,comida:vComida,progresso:vProgresso,dicas:vDicas};
+const VIEWS={hoje:vHoje,rotina:vRotina,comida:vComida,progresso:vProgresso,dicas:vDicas,tratamento:vTratamento};
 let cur='';
 function render(keepScroll){
  const pb=$('#pbtn');if(pb)pb.innerHTML=S.profile?avatar(S.profile.name):'<svg><use href="#i-user"/></svg>';
@@ -1973,6 +2240,7 @@ function render(keepScroll){
  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+r?'page':'false'));
  if(ro)ro.disconnect();
  const box=$('#wchart');if(box){ro=new ResizeObserver(drawChart);ro.observe(box)}
+ const mcb=$('#medchart');if(mcb){if(window._ro2)_ro2.disconnect();window._ro2=new ResizeObserver(levelChart);_ro2.observe(mcb)}
  runCounts();
  if($('#photos'))fillPhotos();
 }
@@ -2010,6 +2278,7 @@ function onboarding(){
  if(st===3)h=`${dots}<h1>Qual é o seu objetivo?</h1>
   <div style="display:grid;gap:8px">${Object.entries(OBJ).map(([k,o])=>`<button class="opt objopt" data-act="ob-obj" data-v="${k}" aria-pressed="${ob.obj===k}"><span class="sos-ic" style="background:var(--g);color:#fff;width:42px;height:42px">${ic(o.ic)}</span><span><b>${o.n}</b><span class="small muted">${o.d}</span></span></button>`).join('')}</div>
   <div class="field"><label>Alguma preferência ou restrição?</label><div class="row wrapx" style="gap:8px">${DIETS.map(d=>`<button class="chip" data-act="ob-diet" data-v="${d.id}" aria-pressed="${ob.diet.includes(d.id)}">${d.n}</button>`).join('')}</div><span class="note">Opcional. Os cardápios mostram só o que combina com você.</span></div>
+  <div class="field"><label>Faz tratamento com medicamento para emagrecer?</label><button class="chip" data-act="ob-glp" aria-pressed="${!!ob.glp}">${SYR_SVG}Uso caneta ou comprimido GLP-1</button><span class="note">Se sim, o Leve ajuda a organizar aplicações e sintomas.</span></div>
   <div class="row"><button class="btn ghost" data-act="ob-back">Voltar</button><button class="btn" style="flex:1" data-act="ob-next">Continuar</button></div>`;
  if(st===4){const hm=ob.h/100,need=ob.obj==='perder'||ob.obj==='ganhar';h=`${dots}<h1>${need?'Sua meta e rotina':'Sua rotina'}</h1>
   ${need?`<div class="field"><label for="o-goal">Peso que você quer alcançar (kg)</label><input class="input" id="o-goal" type="number" inputmode="decimal" step="0.1" value="${esc(ob.goal)}" placeholder="Ex.: ${ob.obj==='perder'?Math.round(ob.w*.92)||70:Math.round(ob.w*1.06)||60}"><span class="note">Faixa saudável para sua altura: ${Math.round(18.5*hm*hm)} a ${Math.round(24.9*hm*hm)} kg.</span></div>`:`<p class="muted">${ob.obj==='massa'?'Para ganhar massa, acompanhe as medidas além da balança. Você pode registrar tudo na aba Progresso.':'Vamos te ajudar a manter o peso atual com saúde.'}</p>`}
@@ -2054,11 +2323,13 @@ function profileSheet(){
   <div class="grid2"><div class="field"><label for="p-age">Idade</label><input class="input" id="p-age" name="age" type="number" inputmode="numeric" value="${p.age}"></div>
   <div class="field"><label for="p-h">Altura (cm)</label><input class="input" id="p-h" name="h" type="number" inputmode="numeric" value="${p.h}"></div></div>
   <div class="field"><label for="p-obj">Objetivo</label><select class="input" id="p-obj" name="obj">${Object.entries(OBJ).map(([k,o])=>`<option value="${k}" ${objOf(p)===k?'selected':''}>${o.n}</option>`).join('')}</select></div>
+  <div class="field"><label for="p-noeat">Não como (separe por vírgula)</label><input class="input" id="p-noeat" name="noeat" maxlength="120" value="${esc(p.noeat||'')}" placeholder="Ex.: peixe, cebola, berinjela"></div>
   <div class="field"><label>Preferências alimentares</label><div class="row wrapx" style="gap:8px">${DIETS.map(d=>`<label class="chip" style="cursor:pointer"><input type="checkbox" name="diet" value="${d.id}" ${(p.diet||[]).includes(d.id)?'checked':''} style="accent-color:var(--g)">${d.n}</label>`).join('')}</div></div>
   <div class="grid2"><div class="field"><label for="p-goal">Meta de peso (kg)</label><input class="input" id="p-goal" name="goal" type="number" step="0.1" inputmode="decimal" value="${p.goal}"></div>
   <div class="field"><label for="p-act">Atividade</label><select class="input" id="p-act" name="act">${ACTS.map((a,i)=>`<option value="${i}" ${p.act===i?'selected':''}>${a[0]}</option>`).join('')}</select></div></div>
   <button class="btn">Salvar</button>
  </form>
+ <a class="card row" href="#tratamento" style="text-decoration:none;color:inherit;margin-top:18px"><span class="sos-ic" style="background:var(--g);color:#fff">${SYR_SVG}</span><span style="flex:1"><b>Tratamento com GLP-1</b><br><span class="small muted">${medOn()?'Ativo: '+esc(S.med.brand||''):'Caneta ou comprimido para emagrecer? Acompanhe aqui'}</span></span></a>
  <h3 style="margin:22px 0 10px">Lembretes</h3>
  <div class="card" style="display:grid;gap:12px">
   <label class="row between"><span>${ic('i-drop')} Beber água a cada 2 horas</span><input type="checkbox" data-act="rem" data-k="water" ${S.remind.water?'checked':''} style="width:24px;height:24px;accent-color:var(--g)"></label>
@@ -2123,6 +2394,24 @@ document.addEventListener('click',e=>{
  if(a==='ritdel'){const w=el.dataset.w;S.rit[w]=S.rit[w].filter(x=>x.id!==id);save();render();return ritEditSheet(w)}
  if(a==='ritreset'){const w=el.dataset.w;S.rit[w]=RIT0[w].map(x=>({...x}));save();render();return ritEditSheet(w)}
  if(a==='levels')return levelsSheet();
+ if(a==='medsetup')return medSetupSheet();
+ if(a==='mdform'){$('#md-form').value=v;document.querySelectorAll('[data-act=mdform]').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#mdConcF').hidden=v!=='frasco';return}
+ if(a==='medoff'){S.med.on=false;save();closeSheet();render();return toast('Acompanhamento desativado. Seus registros continuam salvos.')}
+ if(a==='dose')return doseSheet();
+ if(a==='dmg'){dsel.mg=+v;$('#ds-mg').value=v;document.querySelectorAll('#dsMg .chip').forEach(b=>b.setAttribute('aria-pressed',b===el));return}
+ if(a==='dsite'){dsel.site=+v;$('#dsMap').innerHTML=bodyMap(dsel.site,suggestSite());$('#dsName').textContent=SITES[dsel.site];buzz(8);return}
+ if(a==='dosedel'){S.doses=S.doses.filter(x=>String(x.id)!==id);save();return render()}
+ if(a==='calc')return calcSheet();
+ if(a==='sym'){const t=today();let x=S.sym.find(y=>y.d===t&&y.k===v);if(!x){S.sym.push({d:t,k:v,s:1})}else if(x.s<3)x.s++;else S.sym=S.sym.filter(y=>y!==x);save();buzz(8);return render()}
+ if(a==='supp')return suppSheet();
+ if(a==='supppre'){$('#sp-n').value=el.dataset.n;$('#sp-t').value=el.dataset.t;$('#sp-q').focus();return}
+ if(a==='suppdel'){S.supps=S.supps.filter(x=>x.id!==id);save();render();return suppSheet()}
+ if(a==='suppck'){const d=day(),l=d.supp||(d.supp=[]),i=l.indexOf(id);if(i>=0)l.splice(i,1);else{l.push(id);buzz()}save();return render()}
+ if(a==='pdf'){closeSheet();return reportPrint()}
+ if(a==='voice')return voiceStart(el);
+ if(a==='ftparse'){textPreview();if(!tParsed.length)toast('Escreva o que você comeu');return}
+ if(a==='tq'){const x=tParsed[+el.dataset.i];if(x&&x.f){x.q=Math.max(.5,Math.round((x.q+ +v)*2)/2)}return renderParsed()}
+ if(a==='taddall'){const it=tParsed.filter(x=>x.f);if(!it.length)return;closeSheet();const d=day();it.forEach(x=>{(d.food||(d.food=[])).push({id:Date.now()+Math.random(),q:1,m:fMeal,n:x.f.n+(x.q!==1?' ('+fmt(x.q,x.q%1?1:0)+'×)':''),kc:x.f.kc*x.q,p:x.f.p*x.q,c:x.f.c*x.q,f:x.f.f*x.q,fb:x.f.fb*x.q})});save();checkBadges();render();buzz();return toast(it.length+(it.length>1?' alimentos adicionados':' alimento adicionado'))}
  if(a==='nask')return notifSheet();
  if(a==='msgcat'){msgCat=v;return render()}
  if(a==='msgshare'){const w=$('#welcome');if(w.classList.contains('on'))w.classList.remove('on');msgShare(el.dataset.v);return}
@@ -2139,10 +2428,10 @@ document.addEventListener('click',e=>{
  if(a==='fmealundo'){const d=day();d.food=(d.food||[]).filter(f=>!(f.m===el.dataset.k&&f.sug));save();return render()}
  if(a==='fadd')return foodSheet(el.dataset.k);
  if(a==='fmeal'){fMeal=v;return foodSheet(v)}
- if(a==='fpick'){closeSheet();addFood({m:fMeal,n:el.dataset.n,kc:+el.dataset.kc,p:+el.dataset.p,sug:el.dataset.sug&&mealOpts(fMeal)[mealIdx(fMeal)].n===el.dataset.n?1:0});return}
- if(a==='fsnack'){const f=SNACKS.find(x=>x[0]===el.dataset.n);addFood({m:slotNow(),n:f[0],kc:f[1],p:f[2]});return}
+ if(a==='fpick'){closeSheet();const n=el.dataset.n,kc=+el.dataset.kc,pr=+el.dataset.p,mo=Object.values(MEALS).flat().find(x=>x.n===n);addFood(Object.assign({m:fMeal,n,kc,p:pr,sug:el.dataset.sug&&mealOpts(fMeal)[mealIdx(fMeal)].n===n?1:0},mo?macroEst(kc,pr,mo.i):macroOfName(n,kc,pr)));return}
+ if(a==='fsnack'){const f=SNACKS.find(x=>x[0]===el.dataset.n);addFood(Object.assign({m:slotNow(),n:f[0],kc:f[1],p:f[2]},macroOfName(f[0],f[1],f[2])));return}
  if(a==='fedit')return foodEdit(id);
- if(a==='fqty'){const f=dayFood().find(x=>String(x.id)===id);const q=+v,b={kc:f.kc/f.q,p:f.p/f.q};f.q=q;f.kc=b.kc*q;f.p=b.p*q;save();render();return foodEdit(id)}
+ if(a==='fqty'){const f=dayFood().find(x=>String(x.id)===id);const q=+v,r=q/f.q;f.q=q;['kc','p','c','f','fb'].forEach(k=>{if(f[k]!=null)f[k]=f[k]*r});save();render();return foodEdit(id)}
  if(a==='fmove'){const f=dayFood().find(x=>String(x.id)===id);f.m=v;f.sug=0;save();render();return foodEdit(id)}
  if(a==='fdel'){const d=day();d.food=(d.food||[]).filter(x=>String(x.id)!==id);save();closeSheet();render();return toast('Removido')}
  if(a==='report'){repOff=0;return reportSheet()}
@@ -2157,11 +2446,13 @@ document.addEventListener('click',e=>{
  if(a==='mpick'){(S.plan[today()]||(S.plan[today()]={}))[el.dataset.k]=+el.dataset.i;save();closeSheet();render();return toast('Refeição escolhida')}
  if(a==='msubs'){const k=el.dataset.k,m=mealOpts(k)[mealIdx(k)];return openSheet(`<h2 id="sheetTitle">Não tem em casa?</h2><p class="small muted" style="margin-bottom:12px">${m.n}. Veja o que dá para usar no lugar:</p><div class="card" style="padding-top:4px;padding-bottom:4px">${m.i.map(g=>{const sb=subsFor(g);return `<div class="subrow"><b>${g}</b><span class="small ${sb?'':'muted'}">${sb&&sb.length?'Troque por: '+sb.join(', '):'Pode deixar de fora ou usar o que tiver parecido.'}</span></div>`}).join('')}</div><button class="btn ghost full" style="margin-top:12px" data-act="mopts" data-k="${k}">Ver outras opções de ${k.toLowerCase()}</button>`)}
  if(a==='ob-obj'){obRead();ob.obj=v;return onboarding()}
+ if(a==='ob-glp'){obRead();ob.glp=!ob.glp;return onboarding()}
  if(a==='ob-diet'){obRead();ob.diet=ob.diet.includes(v)?ob.diet.filter(x=>x!==v):[...ob.diet,v];if(v==='vegan'&&ob.diet.includes('vegan')&&!ob.diet.includes('veg'))ob.diet.push('veg');return onboarding()}
  if(a==='swap'){setMeal(el.dataset.k,today(),1);return render()}
  if(a==='delhabit'){const h=S.habits.find(x=>x.id===id);S.habits=S.habits.filter(x=>x.id!==id);save();render();return toast('“'+h.n+'” removido')}
  if(a==='resethabits'){S.habits=habitsFor(calc().eff);save();render();return toast('Rotina sugerida restaurada')}
- if(a==='recipe'){const r=RECIPES.find(x=>x.id===id);return openSheet(`<div style="border-radius:20px;overflow:hidden;height:130px;margin-bottom:14px">${recipeArt(r)}</div><h2 id="sheetTitle">${r.n}</h2><p class="muted small">${r.time} · ${r.kcal} por porção</p><h3 style="margin-top:16px">Ingredientes</h3><ul>${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h3 style="margin-top:12px">Modo de preparo</h3><ol>${r.st.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn full" style="margin-top:12px" data-act="toshop" data-id="${r.id}">${ic('i-cart')}Adicionar à lista de compras</button>`)}
+ if(a==='recipe'){const r=RECIPES.find(x=>x.id===id);return openSheet(`<div style="border-radius:20px;overflow:hidden;height:130px;margin-bottom:14px">${recipeArt(r)}</div><div class="row between"><h2 id="sheetTitle">${r.n}</h2><button class="iconbtn" data-act="favr" data-id="${r.id}" aria-label="Favoritar" style="color:${S.fav.includes(r.id)?'var(--amber)':'var(--mut)'}">${ic('i-star')}</button></div><p class="muted small">${r.time} · ${r.kcal}${r.p?' · '+r.p+' g de proteína':''} por porção</p><h3 style="margin-top:16px">Ingredientes</h3><ul>${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h3 style="margin-top:12px">Modo de preparo</h3><ol>${r.st.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn full" style="margin-top:12px" data-act="toshop" data-id="${r.id}">${ic('i-cart')}Adicionar à lista de compras</button>`)}
+ if(a==='favr'){const i=S.fav.indexOf(id);if(i>=0)S.fav.splice(i,1);else S.fav.push(id);save();el.style.color=S.fav.includes(id)?'var(--amber)':'var(--mut)';render();return toast(i>=0?'Removida das favoritas':'Receita favoritada')}
  if(a==='toshop'){const r=RECIPES.find(x=>x.id===id);let n=0;r.ing.forEach(x=>{if(!S.shop.some(s=>s.n===x)){S.shop.push({n:x,done:false});n++}});save();closeSheet();render();return toast(n?n+' itens adicionados à lista':'Os itens já estão na lista')}
  if(a==='shopdel'){S.shop.splice(+el.dataset.i,1);save();return render()}
  if(a==='shopclear'){S.shop=S.shop.filter(s=>!s.done);save();return render()}
@@ -2213,7 +2504,7 @@ document.addEventListener('click',e=>{
  if(a==='drate'){dRate=+v;document.querySelectorAll('#dseg button').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#dmsg').textContent=dRate===2?'Tudo bem! Não compense pulando refeições: só volte ao normal na próxima.':'';return}
  if(a==='ddel'){const dd=S.diary[today()];if(dd)delete dd[el.dataset.k];save();closeSheet();return render()}
  if(a==='rgroup'){recG=v;document.querySelectorAll('[data-act=rgroup]').forEach(b=>b.setAttribute('aria-pressed',b===el));return filterRecipes()}
- if(a==='addmeas'){const l=[...S.meas].sort((a,b)=>a.d<b.d?-1:1).pop()||{};return openSheet(`<h2 id="sheetTitle">Registrar medidas</h2><form id="mForm" style="display:grid;gap:12px;margin-top:8px"><div class="grid2"><div class="field"><label for="m-c">Cintura (cm)</label><input class="input" id="m-c" type="number" step="0.5" inputmode="decimal" value="${l.c||''}"></div><div class="field"><label for="m-q">Quadril (cm)</label><input class="input" id="m-q" type="number" step="0.5" inputmode="decimal" value="${l.q||''}"></div></div><div class="grid2"><div class="field"><label for="m-b">Braço (cm)</label><input class="input" id="m-b" type="number" step="0.5" inputmode="decimal" value="${l.b||''}"></div><div class="field"><label for="m-d">Data</label><input class="input" id="m-d" type="date" value="${today()}" max="${today()}"></div></div><p class="note">Preencha só o que quiser. Meça sempre no mesmo lugar, ao acordar.</p><button class="btn">Salvar</button></form>`)}
+ if(a==='addmeas'){const l=[...S.meas].sort((a,b)=>a.d<b.d?-1:1).pop()||{};if(l.b&&!l.be)l.be=l.b;return openSheet(`<h2 id="sheetTitle">Registrar medidas</h2><p class="small muted" style="margin-bottom:10px">Em centímetros. Preencha só o que quiser. Meça sempre no mesmo lugar, de manhã.</p><form id="mForm" style="display:grid;gap:10px"><div class="grid2">${MEAS.map(([k,n])=>`<div class="field"><label for="m-${k}">${n}</label><input class="input" id="m-${k}" type="number" step="0.5" inputmode="decimal" value="${l[k]||''}"></div>`).join('')}<div class="field"><label for="m-d">Data</label><input class="input" id="m-d" type="date" value="${today()}" max="${today()}"></div></div><button class="btn">Salvar</button></form>`)}
  if(a==='share'){shareCard();return}
  if(a==='doinstall')return doInstall();
  if(a==='later'){snooze(3);closeSheet();return toast('Tudo bem! O botão de instalar fica no topo da tela.')}
@@ -2223,7 +2514,7 @@ document.addEventListener('click',e=>{
  if(a==='ob-back'){obRead();ob.step--;return onboarding()}
  if(a==='ob-sex'){obRead();ob.sex=v;return onboarding()}
  if(a==='ob-act'){obRead();ob.act=+v;return onboarding()}
- if(a==='ob-finish'){const p=obProfile();try{localStorage.setItem('leve.hello.'+P.active,today())}catch(e){}S.profile=p;S.weights=[{d:today(),w:p.w}];S.habits=habitsFor(calc().eff);save();checkBadges();$('#onb').classList.remove('on');location.hash='#hoje';render();setTimeout(()=>toast('Bem-vindo(a), '+p.name+'!'),200);setTimeout(()=>{if(['default','install'].includes(notifState())&&!nSnoozed())notifSheet()},1400);maybeAskInstall(9000)}
+ if(a==='ob-finish'){const p=obProfile();try{localStorage.setItem('leve.hello.'+P.active,today())}catch(e){}S.profile=p;S.weights=[{d:today(),w:p.w}];S.habits=habitsFor(calc().eff);save();checkBadges();$('#onb').classList.remove('on');location.hash='#hoje';render();setTimeout(()=>toast('Bem-vindo(a), '+p.name+'!'),200);if(ob.glp){setTimeout(()=>{location.hash='#tratamento';setTimeout(medSetupSheet,300)},900)}else setTimeout(()=>{if(['default','install'].includes(notifState())&&!nSnoozed())notifSheet()},1400);maybeAskInstall(9000)}
 });
 document.addEventListener('change',e=>{
  const el=e.target;
@@ -2232,7 +2523,7 @@ document.addEventListener('change',e=>{
   if(el.checked&&!('Notification' in window)){el.checked=false;return toast('Instale o app para usar lembretes')}
   S.remind[k]=el.checked;save();toast(el.checked?'Lembrete ativado':'Lembrete desativado')}
 });
-function filterRecipes(){const q=(($('#rq')||{}).value||'').toLowerCase().trim();let n=0;document.querySelectorAll('#rlist .recipe').forEach(r=>{const ok=(recG==='Todas'||r.dataset.g===recG)&&(!q||r.dataset.s.includes(q));r.hidden=!ok;if(ok)n++});$('#rcount').textContent=n+(n===1?' receita':' receitas');$('#rnone').hidden=n>0;$('#rlist').scrollLeft=0}
+function filterRecipes(){const q=(($('#rq')||{}).value||'').toLowerCase().trim();let n=0;document.querySelectorAll('#rlist .recipe').forEach(r=>{const ok=(recG==='Todas'||r.dataset.g===recG||(recG==='Favoritas'&&S.fav.includes(r.dataset.id))||(recG==='Proteicas'&&+r.dataset.p>=20))&&(!q||r.dataset.s.includes(q));r.hidden=!ok;if(ok)n++});$('#rcount').textContent=n+(n===1?' receita':' receitas');$('#rnone').hidden=n>0;$('#rlist').scrollLeft=0}
 document.addEventListener('input',e=>{if(e.target.id==='rq')filterRecipes();if(e.target.id==='fq')filterFood()});
 document.addEventListener('change',async e=>{if(e.target.id!=='ph-in'||!e.target.files[0])return;try{const data=await shrink(e.target.files[0],900,.72);await IDB.put({id:Date.now(),pid:P.active,d:today(),w:curW(),data});e.target.value='';phSel.b=null;await fillPhotos();toast('Foto guardada neste aparelho')}catch(err){toast('Não foi possível guardar a foto')}});
 document.addEventListener('change',async e=>{if(e.target.id!=='d-ph'||!e.target.files[0])return;try{dPh=await shrink(e.target.files[0]);$('#dphoto').innerHTML=`<img src="${dPh}" alt="Foto do prato">`}catch(err){toast('Não foi possível ler a foto')}});
@@ -2245,19 +2536,25 @@ document.addEventListener('submit',e=>{
   if(d===today()&&dayMin(d)>=30){const h=S.habits.find(x=>x.id==='h6');const dd=day();if(h&&!dd.done.includes('h6'))dd.done.push('h6')}
   const before=weekMin()-Math.round(min*INTS[mv.int].w);save();closeSheet();checkBadges();render();if(before<150&&weekMin()>=150)confetti();return toast(mv.t+': '+min+' min registrados')}
  if(f.id==='stepForm'){const n=Math.round(+$('#st-v').value);if(!(n>=0&&n<=100000))return toast('Número de passos inválido');if(n)S.steps[today()]=n;else delete S.steps[today()];save();render();return toast('Passos salvos')}
- if(f.id==='fForm'){const n=$('#ff-n').value.trim();if(!n)return;const kc=Math.max(0,Math.round(+$('#ff-kc').value||0)),pr=Math.max(0,Math.round(+$('#ff-p').value||0));closeSheet();addFood({m:fMeal,n,kc,p:pr});return}
+ if(f.id==='fForm'){const n=$('#ff-n').value.trim();if(!n)return;const kc=Math.max(0,Math.round(+$('#ff-kc').value||0)),pr=Math.max(0,Math.round(+$('#ff-p').value||0));closeSheet();addFood(Object.assign({m:fMeal,n,kc,p:pr},macroOfName(n,kc,pr)));return}
  if(f.id==='feForm'){const fd=dayFood().find(x=>String(x.id)===f.dataset.id);if(!fd)return;fd.kc=Math.max(0,+$('#fe-kc').value||0);fd.p=Math.max(0,+$('#fe-p').value||0);fd.q=1;save();closeSheet();render();return toast('Atualizado')}
  if(f.id==='scanForm'){scanStop();const b=$('#scanbox');if(b)b.classList.add('done');return lookup($('#sc-code').value)}
  if(f.id==='ritForm'){const w=f.dataset.w,n=$('#rit-n').value.trim();if(!n)return;S.rit[w].push({id:w[0]+Date.now().toString(36),n});save();render();return ritEditSheet(w)}
  if(f.id==='focForm'){const n=$('#foc-n').value.trim();if(!n)return;day().focus=n;save();closeSheet();render();return toast('Foco do dia: '+n)}
  if(f.id==='gratForm'){const g=[0,1,2].map(i=>$('#g'+i).value.trim()).filter(Boolean).join('\n');day().grat=g;if(g&&S.rit.pm.some(x=>x.id==='p4')){const d=day();(d.pm||(d.pm=[])).includes('p4')||d.pm.push('p4')}save();closeSheet();checkBadges();render();return toast(g?'Gratidão registrada':'Salvo')}
- if(f.id==='mForm'){const g=id=>{const v=+String($(id).value).replace(',','.');return v>=20&&v<=250?v:null};const m={d:$('#m-d').value||today(),c:g('#m-c'),q:g('#m-q'),b:g('#m-b')};if(!m.c&&!m.q&&!m.b)return toast('Preencha pelo menos uma medida');S.meas=S.meas.filter(x=>x.d!==m.d);S.meas.push(m);save();closeSheet();render();return toast('Medidas salvas')}
+ if(f.id==='medForm'){const dose=+String($('#md-dose').value).replace(',','.'),freq=Math.round(+$('#md-freq').value);if(!(dose>0&&dose<=40))return toast('Confira a dose');if(!(freq>=1&&freq<=30))return toast('Confira a frequência');
+  S.med=Object.assign(S.med||{},{on:true,drug:$('#md-drug').value,brand:$('#md-brand').value.trim(),form:$('#md-form').value,dose,freq,start:$('#md-start').value||today(),time:$('#md-time').value||'08:00',conc:+String($('#md-conc').value||'').replace(',','.')||''});save();closeSheet();location.hash='#tratamento';render();return toast('Tratamento configurado')}
+ if(f.id==='doseForm'){const mg=+String($('#ds-mg').value).replace(',','.');if(!(mg>0&&mg<=40))return toast('Informe a dose em mg');const d=($('#ds-d').value||today())+'T'+($('#ds-t').value||'08:00');
+  S.doses.push({id:Date.now(),d,mg,site:dsel.site,note:$('#ds-n').value.trim()});if(S.med&&mg!==+S.med.dose){S.med.dose=mg}save();closeSheet();confetti();checkBadges();render();return toast('Aplicação registrada. Próxima: '+(()=>{const n=nextDose();return n.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})})())}
+ if(f.id==='calcForm'){const d=+String($('#cc-d').value).replace(',','.'),c=+String($('#cc-c').value).replace(',','.');if(!(d>0)||!(c>0))return toast('Preencha a dose e a concentração');return calcShow(d,c)}
+ if(f.id==='suppForm'){const n=$('#sp-n').value.trim();if(!n)return;S.supps.push({id:'s'+Date.now().toString(36),n,q:$('#sp-q').value.trim(),t:$('#sp-t').value||'08:00'});save();render();toast('Adicionado. Ative os lembretes para ser avisado no horário.');return suppSheet()}
+ if(f.id==='mForm'){const g=id=>{const v=+String($(id).value).replace(',','.');return v>=10&&v<=250?v:null};const m={d:$('#m-d').value||today()};MEAS.forEach(([k])=>{const v=g('#m-'+k);if(v)m[k]=v});if(Object.keys(m).length<2)return toast('Preencha pelo menos uma medida');S.meas=S.meas.filter(x=>x.d!==m.d);S.meas.push(m);save();closeSheet();render();return toast('Medidas salvas')}
  if(f.id==='addHabit'){const n=f.n.value.trim();if(!n)return;S.habits.push({id:'u'+Date.now(),t:f.t.value,n,d:''});save();render();toast('Hábito adicionado')}
  if(f.id==='addShop'){const n=f.n.value.trim();if(!n)return;S.shop.unshift({n,done:false});save();render();setTimeout(()=>{const i=$('#addShop input');i&&i.focus()},0)}
  if(f.id==='wForm'){const w=+String($('#w-v').value).replace(',','.'),d=$('#w-d').value;if(!(w>=30&&w<=300)||!d)return toast('Confira o peso');S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,w});save();closeSheet();checkBadges();render();toast('Peso registrado')}
  if(f.id==='profForm'){const p=S.profile;const n=f.name.value.trim(),age=+f.age.value,h=+f.h.value,goal=+String(f.goal.value).replace(',','.');
   if(!n||!(age>=12&&age<=100)||!(h>=120&&h<=230)||!(goal>=30&&goal<=300))return toast('Confira os campos');
-  const obj=f.obj.value,diet=[...f.querySelectorAll('input[name=diet]:checked')].map(x=>x.value),old=objOf(p);
+  p.noeat=f.noeat.value.trim();const obj=f.obj.value,diet=[...f.querySelectorAll('input[name=diet]:checked')].map(x=>x.value),old=objOf(p);
   Object.assign(p,{name:n,age,h,goal,act:+f.act.value,obj,diet});save();closeSheet();render();
   if(old!==obj){S.habits=habitsFor(calc().eff);save();render();toast('Objetivo atualizado: rotina e cardápios ajustados')}else toast('Perfil atualizado')}
  if(f.id==='rForm'){let o=null;try{o=JSON.parse($('#r-t').value)}catch(err){}if(!validBk(o))return toast('Texto de backup inválido');confirmBk(o)}
@@ -2334,6 +2631,8 @@ setInterval(()=>{
  if(S.remind.water&&n.getMinutes()===0&&n.getHours()>=8&&n.getHours()<=20&&n.getHours()%2===0){const d=day(),c=calc();if(d.water<c.water)notify('Hora da água','Que tal um copo agora? Faltam '+fmt((c.water-d.water)/1000,2)+' L hoje.')}
  if(S.remind.habits&&hm==='07:30'&&ritPct('am')<1)notify('Bom dia! Hora do ritual da manhã','Comece o dia com seus checks e escolha o foco de hoje.');
  if(S.remind.habits&&hm==='21:30'&&ritPct('pm')<1)notify('Hora de encerrar o dia','Faça o ritual da noite e conte como foi seu dia.');
+ if(medOn()){const nd=nextDose();if(nd&&keyOf(nd)===today()&&hm===pad(nd.getHours())+':'+pad(nd.getMinutes()))notify('Hora da aplicação','Hoje é dia da sua dose de '+(S.med.brand||'GLP-1')+'. Registre no Leve depois de aplicar.');const tm=new Date();tm.setDate(tm.getDate()+1);if(nd&&keyOf(nd)===keyOf(tm)&&hm==='20:00')notify('Amanhã é dia de aplicação','Separe sua caneta ou frasco e lembre de fazer o rodízio do local.')}
+ S.supps.forEach(x=>{if(x.t===hm&&!(day().supp||[]).includes(x.id))notify('Hora de tomar: '+x.n,(x.q?x.q+' · ':'')+'Marque no Leve quando tomar.')});
  if(S.remind.habits){const h=S.habits.find(x=>x.t===hm&&!day().done.includes(x.id));if(h)notify(h.n,h.d||'Hora do seu hábito no Leve')}
 },20000);
 

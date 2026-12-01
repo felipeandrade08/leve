@@ -7,6 +7,10 @@ Site estático, sem build e sem dependências: HTML, CSS e JavaScript puro. Os d
 ### Backup
 Em **Perfil → Seus dados** a pessoa salva um arquivo `leve-backup-AAAA-MM-DD.json` (no celular abre o menu de compartilhar: Arquivos, Drive, WhatsApp) e restaura em outro aparelho, inclusive direto na tela de boas-vindas. O app lembra de fazer backup a cada 14 dias e pede armazenamento persistente ao navegador.
 
+## Tratamento com GLP-1
+
+Para quem usa tirzepatida, semaglutida ou liraglutida prescritas: próxima dose e lembretes, registro com rodízio de local (mapa do corpo), nível estimado no corpo (modelo farmacocinético simplificado), adesão, calculadora de volume para frasco e seringa U-100 (só converte a dose prescrita), sintomas com padrão por dia após a aplicação, suplementos e remédios com lembrete e relatório em PDF para a consulta. O app não indica doses e não tem vínculo com fabricantes.
+
 ## Arquivos
 
 | Arquivo | Para que serve |
