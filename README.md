@@ -13,7 +13,7 @@ Para quem usa tirzepatida, semaglutida ou liraglutida prescritas: próxima dose 
 
 ## Academia
 
-Área de musculação em `#academia` (entrada pela aba Rotina). O usuário escolhe os dias (2 a 6), o nível e o cardio preferido, e o app monta a divisão da semana com séries, repetições, descanso e minutos de cardio de acordo com o objetivo. São 27 exercícios com boneco musculoso animado, desenhado no próprio app em canvas (sem GIFs externos), com os músculos trabalhados em destaque. O modo treino tem aquecimento, registro de carga por série, cronômetro de descanso com som e cardio final, e salva a sessão em Movimento como Musculação.
+Área de musculação em `#academia` (entrada pela aba Rotina). O usuário escolhe os dias (2 a 6), o nível e o cardio preferido, e o app monta a divisão da semana com séries, repetições, descanso e minutos de cardio de acordo com o objetivo. São 28 exercícios com boneco musculoso em 3D (three.js, empacotado em `g3d.js` e carregado só quando a área aparece), com os músculos trabalhados em destaque. Sem WebGL, o app usa o desenho 2D em canvas. O modo treino tem aquecimento, registro de carga por série, cronômetro de descanso com som e cardio final, e salva a sessão em Movimento como Musculação.
 
 ## Arquivos
 

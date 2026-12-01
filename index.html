@@ -2535,6 +2535,7 @@ const gq={
  mat(c,x1,x2){gq.rect(c,x1,197,x2-x1,5,'#4a4f57',3)},
  dbh(c,p){gq.line(c,[p[0]-12,p[1]],[p[0]+12,p[1]],3,'#55595e');for(const s of[-1,1]){c.beginPath();c.ellipse(p[0]+s*9,p[1],4.2,9.5,0,0,7);gFS(c,GC.pl,null);c.beginPath();c.ellipse(p[0]+s*13.5,p[1],3,7.5,0,0,7);gFS(c,GC.pl,'#4a4e53',1)}}
 };
+for(const k of Object.keys(gq)){const f=gq[k];gq[k]=(...a)=>gq._3?gq._3[k](...a):f(...a)}
 /* vista de frente */
 function gFJ(F){const x=F.x,hy=F.hy,sy=hy-58;
  const arms=[-1,1].map(s=>{const S=[x+s*31,sy+3],tg=[x+s*F.hx,F.hh];const a1=gIK(S,tg,31,29,1),a2=gIK(S,tg,31,29,-1);
@@ -2709,7 +2710,9 @@ const EXG={
   s:['Ajuste o banco: com o pedal embaixo, o joelho fica levemente dobrado.','Tronco firme, mãos leves no guidão.','Pedale em ritmo constante e ajuste a carga.','Para intervalos: 30 s mais forte e 60 s leve.'],x:'Banco muito baixo força o joelho; ajuste antes de começar.'}
 };
 function gPose(id,tm){const e=EXG[id],T=e.per||2.8,ph=(tm%T)/T,ease=x=>(1-Math.cos(2*Math.PI*x))/2;return e.pose(ease(ph),ease((ph+.5)%1),tm)}
-function gDraw(cv,id,tm){const e=EXG[id];if(!e)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||300,h=w*220/300;
+let G3=null,G3l=0;
+function g3Load(){if(G3l||!window.WebGLRenderingContext)return;G3l=1;import('./g3d.js').then(m=>{G3=m.make({EXG,gPose,gJoints,gFJ,gq,GC,gadd,gdir,GD});document.querySelectorAll('canvas[data-gx]').forEach(cv=>gDraw(cv,cv.dataset.gx,(EXG[cv.dataset.gx].per||2.8)/2))}).catch(()=>{})}
+function gDraw(cv,id,tm){const e=EXG[id];if(!e)return;if(G3){try{if(G3.draw(cv,id,tm))return}catch(x){G3=null}}const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||300,h=w*220/300;
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const c=cv.getContext('2d');c.setTransform(cv.width/300,0,0,cv.width/300,0,0);c.clearRect(0,0,300,220);
  c.fillStyle='#0000000d';c.beginPath();c.ellipse(150,201,120,6,0,0,7);c.fill();
@@ -2759,9 +2762,10 @@ let gIO=null,gVis=new Set(),gRAF=0,gT0=performance.now();
 const gReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function gHook(){if(!gIO&&'IntersectionObserver' in window)gIO=new IntersectionObserver(es=>es.forEach(x=>{x.isIntersecting?gVis.add(x.target):gVis.delete(x.target)}));
  document.querySelectorAll('canvas[data-gx]').forEach(cv=>{if(cv._g)return;cv._g=1;const id=cv.dataset.gx;gDraw(cv,id,(EXG[id].per||2.8)/2);if(gIO)gIO.observe(cv)});
- if(!gRAF&&!gReduce)gRAF=requestAnimationFrame(gLoop)}
-function gLoop(now){const tm=(now-gT0)/1000;let any=false;
- gVis.forEach(cv=>{if(!cv.isConnected){gVis.delete(cv);return}any=true;gDraw(cv,cv.dataset.gx,tm+(+cv.dataset.off||0))});
+ g3Load();if(!gRAF&&!gReduce)gRAF=requestAnimationFrame(gLoop)}
+let gLast3=0;
+function gLoop(now){const tm=(now-gT0)/1000;let any=false;const thr=G3&&now-gLast3<33;if(!thr)gLast3=now;
+ gVis.forEach(cv=>{if(!cv.isConnected){gVis.delete(cv);return}any=true;if(G3&&(thr||!cv.parentNode.matches('.big,.pl,.hero,.ent')))return;gDraw(cv,cv.dataset.gx,tm+(+cv.dataset.off||0))});
  gRAF=(any||document.querySelector('canvas[data-gx]'))?requestAnimationFrame(gLoop):0}
 
 /* tela Academia */
