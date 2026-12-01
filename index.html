@@ -316,7 +316,7 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .wc-b{padding:4px 16px 16px;display:grid;gap:4px}.wcard.big .wc-b{padding:16px 16px 16px 0}
 .wc-hero{background:var(--wc);border-radius:22px;margin-bottom:14px;height:130px;overflow:hidden}.wc-hero svg{width:100%;height:100%}
 .wlist{padding-left:22px}.wlist li{display:grid;margin:8px 0}
-.gx-stage{display:block;border-radius:16px;background:linear-gradient(#ffffff,#eceff0);overflow:hidden}.gx-stage canvas{display:block;width:100%;aspect-ratio:300/220}
+.gx-stage{display:block;border-radius:16px;background:#fff;overflow:hidden}.gx-stage canvas{display:block;width:100%;aspect-ratio:300/220}
 .gx-stage.sm{width:96px;flex:none;border-radius:12px}.gx-stage.big{border-radius:22px;margin-top:4px}.gx-stage.hero{border-radius:0}
 .gx-stage.ent{width:104px;flex:none;background:#ffffffe6;border-radius:14px}
 .gx-stage.pl{width:min(100%,340px);border-radius:22px;margin:6px 0 4px;box-shadow:0 10px 30px #0003}
@@ -2713,6 +2713,7 @@ const EXG={
   fr(c,J,tm){const C=[166,176],q=tm*360,p1=gadd(C,q,17);gq.line(c,C,p1,4,'#46544e');gq.circ(c,C,5,'#46544e');gq.line(c,[p1[0]-6,p1[1]],[p1[0]+6,p1[1]],4,GC.pl)},
   s:['Ajuste o banco: com o pedal embaixo, o joelho fica levemente dobrado.','Tronco firme, mãos leves no guidão.','Pedale em ritmo constante e ajuste a carga.','Para intervalos: 30 s mais forte e 60 s leve.'],x:'Banco muito baixo força o joelho; ajuste antes de começar.'}
 };
+['agacha','legpress','extensora','flexora','stiff','afundo','elevpelv','panturrilha','supino','supinoinc','flexao','puxada','remadabx','remadacurv','barra','desenvolv','elevlat','elevfront','rosca','tricpulley','tricbanco','tricesta','abdominal','prancha','elevpernas','esteira','bike'].forEach(id=>{EXG[id].img=id;if(!EXG[id].cardio)EXG[id].per=3.2});
 function gPose(id,tm){const e=EXG[id],T=e.per||2.8,ph=(tm%T)/T,ease=x=>(1-Math.cos(2*Math.PI*x))/2;return e.pose(ease(ph),ease((ph+.5)%1),tm)}
 let G3=null,G3l=0;
 function g3Load(){if(G3l||!window.WebGLRenderingContext)return;G3l=1;import('./g3d.js').then(m=>{G3=m.make({EXG,gPose,gJoints,gFJ,gq,GC,gadd,gdir,GD});document.querySelectorAll('canvas[data-gx]').forEach(cv=>gDraw(cv,cv.dataset.gx,(EXG[cv.dataset.gx].per||2.8)/2))}).catch(()=>{})}
@@ -2720,8 +2721,8 @@ const gImgs={};
 function gImgDraw(cv,e,tm){const k0=gImgs[e.img];if(!k0){gImgs[e.img]=['a','b'].map(n=>{const i=new Image();i.onload=()=>document.querySelectorAll('canvas[data-gx]').forEach(c=>{if(EXG[c.dataset.gx].img===e.img)gDraw(c,c.dataset.gx,(e.per||2.8)/2)});i.src='./ex/'+e.img+'-'+n+'.webp';return i});return false}
  if(!k0[0].complete||!k0[1].complete||!k0[0].naturalWidth)return false;const T=e.per||2.8,ph=(tm%T)/T,k=(1-Math.cos(2*Math.PI*ph))/2,x=Math.min(1,Math.max(0,(k-.3)/.4)),f=x*x*(3-2*x);
  const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||300,h=w*220/300;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
- const c=cv.getContext('2d'),W=cv.width,H=cv.height,iw=H*480/568;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,W,H);
- c.drawImage(k0[0],(W-iw)/2,0,iw,H);if(f>0){c.globalAlpha=f;c.drawImage(k0[1],(W-iw)/2,0,iw,H);c.globalAlpha=1}return true}
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height,nw=k0[0].naturalWidth,nh=k0[0].naturalHeight,sc=Math.min(W*.96/nw,H*.96/nh),iw=nw*sc,ih=nh*sc,x0=(W-iw)/2,y0=(H-ih)/2;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';
+ c.drawImage(k0[0],x0,y0,iw,ih);if(f>0){c.globalAlpha=f;c.drawImage(k0[1],x0,y0,iw,ih);c.globalAlpha=1}return true}
 function gDraw(cv,id,tm){const e=EXG[id];if(!e)return;if(e.img&&gImgDraw(cv,e,tm))return;if(G3){try{if(G3.draw(cv,id,tm))return}catch(x){G3=null}}const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||300,h=w*220/300;
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const c=cv.getContext('2d');c.setTransform(cv.width/300,0,0,cv.width/300,0,0);c.clearRect(0,0,300,220);
