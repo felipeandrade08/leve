@@ -316,6 +316,37 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
 .wc-b{padding:4px 16px 16px;display:grid;gap:4px}.wcard.big .wc-b{padding:16px 16px 16px 0}
 .wc-hero{background:var(--wc);border-radius:22px;margin-bottom:14px;height:130px;overflow:hidden}.wc-hero svg{width:100%;height:100%}
 .wlist{padding-left:22px}.wlist li{display:grid;margin:8px 0}
+.gx-stage{display:block;border-radius:16px;background:linear-gradient(#f3f9f5,#d9ebe0);overflow:hidden}.gx-stage canvas{display:block;width:100%;aspect-ratio:300/220}
+.gx-stage.sm{width:96px;flex:none;border-radius:12px}.gx-stage.big{border-radius:22px;margin-top:4px}.gx-stage.hero{border-radius:0;background:linear-gradient(#ffffff26,#ffffff0a)}
+.gx-stage.ent{width:104px;flex:none;background:#ffffffe6;border-radius:14px}
+.gx-stage.pl{width:min(100%,340px);border-radius:22px;margin:6px 0 4px;box-shadow:0 10px 30px #0003}
+.gym-hero{border-radius:26px;overflow:hidden;background:linear-gradient(150deg,#1f8a5b,#0f5e3d);color:#fff;box-shadow:var(--sh)}
+.gym-entry{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;background:linear-gradient(135deg,#e8833a,#ff6b4a);color:#fff;text-decoration:none;box-shadow:var(--sh)}
+.gym-entry>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}.gym-entry b{font:600 17px/1.25 Sora,Inter,sans-serif}
+.gweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gweek button{display:grid;place-items:center;gap:2px;padding:8px 0;border-radius:14px;background:var(--card2);color:var(--mut);font-size:12px;font-weight:600;border:2px solid transparent}
+.gweek button b{font:700 17px Sora,Inter,sans-serif;color:var(--mut)}.gweek button.on{background:color-mix(in srgb,var(--g) 16%,var(--card));color:var(--g2)}.gweek button.on b{color:var(--g2)}
+.gweek button.td{border-color:var(--coral)}.gweek button[aria-pressed=true]{background:var(--g);color:#fff}.gweek button[aria-pressed=true] b{color:#fff}
+.gweek.pick button{padding:12px 0;font-size:14px}
+.gbig{width:52px;height:52px;flex:none;border-radius:16px;background:var(--g);color:#fff;display:grid;place-items:center;font:700 26px Sora,sans-serif}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.gx{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:16px;background:var(--card2)}
+.gx>span:nth-child(2){display:grid;gap:1px;min-width:0;flex:1}.gx.warm{padding:12px}.gnum{width:40px;text-align:center;font-size:22px}
+.gchev{font-size:26px;color:var(--mut);padding-right:4px}
+.gguide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gguide div{background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:12px 10px;display:grid;gap:2px;text-align:center}
+.gguide b{font:700 17px/1.2 Sora,Inter,sans-serif;color:var(--g2)}.gguide span{font-size:12px;color:var(--mut);line-height:1.3}
+.sheet .gguide div{background:var(--card2);box-shadow:none}
+.glib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.glib button{display:grid;gap:2px;text-align:left;background:var(--card);border-radius:18px;padding:8px 8px 12px;box-shadow:var(--sh)}.glib b{font-size:14px;line-height:1.3;margin-top:6px}
+.gsteps{padding-left:22px;display:grid;gap:6px;margin-top:6px}.gtips{padding-left:20px;margin-top:10px;display:grid;gap:4px;font-size:15px}
+.pill.gm{background:color-mix(in srgb,var(--coral) 18%,var(--card));color:light-dark(#a33a20,#ff9b82)}
+.gpl-body{display:flex;flex-direction:column;align-items:center;width:100%;max-width:520px;margin:auto 0;padding-top:8px}
+.gpl{min-height:56px;padding:0 26px;background:#fff;color:#0f2a1e;margin-top:14px;font-size:17px}.gpl.ghost2{background:#ffffff2e;color:#fff}
+.gset{font-size:18px;margin-top:4px;text-align:center}
+.gkg{display:flex;align-items:center;gap:12px;margin-top:14px}.gkg .iconbtn{background:#ffffff2e;color:#fff;box-shadow:none;font-size:26px}
+.gkg label{display:flex;align-items:baseline;gap:6px;background:#ffffff26;border-radius:16px;padding:6px 14px}.gkg input{width:90px;background:none;border:0;color:#fff;font:700 32px Sora,sans-serif;text-align:center}.gkg input::placeholder{color:#ffffff88}
+.gex-l{color:#fff;opacity:.85;text-decoration:underline;margin-top:12px;min-height:40px}
+.gring{width:min(52vw,210px)}.gring-l{position:absolute;left:0;right:0;bottom:24%;text-align:center;font-size:13px;opacity:.85}
+body.gs .sheet{z-index:69}body.gs .sheet-bg{z-index:68}
 .player{position:fixed;inset:0;z-index:66;background:var(--pc,#1f8a5b);color:#fff;display:none;flex-direction:column;align-items:center;padding:calc(14px + var(--safe-t)) 22px calc(24px + var(--safe-b));transition:background .4s;overflow:auto}
 .player.on{display:flex}
 .pl-top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center}
@@ -522,6 +553,7 @@ a.btn,a.chip{text-decoration:none}a.btn{text-align:center}
  <symbol id="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></symbol>
  <symbol id="i-leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4C9 4 4 9 4 16c0 1.4.3 2.6.7 3.6C6 13 10 9 15 7c-4 3-7 7-8.5 13 1 .3 2 .4 3 .4C16 20.4 20 15 20 4z"/></symbol>
  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9a5 5 0 0 1 8 0M12 9l1.5-2"/></symbol>
+ <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
  <symbol id="i-run" viewBox="0 0 24 24" fill="currentColor"><circle cx="14" cy="4" r="2.2"/><path d="M10 8.5l3.5-1.3 2.6 3 3 .8-.5 2-4-1-1.2-1.3-1 3.3 2.6 2.4V22h-2v-4.5l-3-2.5-1.4 3.6L5 17.5l.6-2 2.4.6 1.8-5.1-1.8.7-1 2.6-2-.7 1.4-3.6z"/></symbol>
  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
@@ -837,12 +869,12 @@ const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heig
 function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href="${l}" target="_blank" rel="noopener">${WA_SVG}Dicas e sugestões no WhatsApp</a>`:''}
 function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
 const MOTIV={
- all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Proteína no prato é cuidado com o corpo que você está construindo.','O remédio ajuda, mas são os seus hábitos que sustentam o resultado.','Anotar o que você come é olhar para si com atenção, não com julgamento.','Força nas pernas, leveza na mente.','Cada aplicação registrada, cada copo de água: tudo soma.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
- vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Cuidar da saúde é dizer sim para a vida que você quer viver.','Escute seu corpo: ele fala antes de gritar.','Pedir ajuda também é um ato de coragem.','Descansar faz parte do caminho, não é desistir.','Você merece se sentir bem, por dentro e por fora.','Tem dias que só levantar já é uma vitória. Comemore.','Você inspira mais pessoas do que imagina.','Calma: as coisas boas também estão a caminho.','Seja a sua melhor companhia hoje.','O futuro agradece cada escolha corajosa de hoje.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
- perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','A balança mostra um número. O espelho e a roupa mostram o resto.','Menos pressa, mais constância: é assim que o peso vai embora e não volta.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
- manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
- ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Ganhar peso com saúde é constância no prato, refeição por refeição.','Cada refeição completa é um tijolinho a mais na sua construção.'],
- massa:['Músculo se constrói com treino, comida e descanso. Hoje é dia de fazer a sua parte.','Cada repetição a mais hoje é força a mais amanhã.','Proteína no prato, peso na barra, sono na cama. Simples assim.']};
+ all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','O treino mais difícil é o de calçar o tênis. Depois disso, é só seguir.','Proteína no prato é cuidado com o corpo que você está construindo.','O remédio ajuda, mas são os seus hábitos que sustentam o resultado.','Anotar o que você come é olhar para si com atenção, não com julgamento.','Força nas pernas, leveza na mente.','Cada aplicação registrada, cada copo de água: tudo soma.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
+ vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','A força que você constrói no treino vai com você para o resto da vida.','Ninguém começa forte. Todo mundo começa.','Cuidar da saúde é dizer sim para a vida que você quer viver.','Escute seu corpo: ele fala antes de gritar.','Pedir ajuda também é um ato de coragem.','Descansar faz parte do caminho, não é desistir.','Você merece se sentir bem, por dentro e por fora.','Tem dias que só levantar já é uma vitória. Comemore.','Você inspira mais pessoas do que imagina.','Calma: as coisas boas também estão a caminho.','Seja a sua melhor companhia hoje.','O futuro agradece cada escolha corajosa de hoje.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
+ perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','Musculação também emagrece: músculo gasta energia até quando você descansa.','A balança mostra um número. O espelho e a roupa mostram o resto.','Menos pressa, mais constância: é assim que o peso vai embora e não volta.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
+ manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Treinar para manter é investir na sua versão de daqui a 20 anos.','Equilíbrio é o seu superpoder.'],
+ ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Peso na academia e comida no prato: a dupla que constrói o seu corpo.','Ganhar peso com saúde é constância no prato, refeição por refeição.','Cada refeição completa é um tijolinho a mais na sua construção.'],
+ massa:['Músculo se constrói com treino, comida e descanso. Hoje é dia de fazer a sua parte.','Anote a carga de hoje: ver o número subir é o melhor combustível.','Descanso entre séries também é treino. Respeite o relógio.','Cada repetição a mais hoje é força a mais amanhã.','Proteína no prato, peso na barra, sono na cama. Simples assim.']};
 function motivPhrase(){const c=calc(),l=[...MOTIV.all,...MOTIV.vida,...(MOTIV[c?c.obj:'perder']||[])];return l[(doy()*7+(P.list.findIndex(x=>x.id===P.active)+1)*3)%l.length]}
 /* ---------- Notificações ---------- */
 function notifState(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -928,7 +960,9 @@ const BADGES=[
  {id:'b23',n:'Noite tranquila',d:'7 rituais da noite completos',c:'#5b5fc7',ic:'i-moon'},
  {id:'b24',n:'Melhor que ontem',d:'Superou a pontuação do dia anterior',c:'#1f8a5b',ic:'i-chart'},
  {id:'b25',n:'Nível Planta',d:'Chegou ao nível 4',c:'#3fa66f',ic:'i-leaf'},
- {id:'b26',n:'Tratamento em dia',d:'4 aplicações seguidas registradas',c:'#1f8a5b',ic:'i-check'}];
+ {id:'b26',n:'Tratamento em dia',d:'4 aplicações seguidas registradas',c:'#1f8a5b',ic:'i-check'},
+ {id:'b27',n:'Primeiro treino na academia',d:'Concluiu um treino da Academia',c:'#e8833a',ic:'i-dumbbell'},
+ {id:'b28',n:'Rato de academia',d:'10 treinos de academia',c:'#ff6b4a',ic:'i-dumbbell'}];
 
 /* ---------- Estado ---------- */
 const PKEY='leve.profiles';
@@ -1033,6 +1067,7 @@ function checkBadges(){
  if(levelInfo().i>=4)award('b25');
  if(S.med&&S.doses.length&&doseStreak()>=4)award('b26');
  if((S.scans||[]).length>=3)award('b19');
+ {const ng=S.gym&&S.gym.hist?S.gym.hist.length:0;if(ng>=1)award('b27');if(ng>=10)award('b28')}
  if(S.photoN>=2)award('b20');
 }
 function confetti(){
@@ -1140,6 +1175,7 @@ function vRotina(){
    ${chCards(9)||`<button class="card" data-act="challenges" style="width:100%;text-align:left"><h3>Comece um desafio</h3><p class="small muted" style="margin-top:4px">21 dias sem refrigerante, 14 dias de caminhada e outros. Pequenas metas, grandes mudanças.</p></button>`}
   </section>
   ${suppCard()}
+  ${gEntry()}
   ${workoutToday()}
   ${vWorkouts()}
   ${vMove()}
@@ -1418,6 +1454,8 @@ function moveSheet(){
  </form>`);
 }
 
+function gEntry(){const g=S.gym,wd=new Date().getDay(),c=g&&gCode(wd);
+ return `<a href="#academia" class="gym-entry">${gStage(c?gList(c)[0]:'supino','ent')}<span><span class="tiny" style="font-weight:700;letter-spacing:.04em;opacity:.85">ACADEMIA</span><b>${!g?'Monte seu treino de academia':c?(gDoneToday()?'Treino de hoje feito!':'Hoje: Treino '+gLetter(c)+' · '+GDAY[c].n):'Hoje é dia de descanso'}</b><span class="small" style="opacity:.9">${!g?'Exercícios animados, séries, descanso e cardio':c?'≈ '+gFmt(gDur(c))+' · '+gList(c).length+' exercícios + cardio':'Veja o plano da semana e os exercícios'}</span></span><span class="gchev" style="color:#fff">›</span></a>`}
 /* ---------- Treinos em casa ---------- */
 function wFor(){const c=calc();return WORKOUTS.filter(w=>w.g.includes(c.eff))}
 function wCard(w,big){return `<button class="wcard${big?' big':''}" data-act="wopen" data-id="${w.id}" style="--wc:${w.c}"><span class="wc-art">${wArt(w)}</span><span class="wc-b"><span class="tiny" style="font-weight:600;opacity:.85">${w.lvl} · ${wMin(w)} min</span><h3>${w.n}</h3>${big?`<span class="small" style="opacity:.9">${w.seq?'Intervalos de caminhada':w.ex.length+' exercícios · '+w.rounds+(w.rounds>1?' rodadas':' rodada')}</span>`:''}</span></button>`}
@@ -2417,8 +2455,376 @@ function drawChart(){
  <text x="${pl}" y="${H-8}" font-size="12" fill="var(--mut)">${fd(ws[0].d)}</text><text x="${W-pr}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mut)">${fd(ws[ws.length-1].d)}</text>`;
 }
 
+/* ---------- Academia: boneco animado ---------- */
+const GD=a=>a*Math.PI/180,gdir=a=>[Math.cos(GD(a)),Math.sin(GD(a))];
+const gadd=(p,a,l)=>[p[0]+Math.cos(GD(a))*l,p[1]+Math.sin(GD(a))*l];
+const glerp=(a,b,t)=>a+(b-a)*t;
+const GL={T:60,UA:32,FA:30,TH:42,SH:42,FT:13};
+function gIK(o,tg,l1,l2,s){const dx=tg[0]-o[0],dy=tg[1]-o[1];let d=Math.hypot(dx,dy);d=Math.min(d,l1+l2-.01);d=Math.max(d,Math.abs(l1-l2)+.5);
+ const base=Math.atan2(dy,dx)*180/Math.PI,off=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d))*180/Math.PI;const a1=base+s*off;const m=gadd(o,a1,l1);
+ return [a1,Math.atan2(tg[1]-m[1],tg[0]-m[0])*180/Math.PI]}
+/* pose: h:[x,y] hip, t: torso angle, a:[ua,fa] or ai:[x,y] (+as sign), l:[th,sh] or li:[x,y] (+ls), ft foot angle; far limb: a2,ai2,l2,li2,ft2 (default = near) */
+function gMix(A,B,k){const o={};for(const key in A){const a=A[key],b=B[key];if(b===undefined){o[key]=a;continue}
+ if(Array.isArray(a))o[key]=a.map((v,i)=>glerp(v,b[i],k));else if(typeof a==='number')o[key]=glerp(a,b,k);else o[key]=a}return o}
+function gRel(P,H,S,v){if(!v||!v.r)return v;const b=v.r==='S'?S:H;if(v.x!==undefined)return[b[0]+v.x,b[1]+v.y];const p=gadd(b,P.t,v.u||0);return gadd(p,P.t+90,v.v||0)}
+function gJoints(P){
+ const H=P.h,S=gadd(H,P.t,GL.T),hd=P.hd||0,N=gadd(gadd(S,P.t+hd,19),P.t+90,1.5);
+ const arm=(a,ai,s)=>{let ang=a;const tg=gRel(P,H,S,ai);if(tg)ang=gIK(S,tg,GL.UA,GL.FA,s);const E=gadd(S,ang[0],GL.UA);return{E,W:gadd(E,ang[1],GL.FA),ua:ang[0],fa:ang[1]}};
+ const leg=(l,li,s,ft)=>{let ang=l;const tg=gRel(P,H,S,li);if(tg)ang=gIK(H,tg,GL.TH,GL.SH,s);const K=gadd(H,ang[0],GL.TH),A=gadd(K,ang[1],GL.SH);return{K,A,T:gadd(A,ft,GL.FT),th:ang[0],sh:ang[1],ft}};
+ const r1=arm(P.a,P.ai,P.as??1),r2=arm(P.a2||P.a,P.ai2||P.ai,P.as2??P.as??1);
+ const g1=leg(P.l,P.li,P.ls??-1,P.ft??0),g2=leg(P.l2||P.l,P.li2||P.li,P.ls2??P.ls??-1,P.ft2??P.ft??0);
+ return{H,S,N,t:P.t,r1,r2,g1,g2}}
+/* desenho */
+const GC={b:'#2f7d5b',b2:'#1c4f3a',hl:'#ff6b4a',hl2:'#c94a2e',ln:'#ffffff2a',eq:'#8fa39a',eq2:'#5f746b',pl:'#2e3a35',band:'#d4f36b'};
+function gCap(c,p1,p2,r1,r2,col){const a=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]),n=a+Math.PI/2;c.fillStyle=col;c.beginPath();
+ c.arc(p1[0],p1[1],r1,n,n+Math.PI);c.arc(p2[0],p2[1],r2,n+Math.PI,n+2*Math.PI);c.closePath();c.fill()}
+function gEll(c,p,ang,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(p[0],p[1],rx,ry,GD(ang),0,Math.PI*2);c.fill()}
+function gAt(p1,ang,u,v){return gadd(gadd(p1,ang,u),ang+90,v)}
+function gArm(c,J,r,far,M){const col=far?GC.b2:GC.b,hl=far?GC.hl2:GC.hl,S=J.S;
+ gCap(c,S,r.E,7.5,5.2,col);
+ const bi=gAt(S,r.ua,15,-2.6),tr=gAt(S,r.ua,14,3);
+ gEll(c,tr,r.ua,10.5,5.6,M.triceps?hl:col);gEll(c,bi,r.ua,10.5,6.2,M.biceps?hl:col);
+ gCap(c,r.E,r.W,5.6,3.8,col);gEll(c,gAt(r.E,r.fa,8,-1),r.fa,8,4.6,col);
+ c.fillStyle=col;c.beginPath();c.arc(r.W[0],r.W[1],4.4,0,7);c.fill();
+ c.fillStyle=M.ombro?hl:col;c.beginPath();c.arc(...gAt(S,r.ua,3,0),10.5,0,7);c.fill()}
+function gLeg(c,J,g,far,M){const col=far?GC.b2:GC.b,hl=far?GC.hl2:GC.hl,H=J.H;
+ gCap(c,H,g.K,10.5,6.5,col);
+ gEll(c,gAt(H,g.th,19,-4.5),g.th,17.5,8,M.quad?hl:col);gEll(c,gAt(H,g.th,20,4),g.th,16,6.4,M.post?hl:col);
+ gCap(c,g.K,g.A,6.3,4.2,col);gEll(c,gAt(g.K,g.sh,13,4.6),g.sh,11,5.6,M.pant?hl:col);
+ gCap(c,g.A,g.T,4.4,3.2,col)}
+function gTorso(c,J,M){const H=J.H,t=J.t,P=(u,v)=>gAt(H,t,u,v);const col=GC.b;
+ c.fillStyle=col;c.beginPath();const pts=[[-2,-11],[14,-11],[30,-13],[46,-16],[58,-13],[63,-4],[63,7],[56,15],[46,18],[36,13],[24,10],[10,10],[-2,10]];
+ const q=pts.map(p=>P(p[0],p[1]));c.moveTo(...q[0]);for(let i=1;i<q.length;i++){const m=[(q[i][0]+q[(i+1)%q.length][0])/2,(q[i][1]+q[(i+1)%q.length][1])/2];c.quadraticCurveTo(q[i][0],q[i][1],m[0],m[1])}c.closePath();c.fill();
+ if(M.peito)gEll(c,P(45,8.5),t,11,6.5,GC.hl);
+ if(M.abd)gEll(c,P(21,6),t,14,4.6,GC.hl);
+ if(M.costas)gEll(c,P(40,-8),t,16,5.5,GC.hl);
+ if(M.lombar)gEll(c,P(14,-7),t,9,4,GC.hl);
+ c.strokeStyle=GC.ln;c.lineWidth=1.4;c.lineCap='round';c.beginPath();c.moveTo(...P(38,12));c.quadraticCurveTo(...P(40,4),...P(52,4));c.stroke();
+ if(!M.abd){c.beginPath();for(const u of[14,22,30]){c.moveTo(...P(u,4));c.lineTo(...P(u,8.5))}c.stroke()}
+ c.fillStyle=M.gluteo?GC.hl:col;c.beginPath();c.arc(...P(-1,-5),10.5,0,7);c.fill()}
+function gHead(c,J){const t=J.t;gCap(c,J.S,J.N,6.5,6,GC.b);c.fillStyle=GC.b;c.beginPath();c.arc(J.N[0],J.N[1],10.5,0,7);c.fill();
+ c.strokeStyle=GC.band;c.lineWidth=3;c.beginPath();c.arc(J.N[0],J.N[1],10.2,GD(t-130),GD(t-30));c.stroke();
+ const e=gAt(J.N,t,1,5.5);c.fillStyle='#fff';c.beginPath();c.arc(e[0],e[1],1.6,0,7);c.fill()}
+function gFigure(c,J,M){gArm(c,J,J.r2,1,M);gLeg(c,J,J.g2,1,M);gTorso(c,J,M);gLeg(c,J,J.g1,0,M);gHead(c,J);gArm(c,J,J.r1,0,M)}
+/* aparelhos */
+const gq={
+ rect(c,x,y,w,h,col=GC.eq,r=3){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},
+ line(c,a,b,w=4,col=GC.eq){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()},
+ circ(c,p,r,col){c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()},
+ plate(c,p,r){gq.circ(c,p,r,GC.pl);gq.circ(c,p,r*.72,'#46544e');gq.circ(c,p,r*.18,'#c9d3ce')},
+ db(c,p){gq.plate(c,p,7.5)},
+ bench(c,x1,x2,y,col=GC.eq){gq.rect(c,x1,y,x2-x1,8,col,4);gq.line(c,[x1+12,y+8],[x1+12,200],5,GC.eq2);gq.line(c,[x2-12,y+8],[x2-12,200],5,GC.eq2)},
+ cable(c,a,b){c.strokeStyle='#6d7f77';c.lineWidth=1.6;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();gq.circ(c,b,5,GC.eq2);gq.circ(c,b,2,'#c9d3ce')},
+ stack(c,x,top=20){gq.rect(c,x-6,top,12,180-top+20,GC.eq2,3);gq.rect(c,x-12,150,24,34,'#46544e',3);for(let i=0;i<4;i++)gq.rect(c,x-11,152+i*8,22,1.5,'#ffffff33',0)},
+ mat(c,x1,x2){gq.rect(c,x1,197,x2-x1,5,'#6fb08e',3)}
+};
+/* EXG: exercícios (pose A→B pela fase k; k2 = fase defasada p/ alternados; tm = tempo em s) */
+const gL=glerp,gHipA=(A,th,sh)=>gadd(gadd(A,sh+180,GL.SH),th+180,GL.TH);
+const gMR={quad:'Quadríceps',gluteo:'Glúteos',post:'Posterior de coxa',pant:'Panturrilha',peito:'Peitoral',costas:'Costas',lombar:'Lombar',ombro:'Ombros',biceps:'Bíceps',triceps:'Tríceps',abd:'Abdômen'};
+const gStand=(o={})=>Object.assign({h:[150,109],t:-90,a:[90,90],li:[150,193],ls:-1,ft:0},o);
+const EXG={
+ agacha:{n:'Agachamento livre',g:'Pernas',m:['quad','gluteo'],eq:'Barra livre',c:1,
+  pose(k){const th=gL(90,10,k),sh=gL(90,112,k);return{h:gHipA([150,193],th,sh),t:gL(-87,-50,k),l:[th,sh],ai:{r:'S',u:-1,v:-10},as:1,ai2:{r:'S',u:-1,v:-10}}},
+  fr(c,J){gq.plate(c,gAt(J.S,J.t,-1,-10),18)},
+  s:['Barra apoiada no trapézio, pés na largura dos ombros e pontas levemente para fora.','Desça levando o quadril para trás, como quem vai sentar numa cadeira.','Joelhos seguem a direção dos pés; peito aberto e costas retas.','Suba empurrando o chão com o pé inteiro e soltando o ar.'],x:'Não deixe os joelhos entrarem para dentro nem o calcanhar sair do chão.'},
+ legpress:{n:'Leg press 45°',g:'Pernas',m:['quad','gluteo'],eq:'Leg press',c:1,
+  pose(k){return{h:[95,158],t:-150,a:[66,14],l:[gL(-80,-44,k),gL(10,-44,k)],ft:gL(-118,-128,k)}},
+  bk(c,J){const H=J.H,t=J.t;gq.line(c,[40,198],[262,198],6,GC.eq2);gq.line(c,[118,196],[250,72],7,GC.eq2);gq.line(c,gAt(H,t,-10,-15),gAt(H,t,64,-15),11,GC.eq);gq.line(c,[78,172],[118,172],10,GC.eq);gq.line(c,[98,176],[98,198],6,GC.eq2)},
+  fr(c,J){const A=J.g1.A,f=J.g1.ft,b=gadd(A,-50,7);gq.line(c,gadd(b,f,-12),gadd(b,f,24),7,GC.eq);gq.plate(c,gadd(gadd(b,f,6),-50,16),15)},
+  s:['Costas e quadril bem apoiados no encosto.','Pés na plataforma na largura dos ombros.','Desça a plataforma até os joelhos formarem cerca de 90°.','Empurre sem travar totalmente os joelhos no final.'],x:'Não tire o quadril do banco no fundo do movimento.'},
+ extensora:{n:'Cadeira extensora',g:'Pernas',m:['quad'],eq:'Cadeira extensora',c:0,
+  pose(k){return{h:[132,142],t:-98,a:[96,40],l:[0,gL(88,4,k)],ft:gL(4,-70,k)}},
+  bk(c,J){const H=J.H,t=J.t;gq.line(c,gAt(H,t,-6,-15),gAt(H,t,52,-15),11,GC.eq);gq.rect(c,104,152,76,10,GC.eq,5);gq.line(c,[130,162],[130,198],7,GC.eq2);gq.line(c,[100,198],[200,198],6,GC.eq2);gq.circ(c,J.g1.K,6,GC.eq2)},
+  fr(c,J){const K=J.g1.K,p=gAt(K,J.g1.sh,34,-10);gq.line(c,K,p,4,GC.eq2);gq.circ(c,p,7.5,GC.pl)},
+  s:['Sente com as costas apoiadas e o joelho alinhado ao eixo da máquina.','Rolo apoiado logo acima do tornozelo.','Estenda as pernas até quase esticar, contraindo a coxa.','Volte devagar, controlando o peso.'],x:'Evite dar trancos ou usar impulso.'},
+ flexora:{n:'Mesa flexora',g:'Pernas',m:['post'],eq:'Mesa flexora',c:0,
+  pose(k){return{h:[138,136],t:-2,a:[104,62],l:[180,gL(180,282,k)],ft:gL(98,190,k)}},
+  bk(c,J){gq.rect(c,78,150,170,9,GC.eq,5);gq.line(c,[100,159],[100,198],6,GC.eq2);gq.line(c,[226,159],[226,198],6,GC.eq2)},
+  fr(c,J){const g=J.g1,p=gAt(g.K,g.sh,36,9);gq.line(c,g.K,p,3,GC.eq2);gq.circ(c,p,7.5,GC.pl)},
+  s:['Deite de barriga para baixo com o joelho logo após o fim do banco.','Rolo apoiado atrás do tornozelo.','Dobre os joelhos trazendo o calcanhar em direção ao bumbum.','Volte devagar sem deixar o peso bater.'],x:'Não tire o quadril do banco para ajudar.'},
+ stiff:{n:'Stiff',g:'Pernas',m:['post','gluteo','lombar'],eq:'Barra ou halteres',c:1,
+  pose(k){const th=gL(90,70,k),sh=gL(90,95,k);return{h:gHipA([150,193],th,sh),t:gL(-88,-14,k),l:[th,sh],a:[88,88]}},
+  fr(c,J){gq.plate(c,J.r1.W,17)},
+  s:['Em pé, barra na frente das coxas, joelhos levemente flexionados.','Leve o quadril para trás deslizando a barra rente às pernas.','Desça até sentir alongar atrás da coxa, coluna sempre reta.','Suba contraindo glúteos e posterior.'],x:'Não arredonde as costas. Movimento vem do quadril, não da coluna.'},
+ afundo:{n:'Afundo',g:'Pernas',m:['quad','gluteo'],eq:'Halteres',c:1,
+  pose(k){return{h:[gL(148,142,k),gL(118,150,k)],t:-88,a:[90,90],li:[182,193],li2:[108,190],ls:-1,ls2:-1,ft:0,ft2:38}},
+  fr(c,J){gq.db(c,J.r1.W)},bk(c,J){gq.db(c,J.r2.W)},
+  s:['Dê um passo à frente, tronco reto e halteres ao lado do corpo.','Desça o joelho de trás em direção ao chão.','O joelho da frente fica acima do tornozelo.','Suba empurrando com o pé da frente. Troque a perna.'],x:'Mantenha o tronco firme, sem inclinar para a frente.'},
+ elevpelv:{n:'Elevação pélvica',g:'Pernas',m:['gluteo','post'],eq:'Banco e barra',c:1,
+  pose(k){return{h:[gL(150,152,k),gL(182,150,k)],t:gL(-158,-178,k),li:[200,193],ls:-1,ai:{r:'H',u:3,v:17},as:-1,hd:gL(10,20,k)}},
+  bk(c,J){gq.bench(c,34,96,160)},fr(c,J){gq.plate(c,gAt(J.H,J.t,3,20),17)},
+  s:['Apoie a parte de cima das costas no banco e a barra sobre o quadril.','Pés firmes no chão, joelhos dobrados.','Suba o quadril até alinhar com joelhos e ombros.','Aperte o glúteo no alto e desça controlando.'],x:'Não arqueie a lombar no topo: quem sobe é o quadril.'},
+ panturrilha:{n:'Panturrilha em pé',g:'Pernas',m:['pant'],eq:'Halteres ou máquina',c:0,
+  pose(k){return gStand({h:[150,gL(109,98,k)],li:[150,gL(193,182,k)],ft:gL(0,50,k)})},
+  fr(c,J){gq.db(c,J.r1.W)},bk(c,J){gq.db(c,J.r2.W)},
+  s:['Em pé, pés paralelos, segurando halteres ou na máquina.','Suba na ponta dos pés o mais alto que conseguir.','Segure 1 segundo lá em cima.','Desça devagar até o calcanhar quase tocar o chão.'],x:'Faça o movimento completo, sem pressa.'},
+ supino:{n:'Supino reto',g:'Peito',m:['peito','triceps','ombro'],eq:'Barra e banco',c:1,
+  pose(k){return{h:[195,148],t:180,li:[240,193],ls:-1,ai:[gL(141,134,k),gL(128,88,k)],as:1,hd:-8}},
+  bk(c,J){gq.line(c,[120,200],[120,78],5,GC.eq2);gq.bench(c,88,214,160)},fr(c,J){gq.plate(c,J.r1.W,19)},
+  s:['Deite com os olhos abaixo da barra e os pés firmes no chão.','Mãos um pouco mais abertas que os ombros.','Desça a barra controlando até tocar de leve o meio do peito.','Empurre para cima soltando o ar.'],x:'Não tire o quadril do banco. Peça ajuda de alguém para cargas altas.'},
+ supinoinc:{n:'Supino inclinado com halteres',g:'Peito',m:['peito','ombro','triceps'],eq:'Halteres e banco inclinado',c:1,
+  pose(k){return{h:[178,152],t:-140,li:[226,193],ls:-1,ai:{r:'S',x:gL(10,4,k),y:gL(-6,-58,k)},as:1}},
+  bk(c,J){const H=J.H,t=J.t;gq.line(c,gAt(H,t,-8,-15),gAt(H,t,66,-15),11,GC.eq);gq.line(c,[158,166],[206,166],10,GC.eq);gq.line(c,[180,170],[180,198],6,GC.eq2);gq.line(c,gAt(H,t,20,-20),[140,198],6,GC.eq2);gq.db(c,J.r2.W)},
+  fr(c,J){gq.db(c,J.r1.W)},
+  s:['Banco entre 30° e 45°, costas bem apoiadas.','Halteres na altura do peito, cotovelos um pouco abaixo dos ombros.','Empurre para cima aproximando os halteres no alto.','Desça devagar até o alongamento do peito.'],x:'Não bata os halteres no topo nem deixe os cotovelos muito abertos.'},
+ flexao:{n:'Flexão de braço',g:'Peito',m:['peito','triceps','abd'],eq:'Peso do corpo',c:1,
+  pose(k){const f=gL(-17,-5.5,k),A=[44,182],H=gadd(A,f,84);return{h:H,t:f,li:A,ls:-1,ft:80,ai:[186,194],as:1,hd:8}},
+  s:['Mãos no chão um pouco mais abertas que os ombros.','Corpo reto da cabeça aos pés, abdômen firme.','Desça o peito até perto do chão.','Empurre o chão e volte. Iniciante: apoie os joelhos.'],x:'Não deixe o quadril cair nem subir demais.'},
+ puxada:{n:'Puxada frontal',g:'Costas',m:['costas','biceps'],eq:'Polia alta',c:1,
+  pose(k){return{h:[124,150],t:-97,l:[-3,90],ai:{r:'S',x:gL(16,10,k),y:gL(-58,-2,k)},as:1}},
+  bk(c,J){gq.line(c,[205,12],[205,198],8,GC.eq2);gq.line(c,[140,12],[205,12],6,GC.eq2);gq.rect(c,98,160,62,9,GC.eq,5);gq.line(c,[124,169],[124,198],6,GC.eq2);gq.rect(c,150,128,22,9,GC.eq,5);gq.cable(c,J.r1.W,[150,14])},
+  fr(c,J){gq.line(c,gadd(J.r1.W,0,-6),gadd(J.r1.W,0,8),5,GC.pl)},
+  s:['Sente com as coxas presas no apoio e segure a barra aberta.','Peito aberto e leve inclinação do tronco para trás.','Puxe a barra até a parte de cima do peito levando os cotovelos para baixo.','Volte devagar até esticar os braços.'],x:'Não puxe atrás da nuca nem balance o corpo.'},
+ remadabx:{n:'Remada baixa',g:'Costas',m:['costas','biceps'],eq:'Polia baixa',c:1,
+  pose(k){return{h:[95,172],t:gL(-76,-97,k),li:[170,180],ls:-1,ft:-60,ai:[gL(170,120,k),gL(128,142,k)],as:1}},
+  bk(c,J){gq.rect(c,60,184,90,9,GC.eq,5);gq.line(c,[178,166],[178,198],7,GC.eq2);gq.stack(c,250,70);gq.line(c,[52,198],[262,198],6,GC.eq2);gq.cable(c,J.r1.W,[240,150])},
+  fr(c,J){gq.line(c,gadd(J.r1.W,90,-6),gadd(J.r1.W,90,6),5,GC.pl)},
+  s:['Sente com os pés apoiados e joelhos levemente dobrados.','Coluna reta e peito aberto.','Puxe o puxador até o abdômen, levando os cotovelos para trás.','Aproxime as escápulas e volte devagar.'],x:'Não jogue o tronco para trás para puxar.'},
+ remadacurv:{n:'Remada curvada',g:'Costas',m:['costas','biceps','lombar'],eq:'Barra',c:1,
+  pose(k){return{h:gHipA([150,193],74,100),t:-24,l:[74,100],ai:[gL(203,176,k),gL(146,124,k)],as:1}},
+  fr(c,J){gq.plate(c,J.r1.W,17)},
+  s:['Joelhos levemente dobrados e tronco inclinado à frente, coluna reta.','Barra com os braços estendidos abaixo dos ombros.','Puxe a barra até a barriga levando os cotovelos para trás.','Desça controlando.'],x:'Não arredonde as costas. Se doer a lombar, use carga menor.'},
+ barra:{n:'Barra fixa',g:'Costas',m:['costas','biceps'],eq:'Barra fixa (ou gráviton)',c:1,
+  pose(k){const S=[gL(145,142,k),gL(78,38,k)],t=gL(-90,-84,k);return{h:gadd(S,t+180,60),t,ai:[150,18],as:1,l:[100,160],ft:60}},
+  bk(c,J){gq.line(c,[150,14],[236,14],6,GC.eq2);gq.line(c,[236,14],[236,198],8,GC.eq2);gq.line(c,[200,198],[262,198],6,GC.eq2)},
+  fr(c,J){gq.circ(c,[150,18],5,GC.pl)},
+  s:['Segure a barra com as mãos um pouco mais abertas que os ombros.','Comece pendurado, braços quase esticados.','Puxe o corpo até o queixo passar a barra.','Desça devagar. Iniciante: use o gráviton ou elástico.'],x:'Evite balançar as pernas para ganhar impulso.'},
+ desenvolv:{n:'Desenvolvimento',g:'Ombros',m:['ombro','triceps'],eq:'Halteres e banco',c:1,
+  pose(k){return{h:[140,150],t:-92,l:[0,90],ai:{r:'S',x:gL(8,4,k),y:gL(-10,-60,k)},as:1}},
+  bk(c,J){const H=J.H,t=J.t;gq.line(c,gAt(H,t,-6,-15),gAt(H,t,58,-15),11,GC.eq);gq.rect(c,112,162,56,9,GC.eq,5);gq.line(c,[138,171],[138,198],6,GC.eq2);gq.db(c,J.r2.W)},
+  fr(c,J){gq.db(c,J.r1.W)},
+  s:['Sente com as costas apoiadas.','Halteres na altura das orelhas, cotovelos abaixo das mãos.','Empurre para cima até quase esticar os braços.','Desça devagar até a altura das orelhas.'],x:'Não arqueie a lombar. Abdômen firme.'},
+ elevfront:{n:'Elevação frontal',g:'Ombros',m:['ombro'],eq:'Halteres',c:0,
+  pose(k){return gStand({a:[gL(84,-4,k),gL(84,-8,k)]})},
+  fr(c,J){gq.db(c,J.r1.W)},bk(c,J){gq.db(c,J.r2.W)},
+  s:['Em pé, halteres na frente das coxas.','Braços quase esticados, cotovelos levemente dobrados.','Suba os halteres à frente até a altura dos ombros.','Desça devagar.'],x:'Não balance o corpo para subir o peso.'},
+ rosca:{n:'Rosca direta',g:'Bíceps',m:['biceps'],eq:'Barra',c:0,
+  pose(k){return gStand({a:[88,gL(84,-62,k)]})},
+  fr(c,J){gq.plate(c,J.r1.W,14)},
+  s:['Em pé, barra com as palmas para cima, cotovelos colados ao corpo.','Suba a barra dobrando só os cotovelos.','Contraia o bíceps no alto.','Desça devagar até esticar os braços.'],x:'Não mova os cotovelos para a frente nem jogue o tronco.'},
+ martelo:{n:'Rosca martelo',g:'Bíceps',m:['biceps'],eq:'Halteres',c:0,alt:1,
+  pose(k,k2){return gStand({a:[88,gL(84,-62,k)],a2:[88,gL(84,-62,k2)]})},
+  fr(c,J){gq.db(c,J.r1.W)},bk(c,J){gq.db(c,J.r2.W)},
+  s:['Em pé, halteres ao lado do corpo com as palmas viradas uma para a outra.','Suba um braço de cada vez, cotovelo parado.','Mantenha a pegada neutra durante todo o movimento.','Desça devagar e troque de braço.'],x:'Não gire o punho nem balance o tronco.'},
+ tricpulley:{n:'Tríceps na polia',g:'Tríceps',m:['triceps'],eq:'Polia alta com corda',c:0,
+  pose(k){return gStand({h:[140,109],t:-82,li:[146,193],a:[96,gL(-36,86,k)]})},
+  bk(c,J){gq.stack(c,232,18);gq.line(c,[210,16],[232,16],5,GC.eq2);gq.cable(c,J.r1.W,[210,20])},
+  fr(c,J){gq.line(c,gadd(J.r1.W,90,-2),gadd(J.r1.W,90,10),4,'#b48a4a')},
+  s:['De frente para a polia, cotovelos colados ao corpo.','Segure a corda com o tronco levemente inclinado.','Empurre para baixo até esticar os braços, abrindo a corda no final.','Volte até a altura do peito, sem mexer os cotovelos.'],x:'Só o antebraço se move; ombros parados.'},
+ tricbanco:{n:'Tríceps no banco',g:'Tríceps',m:['triceps'],eq:'Banco',c:0,
+  pose(k){return{h:[gL(116,118,k),gL(158,184,k)],t:-96,ai:[96,158],as:-1,li:[198,193],ls:-1}},
+  bk(c,J){gq.bench(c,30,100,160)},
+  s:['Mãos na borda do banco atrás do corpo, dedos para a frente.','Pernas à frente, calcanhares no chão.','Desça dobrando os cotovelos até cerca de 90°.','Empurre o banco para subir.'],x:'Mantenha as costas perto do banco e os ombros longe das orelhas.'},
+ tricesta:{n:'Tríceps testa',g:'Tríceps',m:['triceps'],eq:'Barra W e banco',c:0,
+  pose(k){return{h:[195,148],t:180,li:[240,193],ls:-1,a:[-100,gL(-92,-212,k)],hd:-8}},
+  bk(c,J){gq.bench(c,88,214,160)},fr(c,J){gq.plate(c,J.r1.W,13)},
+  s:['Deitado no banco, barra com os braços esticados acima do peito.','Braços levemente inclinados para trás.','Dobre só os cotovelos levando a barra perto da testa.','Estenda os braços de volta.'],x:'Cotovelos apontados para cima e parados; use carga leve.'},
+ abdominal:{n:'Abdominal supra',g:'Abdômen',m:['abd'],eq:'Colchonete',c:0,
+  pose(k){return{h:[160,185],t:gL(180,207,k),li:[206,192],ls:-1,ai:{r:'S',u:17,v:-8},as:1,hd:gL(0,12,k)}},
+  bk(c,J){gq.mat(c,40,240)},
+  s:['Deite com joelhos dobrados e pés no chão.','Mãos atrás da cabeça, sem puxar o pescoço.','Suba o tronco até tirar as escápulas do chão, soltando o ar.','Desça devagar.'],x:'Olhe para o teto, não puxe a cabeça com as mãos.'},
+ prancha:{n:'Prancha',g:'Abdômen',m:['abd','lombar'],eq:'Colchonete',c:0,time:1,
+  pose(k){const f=gL(-10,-11.5,k),A=[44,184];return{h:gadd(A,f,84),t:f,li:A,ft:80,a:[92,0],hd:6}},
+  bk(c,J){gq.mat(c,30,240)},
+  s:['Antebraços no chão, cotovelos abaixo dos ombros.','Corpo reto da cabeça aos pés.','Contraia abdômen e glúteos.','Respire normalmente e segure o tempo indicado.'],x:'Não deixe o quadril cair nem empinar.'},
+ elevpernas:{n:'Elevação de pernas',g:'Abdômen',m:['abd'],eq:'Colchonete',c:0,
+  pose(k){return{h:[150,186],t:180,l:[gL(-8,-86,k),gL(-6,-84,k)],ft:gL(-84,-8,k),a:[2,0]}},
+  bk(c,J){gq.mat(c,40,250)},
+  s:['Deitado, braços ao lado do corpo e lombar apoiada.','Pernas esticadas juntas.','Suba as pernas até ficarem na vertical.','Desça devagar sem encostar os pés no chão.'],x:'Se a lombar descolar do chão, dobre um pouco os joelhos.'},
+ esteira:{n:'Esteira',g:'Cardio',m:['quad','pant'],eq:'Esteira',cardio:1,per:1.1,
+  pose(k,k2,tm){const p=tm/1.1*Math.PI*2,lg=q=>{const th=90-26*Math.sin(q),b=46*Math.pow(Math.max(0,Math.cos(q)),1.4);return[th,th+4+b,b*.35]};
+   const a=lg(p),b=lg(p+Math.PI),ext=x=>42*Math.sin(GD(x[0]))+42*Math.sin(GD(x[1]));const hy=193-Math.max(ext(a),ext(b));
+   return{h:[140,hy],t:-84,l:[a[0],a[1]],l2:[b[0],b[1]],ft:a[2],ft2:b[2],a:[90+30*Math.sin(p),15+30*Math.sin(p)],a2:[90-30*Math.sin(p),15-30*Math.sin(p)]}},
+  bk(c,J,tm){gq.line(c,[226,196],[240,86],7,GC.eq2);gq.line(c,[240,90],[200,96],5,GC.eq);gq.rect(c,226,74,26,16,GC.eq2,4)},
+  fr(c,J,tm){gq.rect(c,50,197,190,8,'#46544e',4);c.fillStyle='#ffffff44';const o=(tm*80)%24;for(let x=56-o;x<236;x+=24)if(x>52)c.fillRect(x,199,8,2)},
+  s:['Comece caminhando 3 a 5 minutos para aquecer.','Postura ereta, olhar para a frente, sem se pendurar no apoio.','Aumente a velocidade ou a inclinação aos poucos.','Termine com 3 minutos mais devagar.'],x:'Inclinação com caminhada rápida é ótima para quem está começando.'},
+ bike:{n:'Bicicleta ergométrica',g:'Cardio',m:['quad','pant'],eq:'Bike',cardio:1,
+  pose(k,k2,tm){const q=tm*360/1.0,C=[166,176],r=17,p1=gadd(C,q,r),p2=gadd(C,q+180,r);return{h:[124,116],t:-58,li:[p1[0]-5,p1[1]-4],li2:[p2[0]-5,p2[1]-4],ls:-1,ft:10,ai:[208,104],as:1}},
+  bk(c,J,tm){const C=[166,176];gq.circ(c,[214,168],24,GC.eq2);gq.circ(c,[214,168],9,GC.eq);gq.line(c,[100,198],[246,198],7,GC.eq2);gq.line(c,[124,128],C,7,GC.eq);gq.line(c,C,[214,168],6,GC.eq);gq.line(c,[214,168],[212,104],6,GC.eq);gq.line(c,[212,104],[204,102],5,GC.eq);gq.line(c,[110,126],[138,126],8,GC.pl);gq.line(c,[150,198],[166,176],6,GC.eq2);
+   const q=tm*360,p2=gadd(C,q+180,17);gq.line(c,C,p2,4,'#46544e')},
+  fr(c,J,tm){const C=[166,176],q=tm*360,p1=gadd(C,q,17);gq.line(c,C,p1,4,'#46544e');gq.circ(c,C,5,'#46544e');gq.line(c,[p1[0]-6,p1[1]],[p1[0]+6,p1[1]],4,GC.pl)},
+  s:['Ajuste o banco: com o pedal embaixo, o joelho fica levemente dobrado.','Tronco firme, mãos leves no guidão.','Pedale em ritmo constante e ajuste a carga.','Para intervalos: 30 s mais forte e 60 s leve.'],x:'Banco muito baixo força o joelho; ajuste antes de começar.'}
+};
+function gPose(id,tm){const e=EXG[id],T=e.per||2.8,ph=(tm%T)/T,ease=x=>(1-Math.cos(2*Math.PI*x))/2;return e.pose(ease(ph),ease((ph+.5)%1),tm)}
+function gDraw(cv,id,tm){const e=EXG[id];if(!e)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||300,h=w*220/300;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ const c=cv.getContext('2d');c.setTransform(cv.width/300,0,0,cv.width/300,0,0);c.clearRect(0,0,300,220);
+ c.fillStyle='#0000000f';c.beginPath();c.ellipse(150,201,120,6,0,0,7);c.fill();gq.line(c,[14,200],[286,200],2,'#00000014');
+ const P=gPose(id,tm),J=gJoints(P),M={};(e.m||[]).forEach(x=>M[x]=1);
+ if(e.bk)e.bk(c,J,tm);gFigure(c,J,M);if(e.fr)e.fr(c,J,tm)}
+
+/* ---------- Academia: plano, telas e modo treino ---------- */
+const GOBJ={perder:{sets:3,reps:'12 a 15',rest:60,rc:75,card:25,ci:'Moderado: dá para falar, mas não cantar.',cn:'queimar mais calorias'},
+ manter:{sets:3,reps:'10 a 12',rest:75,rc:90,card:20,ci:'Moderado: dá para falar, mas não cantar.',cn:'saúde do coração'},
+ ganhar:{sets:3,reps:'8 a 12',rest:90,rc:120,card:10,ci:'Leve: só para aquecer o coração, sem gastar a energia do ganho.',cn:'coração forte sem atrapalhar o ganho'},
+ massa:{sets:4,reps:'8 a 12',rest:90,rc:120,card:10,ci:'Leve: protege o coração sem roubar energia do músculo.',cn:'coração forte sem atrapalhar a hipertrofia'}};
+const GLV=[{n:'Iniciante',d:'Até 6 meses de treino',max:5,ds:-1},{n:'Intermediário',d:'De 6 meses a 2 anos',max:6,ds:0},{n:'Avançado',d:'Mais de 2 anos',max:7,ds:1}];
+const GDAY={A:{n:'Corpo inteiro A',ex:['agacha','supino','puxada','desenvolv','stiff','prancha','rosca']},
+ B:{n:'Corpo inteiro B',ex:['legpress','supinoinc','remadabx','elevpelv','elevfront','abdominal','tricpulley']},
+ C:{n:'Corpo inteiro C',ex:['afundo','flexao','remadacurv','extensora','flexora','martelo','elevpernas']},
+ SA:{n:'Superiores A',ex:['supino','puxada','supinoinc','remadabx','desenvolv','rosca','tricpulley']},
+ IA:{n:'Inferiores A',ex:['agacha','legpress','extensora','flexora','panturrilha','prancha','abdominal']},
+ SB:{n:'Superiores B',ex:['flexao','remadacurv','barra','elevfront','martelo','tricesta','tricbanco']},
+ IB:{n:'Inferiores B',ex:['stiff','afundo','elevpelv','extensora','panturrilha','elevpernas','flexora']},
+ PU:{n:'Peito, ombro e tríceps',ex:['supino','supinoinc','desenvolv','elevfront','tricpulley','tricesta','flexao']},
+ PL:{n:'Costas e bíceps',ex:['puxada','remadabx','remadacurv','barra','rosca','martelo','abdominal']},
+ LE:{n:'Pernas e glúteos',ex:['agacha','legpress','extensora','flexora','elevpelv','panturrilha','prancha']}};
+const GSPLIT={2:['A','B'],3:['A','B','C'],4:['SA','IA','SB','IB'],5:['PU','PL','LE','SA','IB'],6:['PU','PL','LE','PU','PL','LE']};
+const GSPN={2:'Corpo inteiro A/B',3:'Corpo inteiro A/B/C',4:'Superiores e inferiores',5:'Empurrar, puxar e pernas + 2',6:'Empurrar, puxar e pernas ×2'};
+const GDEF={2:[1,4],3:[1,3,5],4:[1,2,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5,6]};
+const GWD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],GWDL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const GGRP=['Peito','Costas','Ombros','Bíceps','Tríceps','Pernas','Abdômen','Cardio'];
+let gSel=null,gFil='Todos',gTmp=null,GS=null;
+const gEff=()=>{const c=calc();return c?c.eff:'manter'};
+const gLetter=code=>code.length===1?code:{SA:'S',IA:'I',SB:'S',IB:'I',PU:'E',PL:'P',LE:'P'}[code];
+function gCode(wd){const g=S.gym;if(!g)return null;const d=[...g.days].sort((a,b)=>((a+6)%7)-((b+6)%7));const i=d.indexOf(wd);return i<0?null:GSPLIT[d.length][i]}
+function gRx(id){const e=EXG[id],o=GOBJ[gEff()],l=GLV[(S.gym||{lvl:0}).lvl];
+ let sets=o.sets+(e.c?l.ds:Math.min(0,l.ds));sets=Math.max(2,Math.min(5,sets));
+ const reps=e.time?['20 a 30 s','30 a 45 s','45 a 60 s'][(S.gym||{lvl:0}).lvl]:['panturrilha','abdominal','elevpernas'].includes(id)?'15 a 20':o.reps;
+ const rest=e.g==='Abdômen'?45:e.c?o.rc:o.rest;return{sets,reps,rest}}
+function gList(code){const l=GLV[S.gym.lvl];return GDAY[code].ex.slice(0,l.max)}
+function gCard(){const g=S.gym,o=GOBJ[gEff()];let m=o.card;if(g.lvl===0&&m>20)m=20;return{id:g.card||'esteira',min:m}}
+function gDur(code){const l=gList(code);let s=8*60;l.forEach(id=>{const r=gRx(id);s+=r.sets*(45+r.rest)});s+=gCard().min*60;return Math.round(s/300)*5}
+const gFmt=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+pad(m%60):'');
+const gRestF=s=>s>=60?(s%60?Math.floor(s/60)+' min '+s%60+' s':s/60+' min'):s+' s';
+const gStage=(id,cls='')=>`<span class="gx-stage ${cls}"><canvas data-gx="${id}" aria-hidden="true"></canvas></span>`;
+function gLast(id){const x=S.gym&&S.gym.log&&S.gym.log[id];return x&&x.kg?x:null}
+function gDoneToday(){return S.gym&&(S.gym.hist||[]).some(h=>h.d===today())}
+
+/* animação: só canvases visíveis */
+let gIO=null,gVis=new Set(),gRAF=0,gT0=performance.now();
+const gReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gHook(){if(!gIO&&'IntersectionObserver' in window)gIO=new IntersectionObserver(es=>es.forEach(x=>{x.isIntersecting?gVis.add(x.target):gVis.delete(x.target)}));
+ document.querySelectorAll('canvas[data-gx]').forEach(cv=>{if(cv._g)return;cv._g=1;const id=cv.dataset.gx;gDraw(cv,id,(EXG[id].per||2.8)/2);if(gIO)gIO.observe(cv)});
+ if(!gRAF&&!gReduce)gRAF=requestAnimationFrame(gLoop)}
+function gLoop(now){const tm=(now-gT0)/1000;let any=false;
+ gVis.forEach(cv=>{if(!cv.isConnected){gVis.delete(cv);return}any=true;gDraw(cv,cv.dataset.gx,tm+(+cv.dataset.off||0))});
+ gRAF=(any||document.querySelector('canvas[data-gx]'))?requestAnimationFrame(gLoop):0}
+
+/* tela Academia */
+function vAcademia(){
+ const g=S.gym,o=GOBJ[gEff()],wd=new Date().getDay();if(gSel===null)gSel=wd;
+ const head=`<div class="row" style="gap:12px"><a href="#rotina" class="iconbtn" aria-label="Voltar para Rotina" style="text-decoration:none;font-size:24px">‹</a><div><h1>Academia</h1><p class="small muted">Treino por dia, séries, descanso e cardio</p></div></div>`;
+ const lib=gLib();
+ if(!g)return `<div class="wrap view">${head}
+  <section class="gym-hero">${gStage('supino','hero')}<div style="padding:4px 18px 18px"><h2 style="color:#fff">Seu treino montado em 1 minuto</h2>
+  <p class="small" style="opacity:.92;margin-top:6px">Escolha os dias e o seu nível. O Leve monta o que treinar em cada dia, com séries, repetições, minutos de descanso e cardio de acordo com o seu objetivo.</p>
+  <button class="btn full" style="margin-top:14px;background:#fff;color:#0f2a1e;min-height:52px" data-act="gsetup">${ic('i-plus')}Montar meu plano</button></div></section>
+  ${gGuide()}${lib}${gSafe()}</div>`;
+ const code=gCode(gSel),isT=gSel===wd;
+ const strip=`<div class="gweek">${[1,2,3,4,5,6,0].map(d=>{const c=gCode(d);return`<button data-act="gsel" data-v="${d}" aria-pressed="${d===gSel}" class="${c?'on':''} ${d===wd?'td':''}"><span>${GWD[d]}</span><b>${c?gLetter(c):'–'}</b></button>`}).join('')}</div>`;
+ let day;
+ if(!code)day=`<section class="card"><div class="row" style="gap:12px"><span class="sos-ic" style="background:var(--card2);color:var(--g2)">${ic('i-moon')}</span><div><h3>${GWDL[gSel]}: descanso</h3><p class="small muted">O músculo cresce na recuperação.</p></div></div>
+  <ul class="gtips"><li>Se quiser se mexer: caminhada leve de 20 a 30 min ou alongamento.</li><li>Durma bem: de 7 a 9 horas ajudam na recuperação.</li><li>Mantenha a proteína e a água em dia.</li></ul></section>`;
+ else{const l=gList(code),cd=gCard(),done=isT&&gDoneToday();
+  day=`<section class="card gday">
+   <div class="row between" style="align-items:flex-start;gap:10px"><div><span class="tiny muted" style="font-weight:600">${GWDL[gSel].toUpperCase()}${isT?' · HOJE':''}</span><h2 style="margin-top:2px">Treino ${gLetter(code)} · ${GDAY[code].n}</h2></div><span class="gbig">${gLetter(code)}</span></div>
+   <div class="row wrapx" style="gap:6px;margin-top:10px"><span class="pill">⏱ ≈ ${gFmt(gDur(code))}</span><span class="pill">${l.length} exercícios</span><span class="pill">Descanso ${gRestF(gRx(l[0]).rest)}</span><span class="pill">Cardio ${cd.min} min</span></div>
+   ${done?`<div class="row" style="gap:10px;margin-top:14px"><span class="sos-ic" style="background:var(--g);color:#fff">${ic('i-check')}</span><b>Treino de hoje concluído!</b></div>`:`<button class="btn full" style="margin-top:14px;min-height:54px;font-size:17px" data-act="gstart" data-v="${code}">${ic('i-run')}${isT?'Começar treino':'Fazer este treino agora'}</button>`}
+   <ol class="glist">
+    <li class="gx warm"><span class="gnum">🔥</span><span><b>Aquecimento</b><span class="small muted">5 a 8 min de ${EXG[cd.id].n.toLowerCase()} leve + 1 série leve do 1º exercício</span></span></li>
+    ${l.map((id,i)=>{const r=gRx(id),ls=gLast(id);return`<li><button class="gx" data-act="gex" data-id="${id}">${gStage(id,'sm')}<span><b>${i+1}. ${EXG[id].n}</b><span class="small muted">${r.sets} × ${r.reps} · descanso ${gRestF(r.rest)}</span>${ls?`<span class="tiny" style="color:var(--g2);font-weight:600">Última carga: ${ls.kg} kg</span>`:''}</span><span class="gchev">›</span></button></li>`}).join('')}
+    <li><button class="gx" data-act="gex" data-id="${cd.id}">${gStage(cd.id,'sm')}<span><b>Cardio · ${EXG[cd.id].n}</b><span class="small muted">${cd.min} min · ${o.ci.split(':')[0].toLowerCase()}</span></span><span class="gchev">›</span></button></li>
+   </ol></section>`}
+ const n=(g.hist||[]).length,wk=(g.hist||[]).filter(h=>h.d>=weekStart()).length;
+ return `<div class="wrap view">${head}
+  <section class="card"><div class="row between"><div><b>${g.days.length} dias por semana</b><p class="small muted">${GSPN[g.days.length]} · ${GLV[g.lvl].n}</p></div><button class="chip" data-act="gsetup">Ajustar</button></div>
+   <div class="row between" style="margin-top:12px"><span class="small">Esta semana: <b>${wk} de ${g.days.length}</b> treinos</span><span class="pill">${n} no total</span></div>
+   <div class="progress" style="margin-top:8px"><i style="width:${Math.min(1,wk/g.days.length)*100}%"></i></div></section>
+  ${strip}${day}${gGuide()}${lib}${gSafe()}</div>`;
+}
+function gGuide(){const o=GOBJ[gEff()],e=gEff(),on={perder:'emagrecer',manter:'manter o peso',ganhar:'ganhar peso',massa:'ganhar massa muscular'}[e];
+ return `<section><h2 style="margin-bottom:10px">Guia rápido para ${on}</h2><div class="gguide">
+  <div><b>${o.sets} séries</b><span>por exercício</span></div><div><b>${o.reps}</b><span>repetições</span></div>
+  <div><b>${gRestF(o.rest)}</b><span>de descanso</span></div><div><b>${gRestF(o.rc)}</b><span>nos exercícios pesados</span></div>
+  <div><b>${o.card} min</b><span>de cardio</span></div><div><b>${e==='ganhar'||e==='massa'?'60 a 90':'45 a 75'} min</b><span>de treino no total</span></div></div>
+  <p class="small muted" style="margin-top:10px">${o.ci} Cardio depois da musculação, para ${o.cn}. Treinar mais de 1h30 não traz mais resultado: qualidade vale mais que tempo.</p></section>`}
+function gLib(){const l=Object.keys(EXG).filter(id=>gFil==='Todos'||EXG[id].g===gFil);
+ return `<section><h2 style="margin-bottom:10px">Como fazer cada exercício</h2>
+  <div class="scroll" style="padding-bottom:10px">${['Todos',...GGRP].map(x=>`<button class="chip" data-act="gfil" data-v="${x}" aria-pressed="${gFil===x}" style="flex:none">${x}</button>`).join('')}</div>
+  <div class="glib">${l.map(id=>`<button data-act="gex" data-id="${id}">${gStage(id)}<b>${EXG[id].n}</b><span class="tiny muted">${EXG[id].g} · ${EXG[id].eq}</span></button>`).join('')}</div></section>`}
+function gSafe(){return `<p class="note">Antes de começar a treinar, passe por uma avaliação médica. Se puder, peça a um profissional de educação física para ajustar o treino e corrigir a postura. Técnica primeiro, carga depois. Sentiu dor forte, tontura ou falta de ar? Pare e procure um médico.</p>`}
+function gExSheet(id){const e=EXG[id],o=GOBJ[gEff()];const r=e.cardio?null:gRx(id),ls=gLast(id);
+ openSheet(`${gStage(id,'big')}<h2 id="sheetTitle" style="margin-top:14px">${e.n}</h2>
+ <div class="row wrapx" style="gap:6px;margin-top:8px">${e.m.map(m=>`<span class="pill gm">${gMR[m]}</span>`).join('')}<span class="pill">${e.eq}</span></div>
+ ${r?`<div class="gguide" style="margin-top:14px"><div><b>${r.sets}</b><span>séries</span></div><div><b>${r.reps}</b><span>${e.time?'por série':'repetições'}</span></div><div><b>${gRestF(r.rest)}</b><span>descanso</span></div></div>`
+  :`<div class="gguide" style="margin-top:14px"><div><b>${S.gym?gCard().min:o.card} min</b><span>no fim do treino</span></div><div><b>${o.ci.split(':')[0]}</b><span>intensidade</span></div></div>`}
+ <h3 style="margin-top:16px">Como fazer</h3><ol class="gsteps">${e.s.map(x=>`<li>${x}</li>`).join('')}</ol>
+ <div class="warn" style="margin-top:12px"><b>Atenção:</b> ${e.x}</div>
+ ${e.cardio?'':`<p class="small muted" style="margin-top:10px">Respiração: solte o ar na hora do esforço e puxe ao voltar. Escolha uma carga em que as últimas 2 repetições fiquem difíceis, mas com a postura perfeita.</p>`}
+ ${ls?`<p class="small" style="margin-top:8px">Sua última carga: <b>${ls.kg} kg</b> em ${new Date(ls.d+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}</p>`:''}
+ <p class="tiny muted" style="margin-top:8px">Em destaque, em vermelho, os músculos mais trabalhados.</p>`);gHook()}
+function gSetupHtml(){const t=gTmp,n=t.days.length,ok=n>=2&&n<=6;
+ return `<h2 id="sheetTitle">Montar plano de academia</h2>
+ <div class="field" style="margin-top:12px"><label>Quais dias você vai treinar?</label><div class="gweek pick">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-act="gday" data-v="${d}" aria-pressed="${t.days.includes(d)}"><span>${GWD[d]}</span></button>`).join('')}</div>
+  <span class="note">${ok?`${n} dias: ${GSPN[n]}.`:'Escolha de 2 a 6 dias. Deixe pelo menos 1 dia de descanso.'} ${n>=4?'':'Dica: dias alternados ajudam na recuperação.'}</span></div>
+ <div class="field"><label>Seu nível</label><div style="display:grid;gap:8px">${GLV.map((l,i)=>`<button type="button" class="opt" data-act="glvl" data-v="${i}" aria-pressed="${t.lvl===i}"><b>${l.n}</b><span class="small muted" style="display:block">${l.d}</span></button>`).join('')}</div></div>
+ <div class="field"><label>Cardio preferido</label><div class="seg">${['esteira','bike'].map(x=>`<button type="button" data-act="gcard" data-v="${x}" aria-pressed="${t.card===x}">${EXG[x].n}</button>`).join('')}</div></div>
+ <button class="btn full" style="min-height:54px;margin-top:6px" data-act="gsave" ${ok?'':'disabled'}>Salvar plano</button>
+ <p class="note" style="margin-top:8px">Séries, repetições, descanso e cardio são ajustados ao seu objetivo: ${OBJ[gEff()].n.toLowerCase()}.</p>`}
+function gSetup(){const g=S.gym;gTmp=g?{days:[...g.days],lvl:g.lvl,card:g.card}:{days:[...GDEF[3]],lvl:0,card:'esteira'};openSheet(gSetupHtml())}
+function gSetupUp(){const b=$('#sheetBody');if(b)b.innerHTML=gSetupHtml()}
+
+/* modo treino */
+function gStart(code){const l=gList(code);closeSheet();
+ GS={code,q:l.map(id=>({id,...gRx(id)})),i:-1,set:1,ph:'warm',left:300,tot:300,paused:false,t0:Date.now(),done:0,vol:0,kg:{}};
+ GS.allSets=GS.q.reduce((a,x)=>a+x.sets,0);
+ try{GS.ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ (async()=>{try{if(navigator.wakeLock)GS.lock=await navigator.wakeLock.request('screen')}catch(e){}})();
+ $('#player').classList.add('on');document.body.style.overflow='hidden';
+ GS.tm=setInterval(gTick,1000);gDrawS()}
+function gBeep(f=880,d=.15){try{if(!GS||!GS.ac)return;const a=GS.ac,o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function gTick(){if(!GS||GS.paused)return;const t=$('#gel');if(t){const s=Math.floor((Date.now()-GS.t0)/1000);t.textContent=Math.floor(s/60)+':'+pad(s%60)}
+ if(GS.ph==='work'&&!GS.timing)return;if(GS.ph==='done')return;
+ GS.left--;if(GS.left<=3&&GS.left>0)gBeep(520,.08);
+ if(GS.left<=0){gBeep(1046,.35);buzz([80,50,80]);
+  if(GS.ph==='warm'){GS.i=0;GS.set=1;GS.ph='work';return gDrawS()}
+  if(GS.ph==='rest'){GS.ph='work';return gDrawS()}
+  if(GS.ph==='work'&&GS.timing){GS.timing=false;return gSetDone()}
+  if(GS.ph==='cardio')return gFinish();}
+ const fg=$('#gfg');if(fg)fg.style.strokeDashoffset=553*(1-GS.left/GS.tot);const tt=$('#gtime');if(tt)tt.textContent=GS.left>=60?Math.floor(GS.left/60)+':'+pad(GS.left%60):GS.left}
+function gRing(lbl){const v=GS.left>=60?Math.floor(GS.left/60)+':'+pad(GS.left%60):GS.left;return `<div class="pl-ring gring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="bg"/><circle cx="100" cy="100" r="88" class="fg" id="gfg" style="stroke-dasharray:553 553;stroke-dashoffset:${553*(1-GS.left/GS.tot)}"/></svg><b id="gtime">${v}</b><span class="gring-l">${lbl}</span></div>`}
+function gDrawS(){const P=$('#player');if(!GS)return;P.style.setProperty('--pc',GS.ph==='rest'?'#2b8fd6':GS.ph==='warm'||GS.ph==='cardio'?'#e8833a':'#1f8a5b');
+ const x=GS.q[GS.i],cd=gCard();
+ const top=`<div class="pl-top"><button class="iconbtn" data-act="gclose" aria-label="Encerrar treino">✕</button><span class="small" style="font-weight:600">Treino ${gLetter(GS.code)} · <span id="gel">0:00</span></span><span class="small">${GS.done}/${GS.allSets}</span></div><div class="pl-bar"><i style="width:${GS.done/GS.allSets*100}%"></i></div>`;
+ let body='';
+ if(GS.ph==='warm')body=`<p class="pl-phase">Aquecimento</p>${gStage(cd.id,'pl')}${gRing('leve')}<h2 class="pl-name">${EXG[cd.id].n} leve</h2><p class="pl-desc">Aqueça o corpo e as articulações antes de pegar peso.</p><button class="btn gpl" data-act="gskip">Pular aquecimento</button>`;
+ else if(GS.ph==='work'){const ls=GS.kg[x.id]??(gLast(x.id)||{}).kg??'';const e=EXG[x.id];
+  body=`<p class="pl-phase">Exercício ${GS.i+1} de ${GS.q.length}</p>${gStage(x.id,'pl')}<h2 class="pl-name">${e.n}</h2>
+  <p class="gset">Série <b>${GS.set}</b> de ${x.sets} · <b>${x.reps}</b>${e.time?'':' repetições'}</p>
+  ${e.time?(GS.timing?gRing('segure'):''):`<div class="gkg"><button class="iconbtn" data-act="gkg" data-v="-2" aria-label="Menos carga">−</button><label><input id="gkgv" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${ls}" placeholder="0" aria-label="Carga em kg"><span>kg</span></label><button class="iconbtn" data-act="gkg" data-v="2" aria-label="Mais carga">+</button></div>`}
+  ${e.time&&GS.timing?'':`<button class="btn gpl" data-act="${e.time?'gtimer':'gsetok'}">${e.time?'Iniciar cronômetro':ic('i-check')+'Concluí a série'}</button>`}
+  <button class="small gex-l" data-act="gex" data-id="${x.id}">Como fazer?</button>`}
+ else if(GS.ph==='rest'){const nx=GS.set===1?GS.q[GS.i]:x;
+  body=`<p class="pl-phase">Descanso</p>${gRing('respire')}<p class="small" style="opacity:.9;margin-top:6px">A seguir: <b>${GS.set===1?EXG[nx.id].n+' · série 1':'série '+GS.set+' de '+x.sets}</b></p>
+  <div class="row" style="gap:10px;margin-top:16px"><button class="btn gpl ghost2" data-act="gmore">+15 s</button><button class="btn gpl" data-act="gskip">Pular descanso</button></div>
+  <p class="small" style="opacity:.8;margin-top:14px;max-width:320px;text-align:center">Beba um gole de água. Respire fundo pelo nariz e solte pela boca.</p>`}
+ else if(GS.ph==='cardio')body=`<p class="pl-phase">Cardio final</p>${gStage(cd.id,'pl')}${gRing(GOBJ[gEff()].ci.split(':')[0].toLowerCase())}<h2 class="pl-name">${EXG[cd.id].n}</h2><p class="pl-desc">${GOBJ[gEff()].ci}</p>
+  <div class="row" style="gap:10px;margin-top:10px"><button class="btn gpl ghost2" data-act="gpause">${GS.paused?'Continuar':'Pausar'}</button><button class="btn gpl" data-act="gskip">Terminar</button></div>`;
+ P.innerHTML=top+'<div class="gpl-body">'+body+'</div>';gHook()}
+function gSetDone(){const x=GS.q[GS.i];const inp=$('#gkgv');if(inp&&inp.value!==''){const kg=Math.max(0,Math.min(500,+inp.value||0));GS.kg[x.id]=kg;const rp=parseInt(x.reps)||10;GS.vol+=kg*rp}
+ GS.done++;buzz(30);
+ if(GS.set<x.sets){GS.set++;GS.ph='rest';GS.left=GS.tot=x.rest;return gDrawS()}
+ if(GS.i+1<GS.q.length){GS.i++;GS.set=1;GS.ph='rest';GS.left=GS.tot=x.rest;return gDrawS()}
+ GS.ph='cardio';GS.left=GS.tot=gCard().min*60;gDrawS()}
+function gSave(partial){const min=Math.max(1,Math.round((Date.now()-GS.t0)/60000));if(partial&&(min<5||!GS.done))return 0;
+ const g=S.gym;g.log=g.log||{};Object.entries(GS.kg).forEach(([id,kg])=>{if(kg>0)g.log[id]={kg,d:today()}});
+ g.hist=g.hist||[];g.hist.push({d:today(),c:GS.code,min,sets:GS.done,vol:Math.round(GS.vol)});
+ S.moves.push({id:Date.now(),d:today(),t:'Musculação',min,int:1,gym:1});
+ if(dayMin(today())>=30){const dd=day();if(S.habits.some(h=>h.id==='h6')&&!dd.done.includes('h6'))dd.done.push('h6')}
+ save();return min}
+function gEnd(){if(!GS)return;clearInterval(GS.tm);try{GS.lock&&GS.lock.release()}catch(e){}try{GS.ac&&GS.ac.close()}catch(e){}document.body.style.overflow=''}
+function gFinish(){const min=gSave(false),g=GS;gBeep(1175,.4);gEnd();GS=null;
+ const kc=moveKcal({t:'Musculação',min,int:1});const P=$('#player');P.style.setProperty('--pc','#1f8a5b');
+ P.innerHTML=`<div class="pl-done"><svg viewBox="0 0 120 120" class="pl-trophy"><circle cx="60" cy="60" r="56" fill="#ffffff26"/><path d="M38 30h44v16a22 22 0 0 1-44 0z" fill="#ffd54a"/><path d="M38 34H26a12 12 0 0 0 12 16M82 34h12a12 12 0 0 1-12 16" stroke="#ffd54a" stroke-width="5" fill="none"/><rect x="54" y="66" width="12" height="14" fill="#ffd54a"/><rect x="42" y="80" width="36" height="9" rx="3" fill="#ffd54a"/></svg>
+ <h1>Treino concluído!</h1><p style="opacity:.92">Treino ${gLetter(g.code)} · ${min} min · ${g.done} séries${g.vol?' · '+Math.round(g.vol).toLocaleString('pt-BR')+' kg levantados':''}</p><p class="small" style="opacity:.85;margin-top:6px">≈ ${kc} kcal · registrado no seu Movimento</p>
+ <p style="margin-top:14px;max-width:320px">${esc(GYMQ[(doy()+S.gym.hist.length)%GYMQ.length])}</p>
+ <button class="btn full" style="margin-top:22px;background:#fff;color:#0f2a1e;min-height:54px" data-act="pclose2">Fechar</button></div>`;
+ confetti();checkBadges()}
+const GYMQ=['Hoje você escolheu ficar mais forte. Amanhã o corpo agradece.','Músculo não se constrói em um dia, mas cada treino é um tijolo.','Você apareceu. Essa é a parte mais difícil, e você venceu.','Força não é só a carga na barra: é voltar sempre.','Descanse, coma bem e durma: o resultado vem na recuperação.'];
+
 /* ---------- Roteador ---------- */
-const VIEWS={hoje:vHoje,rotina:vRotina,comida:vComida,progresso:vProgresso,dicas:vDicas,tratamento:vTratamento,saude:vSaude};
+const VIEWS={hoje:vHoje,rotina:vRotina,comida:vComida,progresso:vProgresso,dicas:vDicas,tratamento:vTratamento,saude:vSaude,academia:vAcademia};
 let cur='';
 function render(keepScroll){
  const pb=$('#pbtn');if(pb)pb.innerHTML=S.profile?avatar(S.profile.name):'<svg><use href="#i-user"/></svg>';
@@ -2430,12 +2836,13 @@ function render(keepScroll){
  const sy=scrollY;
  $('#view').innerHTML=VIEWS[r]();
  if(changed){$('#view').firstElementChild.classList.add('view');scrollTo(0,0)}else if(keepScroll!==false)scrollTo(0,sy);
- document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+r?'page':'false'));
+ document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(r==='academia'?'rotina':r)?'page':'false'));
  if(ro)ro.disconnect();
  const box=$('#wchart');if(box){ro=new ResizeObserver(drawChart);ro.observe(box)}
  const mcb=$('#medchart');if(mcb){if(window._ro2)_ro2.disconnect();window._ro2=new ResizeObserver(levelChart);_ro2.observe(mcb)}
  runCounts();
  if($('#photos'))fillPhotos();
+ gHook();
 }
 addEventListener('hashchange',()=>{closeSheet();if(location.hash==='#saude')sStep=null;render()});
 
@@ -2564,13 +2971,30 @@ document.addEventListener('click',e=>{
  if(a==='water'){const d=day(),c=calc(),was=d.water<c.water;d.water=Math.max(0,d.water+ +v);save();if(+v>0)buzz();if(was&&d.water>=c.water){confetti();toast('Meta de água batida!')}checkBadges();return render()}
  if(a==='mood'){const d=day();d.mood=d.mood===+v?null:+v;save();return render()}
  if(a==='wopen')return wSheet(id);
+ if(a==='gsetup')return gSetup();
+ if(a==='gday'){const d=+v,t=gTmp.days;const i=t.indexOf(d);if(i>=0)t.splice(i,1);else if(t.length<6)t.push(d);else toast('Máximo de 6 dias: deixe 1 dia de descanso');return gSetupUp()}
+ if(a==='glvl'){gTmp.lvl=+v;return gSetupUp()}
+ if(a==='gcard'){gTmp.card=v;return gSetupUp()}
+ if(a==='gsave'){if(gTmp.days.length<2)return;const o=S.gym||{log:{},hist:[]};S.gym=Object.assign(o,{days:[...gTmp.days],lvl:gTmp.lvl,card:gTmp.card});save();closeSheet();gSel=new Date().getDay();render();return toast('Plano de academia pronto!')}
+ if(a==='gsel'){gSel=+v;return render()}
+ if(a==='gfil'){gFil=v;return render()}
+ if(a==='gex')return gExSheet(id);
+ if(a==='gstart'){document.body.classList.add('gs');return gStart(v)}
+ if(['gskip','gmore','gpause','gsetok','gtimer','gkg','gclose'].includes(a)&&!GS)return;
+ if(a==='gskip'){if(GS.ph==='warm'){GS.i=0;GS.set=1;GS.ph='work';return gDrawS()}if(GS.ph==='rest'){GS.ph='work';return gDrawS()}if(GS.ph==='cardio')return gFinish();return}
+ if(a==='gmore'){GS.left+=15;GS.tot=Math.max(GS.tot,GS.left);return gDrawS()}
+ if(a==='gpause'){GS.paused=!GS.paused;return gDrawS()}
+ if(a==='gsetok')return gSetDone();
+ if(a==='gtimer'){GS.timing=true;GS.left=GS.tot=parseInt(GS.q[GS.i].reps)||30;return gDrawS()}
+ if(a==='gkg'){const i=$('#gkgv');if(i){i.value=Math.max(0,Math.round(((+i.value||0)+ +v)*2)/2)}return}
+ if(a==='gclose'){const m=gSave(true);gEnd();GS=null;document.body.classList.remove('gs');$('#player').classList.remove('on');render();if(m){checkBadges();toast('Treino parcial registrado: '+m+' min')}return}
  if(a==='wstart')return wStart(id);
  if((a==='ppause'||a==='pnext'||a==='pprev')&&!PL)return;
  if(a==='ppause'){PL.paused=!PL.paused;el.textContent=PL.paused?'▶':'❚❚';el.setAttribute('aria-label',PL.paused?'Continuar':'Pausar');return}
  if(a==='pnext'){if(PL.i+1<PL.q.length)pStep(PL.i+1);else pFinish();return}
  if(a==='pprev'){pStep(Math.max(0,PL.i-1));return}
  if(a==='pclose'){if(PL){const m=pSave(true);pEnd();PL=null;if(m){checkBadges();toast('Treino parcial registrado: '+m+' min')}}$('#player').classList.remove('on');return render()}
- if(a==='pclose2'){$('#player').classList.remove('on');return render()}
+ if(a==='pclose2'){document.body.classList.remove('gs');$('#player').classList.remove('on');return render()}
  if(a==='econ'){S.profile.econ=!S.profile.econ;save();render();return toast(S.profile.econ?'Modo econômico: só as opções mais baratas':'Modo econômico desligado')}
  if(a==='prep')return prepSheet(id);
  if(a==='preplist'){const x=PREPS.find(y=>y.id===id);let n=0;x.ing.forEach(i=>{if(!S.shop.some(q=>q.n===i)){S.shop.push({n:i,done:false});n++}});save();closeSheet();render();return toast(n+' itens adicionados à lista')}

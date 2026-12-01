@@ -11,6 +11,10 @@ Em **Perfil → Seus dados** a pessoa salva um arquivo `leve-backup-AAAA-MM-DD.j
 
 Para quem usa tirzepatida, semaglutida ou liraglutida prescritas: próxima dose e lembretes, registro com rodízio de local (mapa do corpo), nível estimado no corpo (modelo farmacocinético simplificado), adesão, calculadora de volume para frasco e seringa U-100 (só converte a dose prescrita), sintomas com padrão por dia após a aplicação, suplementos e remédios com lembrete e relatório em PDF para a consulta. O app não indica doses e não tem vínculo com fabricantes.
 
+## Academia
+
+Área de musculação em `#academia` (entrada pela aba Rotina). O usuário escolhe os dias (2 a 6), o nível e o cardio preferido, e o app monta a divisão da semana com séries, repetições, descanso e minutos de cardio de acordo com o objetivo. São 27 exercícios com boneco musculoso animado, desenhado no próprio app em canvas (sem GIFs externos), com os músculos trabalhados em destaque. O modo treino tem aquecimento, registro de carga por série, cronômetro de descanso com som e cardio final, e salva a sessão em Movimento como Musculação.
+
 ## Arquivos
 
 | Arquivo | Para que serve |
