@@ -480,6 +480,25 @@ label>span>svg{width:20px;height:20px;vertical-align:-4px;color:var(--g2);margin
  .rp h1{font:700 20px Sora,Arial;margin:0}.rp h2{font:700 14px Sora,Arial;color:#1f8a5b;margin:14px 0 6px}.rp-logo{font:800 22px Sora,Arial;color:#1f8a5b}
  .rp table{width:100%;border-collapse:collapse;margin:4px 0}.rp th,.rp td{border:1px solid #d5dfd9;padding:5px 7px;text-align:left;vertical-align:top}.rp th{background:#eef5f0;font-weight:600}
  .rp-f{margin-top:14px;color:#555;font-size:10px}}
+
+a.btn,a.chip{text-decoration:none}a.btn{text-align:center}
+.urgent a.btn{padding:0 10px;font-size:15px;line-height:1.2}
+.hlp{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:16px;background:var(--card2);text-decoration:none;color:inherit}
+.saude-hero{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(150deg,#1f8a5b,#0f5c3d);color:#fff}
+.emerg{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#e5484d 12%,var(--card));border:1.5px solid color-mix(in srgb,#e5484d 40%,transparent);font-size:14px}
+.slist{display:grid;gap:8px}
+.sitem{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 16px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-weight:600;text-align:left}
+.sitem.urg{border:2px solid #e5484d;color:#b42318}
+.sitem[hidden]{display:none}
+.chat{display:grid;gap:10px}
+.bub{max-width:86%;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--card);box-shadow:var(--sh);font-size:15px;animation:up .4s both}
+.bub.me{justify-self:end;background:var(--g);color:#fff;border-radius:18px 18px 6px 18px}
+.rflags{display:grid;gap:8px;animation:up .4s .1s both}
+.rf{display:flex;gap:10px;align-items:flex-start;font-size:15px}.rf svg{width:18px;height:18px;color:#e5484d;flex:none;margin-top:3px}
+.sbox{animation:up .4s both}.sbox h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sbox h3 svg{width:20px;height:20px;color:var(--g2)}
+.sbox ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.sbox.glp{background:color-mix(in srgb,var(--g) 10%,var(--card))}.sbox.doc h3 svg{color:#2b8fd6}
+.urgent{background:#d92d20;color:#fff;animation:up .4s both}.urgent h2{display:flex;gap:8px;align-items:center}.urgent h2 svg{width:24px;height:24px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-grid{grid-template-columns:1fr 1fr}.ring b{font-size:28px}.plate{grid-template-columns:120px minmax(0,1fr)}h1{font-size:26px}}
 </style>
@@ -817,7 +836,7 @@ function waBtn(cls=''){const l=waLink();return l?`<a class="btn wa ${cls}" href=
 function credit(light){return `<div class="credit${light?' light':''}"><span>Criado com carinho por <b>${OWNER.name}</b></span>${waBtn()}</div>`}
 const MOTIV={
  all:['Cada pequena escolha de hoje conta. Você não precisa ser perfeito, só constante.','Proteína no prato é cuidado com o corpo que você está construindo.','O remédio ajuda, mas são os seus hábitos que sustentam o resultado.','Anotar o que você come é olhar para si com atenção, não com julgamento.','Força nas pernas, leveza na mente.','Cada aplicação registrada, cada copo de água: tudo soma.','Hábitos pequenos, repetidos todo dia, mudam o corpo e a mente.','Seu dia começa melhor com um copo de água e um objetivo claro.','Antes de dormir, prepare o amanhã: o seu eu da manhã agradece.','Marcar um check é provar para você mesmo que é capaz.','Cada dia completo é um tijolo no corpo e na vida que você quer.','Progresso, não perfeição. Um passo de cada vez.','Seu corpo agradece cada copo de água e cada noite bem dormida.','Ontem não importa tanto quanto o que você faz agora.','Comece pelo mais fácil hoje. O resto vem junto.','Você não está de dieta: está construindo hábitos para a vida toda.','Disciplina é lembrar o que você quer de verdade.','Um dia ruim não apaga uma semana boa. Bora!','Cuidar de você também é uma forma de amor.','Hoje é um ótimo dia para estar um pouco melhor que ontem.','Respeite seu ritmo. Devagar também se chega longe.','Os resultados aparecem para quem não desiste no meio do caminho.','Beba água, mexa o corpo, durma bem. O básico bem feito transforma.','Não espere a segunda-feira. O melhor dia para recomeçar é hoje.','Seja gentil com você: mudar hábitos leva tempo.','O cansaço passa. O orgulho de ter feito fica.','Escolha uma coisa boa para fazer por você agora. Só uma.','Você já chegou longe. Olhe para trás e veja quanto andou.','Comida de verdade, sono de verdade, resultado de verdade.','Pequenos passos todos os dias viram grandes mudanças.','Hoje, faça o que o seu eu do futuro vai agradecer.','Ninguém acerta sempre. Quem continua sempre chega.','Seu ritmo é seu. Não se compare, se acompanhe.','Mais saúde, mais energia, mais você.','Você não precisa de motivação todo dia. Precisa de hábito.','Um prato colorido hoje é um corpo mais forte amanhã.','Seu progresso não precisa ser rápido. Precisa ser seu.','Troque o “vou começar” pelo “já comecei”.','Água primeiro, desculpas depois.','O melhor treino é aquele que você faz.','Cuidar da alimentação é um presente que você dá a si mesmo todo dia.','Quando der vontade de desistir, lembre por que começou.','Hoje conta. Cada escolha conta.','Você é mais forte do que a vontade de beliscar.'],
- vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Tem dias que só levantar já é uma vitória. Comemore.','Você inspira mais pessoas do que imagina.','Calma: as coisas boas também estão a caminho.','Seja a sua melhor companhia hoje.','O futuro agradece cada escolha corajosa de hoje.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
+ vida:['Você já superou dias que pareciam impossíveis. Hoje também vai passar.','Cuidar da saúde é dizer sim para a vida que você quer viver.','Escute seu corpo: ele fala antes de gritar.','Pedir ajuda também é um ato de coragem.','Descansar faz parte do caminho, não é desistir.','Você merece se sentir bem, por dentro e por fora.','Tem dias que só levantar já é uma vitória. Comemore.','Você inspira mais pessoas do que imagina.','Calma: as coisas boas também estão a caminho.','Seja a sua melhor companhia hoje.','O futuro agradece cada escolha corajosa de hoje.','A beleza da vida está nos detalhes que a pressa não deixa ver.','Você merece as coisas boas que está construindo.','Quem planta cuidado colhe paz.','O sol nasce todo dia. Você também pode recomeçar todo dia.','Sua história ainda tem muitas páginas bonitas para escrever.','Comece o dia com intenção e termine com gratidão.','Ser 1% melhor que ontem já é vencer.','Você não precisa ver a escada inteira, só dar o próximo degrau.','A rotina que você constrói hoje é a liberdade que você terá amanhã.','Termine o dia lembrando de uma coisa boa. Sempre existe uma.','Cada pessoa tem seu tempo. O seu está acontecendo agora.','Ser gentil com você mesmo também é uma forma de força.','Seus sonhos não têm prazo de validade.','Ter medo é normal. Seguir em frente mesmo assim é coragem.','Às vezes, a grande vitória do dia é simplesmente não desistir.','Você é a única pessoa que vive a sua vida. Faça valer a pena.','Agradeça pelo que já tem enquanto constrói o que deseja.','Recomeçar é sinal de coragem, não de fracasso.','O que você planta hoje com paciência, colhe amanhã com alegria.','O seu valor não depende da opinião de ninguém.','Respire fundo. Você está fazendo o melhor que pode, e isso já é muito.','Grandes mudanças começam com pequenas decisões.','Dias difíceis também ensinam e fortalecem.','Aproveite o caminho, não só a chegada.','Você é capaz de coisas que ainda nem imagina.','Tudo o que vale a pena leva tempo. Tenha paciência com a sua história.','Fique perto de quem te faz bem e se afaste do que te diminui.','Faça hoje algo de que você vá se orgulhar amanhã.','Cada desafio vencido te deixa mais preparado para o próximo.'],
  perder:['Emagrecer com saúde é maratona, não corrida de 100 metros.','A balança mostra um número. O espelho e a roupa mostram o resto.','Menos pressa, mais constância: é assim que o peso vai embora e não volta.','Cada refeição equilibrada é um voto no corpo que você quer.','Sem pressa e sem culpa: o que você faz na maioria dos dias é o que muda tudo.'],
  manter:['Manter é tão vitorioso quanto chegar. Continue com os hábitos que funcionam.','Equilíbrio é o seu superpoder.'],
  ganhar:['Comer bem e com regularidade também é treino. Não pule refeições hoje!','Ganhar peso com saúde é constância no prato, refeição por refeição.','Cada refeição completa é um tijolinho a mais na sua construção.'],
@@ -1053,17 +1072,10 @@ function vHoje(){
  </section>
  <div class="wrap" style="margin-top:16px">
   ${notifNag()}
-  ${new Date().getHours()>=17?ritCard('pm'):''}
-  ${new Date().getHours()<17||ritPct('am')<1?ritCard('am'):''}
-  ${scoreCard()}
-  ${medCard()}
-  ${suppCard()}
   ${bkNag()}
   ${reportNag()}
-  ${nx?`<button class="card row" data-act="toggle" data-id="${nx.id}" style="text-align:left;width:100%">
-    <div style="flex:1"><p class="tiny muted">Próximo hábito · ${esc(nx.t)}</p><h3 style="margin-top:4px">${esc(nx.n)}</h3></div>
-    <span class="btn" style="min-height:44px;padding:0 14px">${ic('i-check')}Feito</span></button>`
-   :`<div class="card"><h3>Rotina completa hoje!</h3><p class="muted small" style="margin-top:4px">Você fez tudo o que planejou. Descanse bem.</p></div>`}
+  ${scoreCard()}
+  ${medOn()&&(nextDose()-new Date())<864e5?medCard():''}
   <section class="card">
    <div class="water">
     <svg class="glass" viewBox="0 0 110 140" role="img" aria-label="Copo com ${Math.round(wp*100)}% da meta">
@@ -1085,16 +1097,14 @@ function vHoje(){
     </div>
    </div>
   </section>
-  ${foodCard()}
-  ${workoutToday()}
   ${moveMini()}
   <section class="card">
    <h2>Como você está hoje?</h2>
    <div class="row wrapx" style="margin-top:12px;gap:8px">${MOODS.map((m,i)=>`<button class="chip" data-act="mood" data-v="${i}" aria-pressed="${d.mood===i}">${m}</button>`).join('')}</div>
    ${d.mood>=3?`<p class="small muted" style="margin-top:12px">Dias assim acontecem. Foque no básico: água, uma refeição com proteína e dormir cedo. Já está ótimo.</p>`:''}
+   <a class="hlp" href="#saude"><span class="sos-ic" style="background:color-mix(in srgb,var(--g) 15%,var(--card));color:var(--g2);width:42px;height:42px">${ic('i-heart')}</span><span style="flex:1"><b>Sentindo algo diferente?</b><br><span class="small muted">Assistente de saúde: dor de cabeça, enjoo, azia e mais</span></span><span class="muted">›</span></a>
   </section>
   <button class="card sos" data-act="sos"><span class="sos-ic">${ic('i-heart')}</span><span style="text-align:left"><h3>Bateu vontade de beliscar?</h3><span class="small" style="opacity:.9">Toque aqui para 1 minuto de calma</span></span></button>
-  ${chCards(1)}
   <section class="card msgday">
    <div class="row between"><span class="tiny" style="font-weight:600;opacity:.85">Mensagem do dia</span><svg viewBox="0 0 40 40" style="width:28px;height:28px" aria-hidden="true"><use href="#i-logo"/></svg></div>
    <h3 class="msg-q">“${motivPhrase()}”</h3>
@@ -1127,6 +1137,8 @@ function vRotina(){
    <div class="row between" style="margin-bottom:10px"><h2>Desafios</h2><button class="chip" data-act="challenges">${ic('i-plus')}Ver todos</button></div>
    ${chCards(9)||`<button class="card" data-act="challenges" style="width:100%;text-align:left"><h3>Comece um desafio</h3><p class="small muted" style="margin-top:4px">21 dias sem refrigerante, 14 dias de caminhada e outros. Pequenas metas, grandes mudanças.</p></button>`}
   </section>
+  ${suppCard()}
+  ${workoutToday()}
   ${vWorkouts()}
   ${vMove()}
   <h2>Hábitos de hoje</h2>
@@ -1161,7 +1173,8 @@ function vComida(){
  const d=day(),c=calc();
  const shopLeft=S.shop.filter(x=>!x.done).length;
  return `<div class="wrap view">
-  <div><h1>Comida</h1><p class="muted" style="margin-top:6px">Sugestões do dia com comida de verdade, fácil de achar no mercado.</p></div>
+  <div><h1>Comida</h1><p class="muted" style="margin-top:6px">O que você comeu hoje, sugestões e receitas com comida de verdade.</p></div>
+  ${foodCard()}
   <section class="card" style="display:grid;gap:14px">
    <div class="row between wrapx" style="gap:8px"><span class="pill" style="background:var(--g);color:#fff">${ic(OBJ[c.eff].ic)} ${OBJ[c.eff].n}</span>${(S.profile.diet||[]).map(d=>`<span class="pill">${DIETS.find(x=>x.id===d).n}</span>`).join('')}<button class="chip" data-act="econ" aria-pressed="${!!S.profile.econ}">${ic('i-cart')}Econômico</button><button class="chip" data-act="profile" style="margin-left:auto">Mudar</button></div>
    <div class="plate">${plateSvg(OBJ[c.eff].fr)}
@@ -1260,6 +1273,7 @@ function vDicas(){
  const q=S.quiz,m=MYTHS[q.i%MYTHS.length];
  return `<div class="wrap view">
   <div><h1>Dicas</h1><p class="muted" style="margin-top:6px">Mensagens para motivar e leituras de 1 minuto sobre o que mais ajuda.</p></div>
+  <a class="card row" href="#saude" style="text-decoration:none;color:inherit"><span class="sos-ic" style="background:var(--g);color:#fff">${ic('i-heart')}</span><span style="flex:1"><h3>Assistente de saúde</h3><span class="small muted">${SAUDE.length} sintomas comuns com orientações e sinais de alerta</span></span><span class="muted">›</span></a>
   <section>
    <div class="row between" style="margin-bottom:10px"><h2>Mensagens para compartilhar</h2><span class="pill">${msgAll(msgCat).length}</span></div>
    <div class="row wrapx" style="gap:8px;margin-bottom:12px">${['Todas','Vida','Saúde'].map(g=>`<button class="chip" data-act="msgcat" data-v="${g}" aria-pressed="${g===msgCat}">${g==='Vida'?'Para a vida':g==='Saúde'?'Saúde e hábitos':g}</button>`).join('')}</div>
@@ -1732,6 +1746,7 @@ function vTratamento(){
    <p class="tiny muted" style="margin:4px 0 10px">Toque para marcar e toque de novo para mudar a intensidade: leve, moderado ou forte.</p>
    <div class="row wrapx" style="gap:6px">${SYMS.map(k=>{const x=st.find(y=>y.k===k);return `<button class="chip sym s${x?x.s:0}" data-act="sym" data-v="${k}">${k}${x?' · '+SEV[x.s]:''}</button>`}).join('')}</div>
    ${symPatterns()}
+   <a class="hlp" href="#saude" style="margin-top:12px"><span style="flex:1"><b>O que fazer com cada sintoma?</b><br><span class="small muted">Veja orientações no assistente de saúde</span></span><span class="muted">›</span></a>
    <p class="note" style="margin-top:10px">Procure atendimento se tiver vômitos que não param, dor abdominal forte e persistente, sinais de desidratação ou reação alérgica.</p></section>
   ${suppCard()||`<button class="card row" data-act="supp" style="width:100%;text-align:left"><span class="sos-ic" style="background:#2b8fd6;color:#fff">${ic('i-bell')}</span><span style="flex:1"><h3>Suplementos e remédios</h3><span class="small muted">Lembretes de creatina, whey, vitaminas e outros</span></span></button>`}
   ${m.form==='frasco'?`<button class="card row" data-act="calc" style="width:100%;text-align:left"><span class="sos-ic" style="background:var(--amber);color:#0f2a1e">${SYR_SVG}</span><span style="flex:1"><h3>Calculadora de volume</h3><span class="small muted">Quantas UI puxar na seringa para a dose prescrita</span></span></button>`:''}
@@ -1830,6 +1845,182 @@ function reportPrint(){const p=S.profile,c=calc(),ws=[...S.weights].sort((a,b)=>
  <tr><th>Movimento (30 dias)</th><td>${ks.reduce((a,k)=>a+dayMin(k),0)} min</td><th>Treinos em casa</th><td>${S.moves.filter(m=>m.w&&m.d>=since).length}</td></tr></table>
  <p class="rp-f">Registros feitos pelo próprio paciente no app Leve. Valores de calorias e nível do medicamento são estimativas. Este relatório não substitui avaliação profissional.</p></div>`;
  setTimeout(()=>{try{window.print()}catch(e){toast('Use o menu do navegador para imprimir ou salvar em PDF')}},300)}
+
+/* ---------- Assistente de saúde (conteúdo pré-programado, sem IA) ----------
+   r = sinais de alerta (se algum for sim -> procurar atendimento), c = causas comuns,
+   t = o que ajuda agora, m = quando marcar consulta, g = observação para quem usa GLP-1, k = sintoma do diário */
+const SAUDE=[
+ {id:'cabeca',n:'Dor de cabeça',cat:'Dor',k:'Dor de cabeça',
+  r:['É a pior dor de cabeça da sua vida e começou de repente, como uma explosão','Febre alta com pescoço duro ou manchas na pele','Fraqueza ou formigamento de um lado do corpo, fala enrolada, boca torta ou visão dupla','Começou depois de uma batida na cabeça','Desmaio, confusão ou convulsão'],
+  c:['Pouca água ao longo do dia','Ficar muitas horas sem comer','Sono ruim ou poucas horas de sono','Tensão, estresse e postura','Excesso ou falta de cafeína','Tempo demais em telas'],
+  t:['Beba 1 ou 2 copos de água agora e continue bebendo ao longo do dia','Se está há muito tempo sem comer, faça um lanche leve','Descanse em lugar escuro e silencioso por 20 a 30 minutos','Faça uma compressa fria na testa ou na nuca','Alongue pescoço e ombros devagar','Se costuma usar analgésico, use apenas o que já foi orientado pelo seu médico ou farmacêutico, seguindo a bula'],
+  m:['Dor de cabeça mais de 2 vezes por semana','A dor mudou de padrão ou acorda você à noite','Precisa de remédio para dor com muita frequência','Tem pressão alta ou a dor vem com vômitos'],
+  g:'Dor de cabeça é comum nas primeiras semanas de GLP-1, muitas vezes por comer e beber pouco. Capriche na água e não pule refeições.'},
+ {id:'nausea',n:'Náusea ou enjoo',cat:'Digestão',k:'Náusea',
+  r:['Vômitos que não param ou não consegue manter nem água no estômago','Dor forte na barriga que não passa, principalmente na parte de cima e indo para as costas','Sinais de desidratação: boca muito seca, quase não urinar, tontura ao levantar','Vômito com sangue ou com aspecto de borra de café','Pele ou olhos amarelados'],
+  c:['Comer muito rápido ou em grande quantidade','Comida gordurosa, frita ou muito temperada','Estômago vazio por muito tempo','Efeito de remédios, incluindo GLP-1','Ansiedade','Gravidez'],
+  t:['Faça refeições pequenas, de 3 em 3 horas, e pare antes de se sentir cheio','Coma devagar e mastigue bem','Prefira alimentos simples e frios: bolacha de água e sal, torrada, frutas, iogurte','Beba água em pequenos goles ao longo do dia, fora das refeições','Chá de gengibre ou de hortelã ajudam muitas pessoas','Evite deitar logo depois de comer'],
+  m:['A náusea dura mais de alguns dias ou atrapalha comer e beber','Está perdendo peso rápido sem querer','Pode estar grávida'],
+  g:'Náusea é o efeito mais comum de GLP-1, principalmente após aumentar a dose. Refeições pequenas, menos gordura e mais proteína costumam ajudar. Se for forte ou não melhorar, fale com o médico antes da próxima dose.'},
+ {id:'vomito',n:'Vômito',cat:'Digestão',k:'Vômito',
+  r:['Vomitou várias vezes e não consegue beber nem água','Sinais de desidratação: boca muito seca, pouca urina escura, tontura forte, sonolência','Sangue no vômito ou aspecto de borra de café','Dor forte e contínua na barriga','Febre alta, pescoço duro ou confusão','Bateu a cabeça antes de começar a vomitar'],
+  c:['Virose ou intoxicação alimentar','Excesso de comida ou álcool','Efeito de remédios, incluindo GLP-1','Enxaqueca'],
+  t:['Dê um descanso ao estômago por 1 hora','Depois, beba líquidos em pequenos goles a cada poucos minutos: água, água de coco ou soro de reidratação da farmácia','Quando parar de vomitar, volte a comer aos poucos coisas leves: arroz, torrada, banana, caldo','Evite gordura, leite e frituras por um ou dois dias'],
+  m:['O vômito dura mais de 24 horas','Não consegue tomar seus remédios de uso contínuo','Acontece de novo com frequência'],
+  g:'Vômitos repetidos em quem usa GLP-1 merecem contato com o médico, principalmente se houver dor abdominal forte. A desidratação pode afetar os rins.'},
+ {id:'azia',n:'Azia ou refluxo',cat:'Digestão',k:'Refluxo ou azia',
+  r:['Dor ou aperto no peito que se espalha para o braço, pescoço ou mandíbula, com falta de ar ou suor frio','Dificuldade ou dor para engolir','Vômito com sangue ou fezes pretas','Perda de peso sem explicação'],
+  c:['Refeições grandes ou tarde da noite','Café, álcool, refrigerante, frituras, chocolate e comidas picantes','Deitar logo depois de comer','Cigarro e excesso de peso na barriga','Efeito de alguns remédios, incluindo GLP-1'],
+  t:['Faça refeições menores e jante pelo menos 2 a 3 horas antes de deitar','Eleve a cabeceira da cama ou use um travesseiro mais alto','Evite os alimentos que pioram o seu caso','Use roupas mais folgadas na cintura','Mastigue devagar'],
+  m:['Azia mais de 2 vezes por semana','Os sintomas não melhoram com as mudanças de hábito','Tosse ou rouquidão que não passa'],
+  g:'O GLP-1 deixa o estômago esvaziar mais devagar, o que pode aumentar o refluxo. Porções menores e não deitar após comer ajudam bastante.'},
+ {id:'intestino',n:'Prisão de ventre',cat:'Digestão',k:'Prisão de ventre',
+  r:['Barriga muito inchada e dura, com dor forte e sem conseguir soltar gases','Vômitos junto com a prisão de ventre','Sangue nas fezes ou fezes pretas','Perda de peso sem explicação'],
+  c:['Pouca água e pouca fibra','Comer pouco','Pouco movimento no dia','Segurar a vontade de ir ao banheiro','Efeito de remédios, incluindo GLP-1 e suplementos de ferro'],
+  t:['Aumente a água: tente bater sua meta todos os dias','Inclua fibras aos poucos: frutas com casca, mamão, ameixa, verduras, feijão, aveia, chia','Caminhe todos os dias: o movimento ajuda o intestino','Tente ir ao banheiro sempre no mesmo horário, sem pressa; um banquinho embaixo dos pés ajuda','Não segure a vontade'],
+  m:['Mais de 1 semana sem evacuar','Mudança no hábito do intestino que dura semanas','Dor ao evacuar ou sangramento'],
+  g:'Prisão de ventre é muito comum com GLP-1, porque se come menos. Água, fibra e caminhada são o trio mais importante. Converse com o médico antes de usar laxantes com frequência.'},
+ {id:'diarreia',n:'Diarreia',cat:'Digestão',k:'Diarreia',
+  r:['Sinais de desidratação: boca seca, pouca urina, tontura, sonolência','Sangue ou pus nas fezes','Febre alta','Dor forte na barriga','Diarreia em idoso, gestante ou criança pequena com piora'],
+  c:['Virose ou intoxicação alimentar','Comida estragada ou água contaminada','Excesso de gordura, adoçantes ou lactose','Efeito de remédios, incluindo GLP-1 e antibióticos'],
+  t:['Hidratação é o principal: beba água, água de coco ou soro de reidratação após cada evacuação','Coma leve: arroz, batata, banana, maçã sem casca, frango cozido, torrada','Evite gordura, frituras, leite, café e álcool até melhorar','Lave bem as mãos para não passar para outras pessoas'],
+  m:['Dura mais de 2 dias','Volta com frequência','Você tem outra doença crônica'],
+  g:'Diarreia pode acontecer no início do GLP-1 ou após subir a dose. Se for intensa ou durar mais de alguns dias, avise o médico.'},
+ {id:'barriga',n:'Dor de barriga ou cólica',cat:'Dor',k:'Dor abdominal',
+  r:['Dor muito forte e contínua, que não melhora em algumas horas','Dor forte na parte de cima da barriga que vai para as costas, com ou sem vômitos','Barriga dura, inchada, sem conseguir soltar gases','Febre junto com a dor','Dor do lado direito, embaixo, que piora ao andar','Sangue nas fezes ou no vômito'],
+  c:['Gases e má digestão','Prisão de ventre ou diarreia','Cólica menstrual','Comida que não caiu bem'],
+  t:['Repouse e coma leve','Bolsa de água morna na barriga alivia cólicas','Chá de camomila ou erva-doce ajuda muitas pessoas','Caminhe um pouco para ajudar a liberar gases','Evite refrigerante, frituras e excesso de feijão até melhorar'],
+  m:['A dor volta com frequência','Vem junto com mudança no intestino por semanas','Perda de peso sem explicação'],
+  g:'Atenção: dor forte e persistente na parte de cima da barriga, indo para as costas, pode ser sinal de inflamação do pâncreas ou da vesícula, que são raras com GLP-1, mas exigem atendimento imediato.'},
+ {id:'cansaco',n:'Cansaço ou fadiga',cat:'Geral',k:'Fadiga',
+  r:['Falta de ar em repouso ou dor no peito','Desmaio','Sonolência extrema ou confusão','Sangramento importante'],
+  c:['Sono curto ou de má qualidade','Comer pouco, principalmente pouca proteína','Pouca água','Estresse e ansiedade','Anemia, tireoide ou deficiência de vitaminas','Efeito de remédios, incluindo GLP-1'],
+  t:['Priorize 7 a 9 horas de sono com horário regular','Não pule refeições e inclua proteína em todas elas','Beba água ao longo do dia','Uma caminhada leve de 10 minutos ao ar livre dá energia','Pegue sol pela manhã'],
+  m:['O cansaço dura mais de 2 semanas sem motivo claro','Vem com palidez, falta de ar, queda de cabelo ou perda de peso','Atrapalha seu trabalho e sua rotina'],
+  g:'Com GLP-1 é comum comer muito pouco. Se estiver cansado, confira se está batendo a meta de proteína e de água no Leve.'},
+ {id:'tontura',n:'Tontura',cat:'Geral',k:'Tontura',
+  r:['Desmaiou ou quase desmaiou','Fraqueza de um lado do corpo, fala enrolada ou boca torta','Dor no peito, palpitação forte ou falta de ar','Dor de cabeça forte e súbita','Bateu a cabeça'],
+  c:['Levantar rápido demais','Pouca água ou pouca comida','Pressão baixa','Calor','Labirintite','Açúcar baixo no sangue, em quem usa remédios para diabetes'],
+  t:['Sente ou deite imediatamente para não cair','Levante devagar: primeiro sente, depois fique de pé','Beba água e coma algo se está sem comer há muito tempo','Evite dirigir ou subir em lugares altos enquanto estiver tonto'],
+  m:['Tontura frequente','Sensação de que tudo gira','Vem com zumbido ou perda de audição'],
+  g:'Quem usa GLP-1 junto com insulina ou remédios para diabetes deve ficar atento a sinais de açúcar baixo (veja “Tremor e suor frio”).'},
+ {id:'hipo',n:'Tremor, suor frio e fraqueza',cat:'Geral',
+  r:['Confusão, fala estranha ou sonolência forte','Desmaio ou convulsão','Não melhora 15 minutos depois de comer algo doce','Dor no peito ou falta de ar'],
+  c:['Açúcar baixo no sangue (hipoglicemia), principalmente em quem usa insulina ou remédios para diabetes','Muito tempo sem comer','Exercício intenso em jejum','Ansiedade ou crise de pânico'],
+  t:['Se tem diabetes e um medidor, meça a glicose','Se suspeitar de açúcar baixo e estiver consciente: tome um copo de suco de laranja ou água com 1 colher de sopa de açúcar','Espere 15 minutos e, se melhorar, faça um lanche com carboidrato e proteína','Não dirija até estar bem'],
+  m:['Isso acontece com frequência','Você usa remédios para diabetes: avise o médico para ajustar o tratamento'],
+  g:'GLP-1 sozinho raramente causa açúcar baixo, mas o risco aumenta quando é usado com insulina ou sulfonilureias. Converse com seu médico.'},
+ {id:'febre',n:'Febre',cat:'Infecções',
+  r:['Febre com pescoço duro, manchas roxas na pele ou confusão','Falta de ar ou dor no peito','Febre acima de 39 °C que não baixa','Convulsão','Sinais de desidratação','Febre em quem tem imunidade baixa (quimioterapia, transplante)'],
+  c:['Gripe, resfriado e outras viroses','Infecção de garganta, urina ou pulmão','Dengue, principalmente com dor atrás dos olhos e no corpo'],
+  t:['Descanse e beba bastante líquido','Use roupas leves e tome banho morno','Use antitérmico apenas conforme orientação do médico ou farmacêutico e a bula','Em caso de suspeita de dengue, evite remédios à base de ácido acetilsalicílico e anti-inflamatórios: procure orientação'],
+  m:['Febre por mais de 2 a 3 dias','Febre que volta depois de ter passado','Ardor ao urinar, dor de ouvido ou garganta com placas'],
+  g:''},
+ {id:'gripe',n:'Gripe ou resfriado',cat:'Infecções',
+  r:['Falta de ar ou cansaço para respirar','Dor no peito','Lábios ou pontas dos dedos arroxeados','Febre alta por mais de 3 dias','Confusão ou sonolência forte'],
+  c:['Vírus respiratórios, que passam em 5 a 10 dias'],
+  t:['Descanse e durma bem','Beba bastante líquido: água, chás, sopas','Lave o nariz com soro fisiológico','Mel ajuda a acalmar a tosse em adultos','Use máscara e lave as mãos para proteger as pessoas próximas'],
+  m:['Tosse que dura mais de 3 semanas','Piora depois de começar a melhorar','Tem asma, doença do coração ou do pulmão, ou mais de 60 anos'],
+  g:''},
+ {id:'garganta',n:'Dor de garganta',cat:'Infecções',
+  r:['Dificuldade para respirar ou engolir a própria saliva','Boca não abre direito ou voz abafada','Inchaço no pescoço'],
+  c:['Resfriado e gripe','Ar seco ou ar-condicionado','Infecção por bactéria, às vezes com placas brancas e febre'],
+  t:['Gargarejo com água morna e sal','Beba líquidos mornos e mel','Evite cigarro e ambientes muito secos','Descanse a voz'],
+  m:['Placas brancas na garganta com febre','Dura mais de 1 semana','Volta com frequência'],
+  g:''},
+ {id:'musculo',n:'Dor muscular depois do treino',cat:'Movimento',
+  r:['Urina escura como refrigerante de cola depois de treino muito intenso','Inchaço grande, calor e vermelhidão em uma perna','Dor forte e súbita durante o exercício, com estalo','Dor no peito durante o esforço'],
+  c:['Dor tardia normal, que aparece 24 a 72 horas depois de um treino novo ou mais forte','Pouco aquecimento','Aumento rápido da carga'],
+  t:['Movimento leve ajuda mais do que ficar parado: caminhe e alongue','Banho morno','Durma bem e coma proteína','Aumente a intensidade dos treinos aos poucos'],
+  m:['A dor dura mais de 1 semana','Dor em articulação, com inchaço','Dor que piora a cada treino'],
+  g:''},
+ {id:'caimbra',n:'Câimbra',cat:'Movimento',
+  r:['Câimbras muito frequentes junto com fraqueza ou formigamento','Perna inchada, quente e dolorida'],
+  c:['Pouca água','Esforço físico','Perda de sais minerais pelo suor, diarreia ou vômito','Alguns remédios, como diuréticos'],
+  t:['Alongue o músculo devagar: para a panturrilha, puxe a ponta do pé em sua direção','Massageie o local','Beba água; após muito suor, água de coco ajuda','Inclua banana, feijão, folhas verdes e castanhas na alimentação'],
+  m:['Câimbras frequentes, várias vezes por semana','Você usa diurético'],
+  g:''},
+ {id:'costas',n:'Dor nas costas',cat:'Dor',
+  r:['Perda de força ou dormência nas pernas','Dificuldade para controlar urina ou fezes, ou dormência na região genital','Dor depois de queda ou acidente','Febre junto com a dor','Dor que não melhora em repouso e acorda à noite'],
+  c:['Má postura e muito tempo sentado','Esforço ou peso feito do jeito errado','Músculos fracos e sedentarismo','Colchão ou travesseiro inadequados'],
+  t:['Continue se movimentando com cuidado: repouso total costuma piorar','Calor local por 15 a 20 minutos','Alongamentos leves (veja o treino de alongamento na aba Rotina)','Levante da cadeira a cada 50 minutos'],
+  m:['A dor dura mais de 4 a 6 semanas','A dor desce para a perna, abaixo do joelho','Dor frequente'],
+  g:''},
+ {id:'insonia',n:'Insônia',cat:'Mente',
+  r:['Pensamentos de morte ou de se machucar','Dias seguidos sem dormir com agitação muito grande'],
+  c:['Telas e luz forte à noite','Café, chá preto ou energéticos à tarde','Ansiedade e preocupações','Horários irregulares','Refeição pesada antes de deitar'],
+  t:['Deite e acorde no mesmo horário, inclusive no fim de semana','Desligue telas 1 hora antes (use o ritual da noite do Leve)','Quarto escuro, silencioso e fresco','Evite café depois das 14h','Se não dormir em 20 minutos, levante, faça algo calmo com pouca luz e volte quando der sono'],
+  m:['Insônia mais de 3 noites por semana por mais de 1 mês','Ronco alto com pausas na respiração','Sono que não descansa'],
+  g:''},
+ {id:'ansiedade',n:'Ansiedade',cat:'Mente',
+  r:['Pensamentos de se machucar ou de não querer viver','Dor no peito, falta de ar forte ou desmaio (procure atendimento para descartar problemas no coração)'],
+  c:['Preocupações, pressão e excesso de tarefas','Sono ruim','Excesso de cafeína','Pouca atividade física'],
+  t:['Respire devagar: puxe o ar em 4 segundos, segure 4 e solte em 6. Repita por 2 minutos (o SOS do Leve guia você)','Coloque os pés no chão e repare em 5 coisas que você vê, 4 que você sente e 3 que você ouve','Caminhe 10 minutos','Converse com alguém de confiança','Reduza café e energéticos'],
+  m:['A ansiedade atrapalha o trabalho, o sono ou as relações','Crises frequentes','Você sente que perdeu o controle: um psicólogo pode ajudar muito'],
+  g:''},
+ {id:'triste',n:'Tristeza ou desânimo',cat:'Mente',
+  r:['Pensamentos de morte, de se machucar ou de que seria melhor não existir'],
+  c:['Momentos difíceis, perdas e mudanças','Isolamento','Sono ruim','Depressão, que é uma doença tratável'],
+  t:['Você não precisa passar por isso sozinho: fale com alguém de confiança hoje','Faça uma coisa pequena e boa por você: sol, banho, uma caminhada curta, uma música','Mantenha horários de sono e refeições','Anote 3 coisas boas do dia no ritual da noite'],
+  m:['A tristeza dura mais de 2 semanas','Perdeu o interesse pelas coisas de que gostava','Mudanças grandes no sono ou no apetite'],
+  g:''},
+ {id:'cabelo',n:'Queda de cabelo',cat:'Geral',k:'Queda de cabelo',
+  r:[],
+  c:['Perda de peso rápida','Pouca proteína, ferro ou vitaminas','Estresse importante nos últimos 2 a 3 meses','Pós-parto','Problemas de tireoide'],
+  t:['Bata a meta de proteína todos os dias','Evite dietas muito restritivas: emagrecer devagar protege o cabelo','Inclua ferro (carnes, feijão, folhas escuras) e vitamina C juntos','Seja gentil com o cabelo: evite prender muito apertado e calor excessivo','Na maioria das vezes melhora sozinha em alguns meses'],
+  m:['Falhas ou áreas sem cabelo','Queda que dura mais de 6 meses','Vem com cansaço, unhas fracas ou outros sintomas'],
+  g:'Queda de cabelo pode acontecer com a perda de peso rápida durante o GLP-1. Proteína em dia e acompanhamento com o médico ajudam.'},
+ {id:'inchaco',n:'Inchaço nas pernas',cat:'Geral',
+  r:['Uma perna só inchada, quente, vermelha e dolorida','Falta de ar, principalmente deitado','Dor no peito'],
+  c:['Ficar muito tempo sentado ou em pé','Calor','Excesso de sal','Varizes','Problemas no coração, rins ou fígado'],
+  t:['Eleve as pernas por 20 minutos algumas vezes ao dia','Caminhe e movimente os tornozelos','Reduza o sal e os ultraprocessados','Beba água (parece estranho, mas ajuda)'],
+  m:['O inchaço não melhora de manhã','Aparece de repente','Vem com ganho de peso rápido'],
+  g:''},
+ {id:'fome',n:'Fome excessiva ou compulsão',cat:'Mente',
+  r:[],
+  c:['Pular refeições e passar o dia sem comer','Pouca proteína e pouca fibra','Sono ruim','Estresse, ansiedade e tédio','Dietas muito restritivas'],
+  t:['Não pule refeições: a fome acumulada vira exagero à noite','Inclua proteína e fibra em todas as refeições','Use o SOS da vontade do Leve antes de beliscar','Deixe frutas e lanches saudáveis à vista','Sem culpa: um exagero não estraga o progresso'],
+  m:['Episódios em que você come muito, rápido, sentindo perda de controle, com frequência','Culpa ou sofrimento grande depois de comer','Um nutricionista e um psicólogo podem ajudar muito'],
+  g:''},
+ {id:'apetite',n:'Falta de apetite',cat:'Digestão',k:'Falta de apetite',
+  r:['Não consegue beber líquidos','Perda de peso rápida e sem explicação','Vômitos persistentes'],
+  c:['Efeito esperado do GLP-1','Ansiedade ou tristeza','Doenças e infecções'],
+  t:['Mesmo sem fome, faça pequenas refeições ao longo do dia','Comece sempre pela proteína: ovo, iogurte, frango, whey','Vitaminas e sopas são mais fáceis quando o apetite está baixo','Use o contador de proteína do Leve para não ficar abaixo da meta'],
+  m:['Está comendo muito pouco por vários dias','Perdeu mais de 1 kg por semana por várias semanas'],
+  g:'Com GLP-1 a fome cai muito. O risco é perder músculo junto com a gordura. Proteína em dia e treino de força são essenciais.'},
+ {id:'peito',n:'Dor no peito',cat:'Dor',urgent:1,
+  r:['Dor, aperto ou queimação no peito','Dor que vai para o braço, pescoço, costas ou mandíbula','Falta de ar, suor frio, náusea ou tontura junto'],
+  c:[],t:[],m:[],g:''}];
+const SCAT=['Todos','Digestão','Dor','Geral','Mente','Infecções','Movimento'];
+let sCat='Todos',sStep=null;
+function vSaude(){
+ if(sStep)return saudeFlow();
+ return `<div class="wrap view">
+  <a href="#hoje" class="small" style="color:var(--g2);font-weight:600">‹ Voltar</a>
+  <section class="card saude-hero"><span class="sos-ic" style="background:#fff;color:var(--g2)">${ic('i-heart')}</span><div><h1 style="font-size:26px">O que você está sentindo?</h1><p class="small" style="opacity:.9;margin-top:6px">Orientações confiáveis em linguagem simples, antes de sair pesquisando na internet. Primeiro checamos os sinais de alerta.</p></div></section>
+  <div class="emerg"><b>Emergência?</b> Ligue <b>192</b> (SAMU) ou vá ao pronto-socorro mais próximo.</div>
+  <input class="input" id="sq" type="search" placeholder="Buscar: dor de cabeça, enjoo, azia…" aria-label="Buscar sintoma">
+  <div class="row wrapx" style="gap:6px">${SCAT.map(c=>`<button class="chip" data-act="scat" data-v="${c}" aria-pressed="${c===sCat}">${c}</button>`).join('')}</div>
+  <div class="slist" id="slist">${SAUDE.filter(x=>sCat==='Todos'||x.cat===sCat).map(x=>`<button class="sitem ${x.urgent?'urg':''}" data-act="sopen" data-id="${x.id}" data-s="${esc(x.n.toLowerCase())}"><span>${esc(x.n)}</span><span class="tiny muted">${x.cat}</span></button>`).join('')}</div>
+  <p class="note">O assistente do Leve traz informações gerais de saúde e não faz diagnóstico. Na dúvida, procure um médico. Em sofrimento emocional, o CVV atende de graça pelo 188, 24 horas.</p>
+ </div>`}
+function sBubble(t,me){return `<div class="bub ${me?'me':''}">${t}</div>`}
+function saudeFlow(){const x=SAUDE.find(y=>y.id===sStep.id),c=calc(),glp=medOn()&&x.g;let h='';
+ h+=sBubble(`Estou com <b>${esc(x.n.toLowerCase())}</b>`,1);
+ if(x.urgent){h+=urgentBox(x,'Dor no peito pode ser sinal de infarto. Não espere: ligue 192 agora ou vá ao pronto-socorro mais próximo. Não dirija.')}
+ else if(x.r.length&&sStep.r==null){h+=sBubble('Antes das orientações, preciso saber: você tem <b>algum</b> destes sinais agora?')+`<div class="card rflags">${x.r.map(r=>`<p class="rf">${ic('i-bell')}<span>${r}</span></p>`).join('')}<div class="grid2" style="margin-top:8px"><button class="btn coral" data-act="sred" data-v="1">Sim, tenho algum</button><button class="btn" data-act="sred" data-v="0">Não, nenhum</button></div></div>`}
+ else if(sStep.r===1){h+=sBubble('Tenho um desses sinais',1)+urgentBox(x,x.id==='triste'||x.id==='ansiedade'||x.id==='insonia'?'Você não está sozinho. Ligue agora para o <b>CVV: 188</b> (grátis, 24 horas) ou procure alguém de confiança. Se houver risco imediato, ligue <b>192</b> ou vá ao pronto-socorro.':'Esses sinais precisam de avaliação médica <b>agora</b>. Ligue <b>192</b> (SAMU) ou vá ao pronto-socorro ou UPA mais próxima. Não espere passar.')}
+ else{if(x.r.length)h+=sBubble('Não tenho nenhum',1);
+  h+=sBubble(`Que bom. Então vamos ao que costuma ajudar com <b>${esc(x.n.toLowerCase())}</b>.`);
+  if(x.t.length)h+=`<div class="card sbox"><h3>${ic('i-check')}O que ajuda agora</h3><ul>${x.t.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  if(x.c.length)h+=`<div class="card sbox"><h3>${ic('i-book')}Causas mais comuns</h3><ul>${x.c.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  if(glp)h+=`<div class="card sbox glp"><h3>${SYR_SVG}Se você usa GLP-1</h3><p class="small">${x.g}</p></div>`;
+  if(x.m.length)h+=`<div class="card sbox doc"><h3>${ic('i-user')}Marque uma consulta se</h3><ul>${x.m.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  h+=`<div class="emerg">Se piorar ou aparecer algum sinal de alerta, ligue <b>192</b> ou procure o pronto-socorro.</div>`;
+  if(x.k)h+=`<button class="btn ghost full" data-act="slog" data-v="${esc(x.k)}">${ic('i-plus')}Registrar no meu diário de sintomas</button>`;
+  h+=sBubble('Espero que você melhore logo. Quer ver outro sintoma?')}
+ return `<div class="wrap view"><button class="small" data-act="sback" style="color:var(--g2);font-weight:600;text-align:left;min-height:40px">‹ Todos os sintomas</button><h1>${esc(x.n)}</h1><div class="chat">${h}</div><div class="grid2"><button class="btn ghost" data-act="sback">Outro sintoma</button><a class="btn ghost" href="#hoje">Voltar ao início</a></div><p class="note">Informação geral, não substitui consulta. Remédios só com orientação de médico ou farmacêutico.</p></div>`}
+function urgentBox(x,msg){return `<div class="card urgent"><h2>${ic('i-bell')}Procure atendimento</h2><p>${msg}</p><div class="grid2" style="margin-top:12px"><a class="btn" href="tel:192" style="background:#fff;color:#b42318">Ligar 192 (SAMU)</a>${/188/.test(msg)?`<a class="btn" href="tel:188" style="background:#fff;color:#b42318">Ligar 188 (CVV)</a>`:`<a class="btn" href="https://www.google.com/maps/search/pronto+socorro" target="_blank" rel="noopener" style="background:#ffffff33;color:#fff">Pronto-socorro perto</a>`}</div><p class="tiny" style="margin-top:10px;opacity:.9">Se o botão não ligar, disque 192 no telefone.</p></div>`}
 
 /* ---------- Relatório da semana ---------- */
 let repOff=0;
@@ -2225,7 +2416,7 @@ function drawChart(){
 }
 
 /* ---------- Roteador ---------- */
-const VIEWS={hoje:vHoje,rotina:vRotina,comida:vComida,progresso:vProgresso,dicas:vDicas,tratamento:vTratamento};
+const VIEWS={hoje:vHoje,rotina:vRotina,comida:vComida,progresso:vProgresso,dicas:vDicas,tratamento:vTratamento,saude:vSaude};
 let cur='';
 function render(keepScroll){
  const pb=$('#pbtn');if(pb)pb.innerHTML=S.profile?avatar(S.profile.name):'<svg><use href="#i-user"/></svg>';
@@ -2244,7 +2435,7 @@ function render(keepScroll){
  runCounts();
  if($('#photos'))fillPhotos();
 }
-addEventListener('hashchange',()=>{closeSheet();render()});
+addEventListener('hashchange',()=>{closeSheet();if(location.hash==='#saude')sStep=null;render()});
 
 /* ---------- Boas-vindas / perfil ---------- */
 let ob={step:0,name:'',sex:'f',age:'',h:'',w:'',goal:'',act:1,obj:'perder',diet:[]};
@@ -2394,6 +2585,11 @@ document.addEventListener('click',e=>{
  if(a==='ritdel'){const w=el.dataset.w;S.rit[w]=S.rit[w].filter(x=>x.id!==id);save();render();return ritEditSheet(w)}
  if(a==='ritreset'){const w=el.dataset.w;S.rit[w]=RIT0[w].map(x=>({...x}));save();render();return ritEditSheet(w)}
  if(a==='levels')return levelsSheet();
+ if(a==='scat'){sCat=v;return render()}
+ if(a==='sopen'){sStep={id};render();scrollTo(0,0);return}
+ if(a==='sred'){sStep.r=+v;render();scrollTo(0,document.body.scrollHeight);return}
+ if(a==='sback'){sStep=null;render();scrollTo(0,0);return}
+ if(a==='slog'){const t=today();if(!S.sym.some(y=>y.d===t&&y.k===v))S.sym.push({d:t,k:v,s:1});save();return toast('Registrado no diário de sintomas')}
  if(a==='medsetup')return medSetupSheet();
  if(a==='mdform'){$('#md-form').value=v;document.querySelectorAll('[data-act=mdform]').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#mdConcF').hidden=v!=='frasco';return}
  if(a==='medoff'){S.med.on=false;save();closeSheet();render();return toast('Acompanhamento desativado. Seus registros continuam salvos.')}
@@ -2524,7 +2720,7 @@ document.addEventListener('change',e=>{
   S.remind[k]=el.checked;save();toast(el.checked?'Lembrete ativado':'Lembrete desativado')}
 });
 function filterRecipes(){const q=(($('#rq')||{}).value||'').toLowerCase().trim();let n=0;document.querySelectorAll('#rlist .recipe').forEach(r=>{const ok=(recG==='Todas'||r.dataset.g===recG||(recG==='Favoritas'&&S.fav.includes(r.dataset.id))||(recG==='Proteicas'&&+r.dataset.p>=20))&&(!q||r.dataset.s.includes(q));r.hidden=!ok;if(ok)n++});$('#rcount').textContent=n+(n===1?' receita':' receitas');$('#rnone').hidden=n>0;$('#rlist').scrollLeft=0}
-document.addEventListener('input',e=>{if(e.target.id==='rq')filterRecipes();if(e.target.id==='fq')filterFood()});
+document.addEventListener('input',e=>{if(e.target.id==='sq'){const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#slist .sitem').forEach(b=>b.hidden=!!q&&!b.dataset.s.includes(q))}if(e.target.id==='rq')filterRecipes();if(e.target.id==='fq')filterFood()});
 document.addEventListener('change',async e=>{if(e.target.id!=='ph-in'||!e.target.files[0])return;try{const data=await shrink(e.target.files[0],900,.72);await IDB.put({id:Date.now(),pid:P.active,d:today(),w:curW(),data});e.target.value='';phSel.b=null;await fillPhotos();toast('Foto guardada neste aparelho')}catch(err){toast('Não foi possível guardar a foto')}});
 document.addEventListener('change',async e=>{if(e.target.id!=='d-ph'||!e.target.files[0])return;try{dPh=await shrink(e.target.files[0]);$('#dphoto').innerHTML=`<img src="${dPh}" alt="Foto do prato">`}catch(err){toast('Não foi possível ler a foto')}});
 document.addEventListener('submit',e=>{
