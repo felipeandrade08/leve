@@ -1,6 +1,6 @@
 // Leve — service worker: funciona offline e mostra lembretes
-const CACHE = 'leve-v24';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './qrcode.js', './g3d.js'];
+const CACHE = 'leve-v25';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './qrcode.js', './g3d.js', './ex/roscahalter-a.webp', './ex/roscahalter-b.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
