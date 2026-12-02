@@ -11,6 +11,10 @@ Em **Perfil → Seus dados** a pessoa salva um arquivo `leve-backup-AAAA-MM-DD.j
 
 Para quem usa tirzepatida, semaglutida ou liraglutida prescritas: próxima dose e lembretes, registro com rodízio de local (mapa do corpo), nível estimado no corpo (modelo farmacocinético simplificado), adesão, calculadora de volume para frasco e seringa U-100 (só converte a dose prescrita), sintomas com padrão por dia após a aplicação, suplementos e remédios com lembrete e relatório em PDF para a consulta. O app não indica doses e não tem vínculo com fabricantes.
 
+## Lembretes e alarmes
+
+Na aba Rotina (e nas configurações) há uma tela de lembretes: água em intervalos, café da manhã, fruta, almoço, lanche, jantar, treino, hora de dormir e pesagem, com horário e dias da semana. O botão "Adicionar alarmes ao celular" gera um arquivo de agenda (.ics) com eventos repetidos e alarme no horário, que tocam mesmo com o app fechado, sem servidor. No Android há também links para criar cada lembrete no Google Agenda. Com o app aberto ou em segundo plano, os mesmos horários geram notificações do próprio app.
+
 ## Academia
 
 Área de musculação em `#academia` (entrada pela aba Rotina). O usuário escolhe os dias (2 a 6), o nível e o cardio preferido, e o app monta a divisão da semana com séries, repetições, descanso e minutos de cardio de acordo com o objetivo. São 28 exercícios com boneco musculoso em 3D (three.js, empacotado em `g3d.js` e carregado só quando a área aparece), com os músculos trabalhados em destaque. Sem WebGL, o app usa o desenho 2D em canvas.
